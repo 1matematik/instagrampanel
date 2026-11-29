@@ -12,13 +12,17 @@
     "keşfet"
   ],
   "kaynak": "EKOK tuzakları serisi (konu planı kullanıcı + Fable incelemesi; sayılar ve anlatım özgün Mathlemur)",
-  "durum": "onaylandi",
+  "durum": "yayinlandi",
   "ana_izgara": false,
   "kayit": [
     "EKOK serisi taslağı üretildi (Paket 1; yayın zamanı onaydan sonra)",
     "EKOK serisi taslağı üretildi (Paket 1; yayın zamanı onaydan sonra)",
     "EKOK serisi taslağı üretildi (Paket 1; yayın zamanı onaydan sonra)",
-    "26 Kas: seslendirildi, kullanıcı Paket 1 için önceden onay verdi; 29 Kas 20:30 için zamanlandı"
+    "26 Kas: seslendirildi, kullanıcı Paket 1 için önceden onay verdi; 29 Kas 20:30 için zamanlandı",
+    "2026-11-29T17:36:01.526Z yayın başladı",
+    "2026-11-29T17:36:57.472Z yayınlandı https://www.instagram.com/reel/DgVYWLgBk7s/"
   ],
-  "yayin_zamani": "2026-11-29T20:30:00+03:00"
+  "yayin_zamani": "2026-11-29T20:30:00+03:00",
+  "permalink": "https://www.instagram.com/reel/DgVYWLgBk7s/",
+  "yayin_id": "18016704503977131"
 }
