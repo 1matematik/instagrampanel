@@ -12,11 +12,13 @@
     "mathlemur"
   ],
   "kaynak": "Asal sayı tanımı; özgün Mathlemur tasarımı ve sayı setleri",
-  "durum": "onay-bekliyor",
+  "durum": "onaylandi",
   "ana_izgara": false,
   "kayit": [
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
-    "30 Kas: seslendirildi (Charon), süre/ölçek kontrolü geçti; Paket 3 onayı bekleniyor"
-  ]
+    "30 Kas: seslendirildi (Charon), süre/ölçek kontrolü geçti; Paket 3 onayı bekleniyor",
+    "30 Kas 15:22 kullanıcı Paket 3 onayı; 1 Ara 18:10 için zamanlandı"
+  ],
+  "yayin_zamani": "2026-12-01T18:10:00+03:00"
 }
