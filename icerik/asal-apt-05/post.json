@@ -12,10 +12,11 @@
     "mathlemur"
   ],
   "kaynak": "Asal sayı tanımı; özgün Mathlemur tasarımı ve sayı setleri",
-  "durum": "taslak",
+  "durum": "onay-bekliyor",
   "ana_izgara": false,
   "kayit": [
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
-    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)"
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "30 Kas: seslendirildi (Charon), süre/ölçek kontrolü geçti; Paket 3 onayı bekleniyor"
   ]
 }
