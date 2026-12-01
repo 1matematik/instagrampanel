@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Doksan sayısını asal parçalara ayıralım.
+Geçen cevap: doksan altı, iki üzeri beş çarpı üç.
+Kural: en küçük asal sayıdan başla, bir olana kadar böl.
+Doksan bölü iki, kırk beş. Kırk beş bölü üç, on beş.
+On beş bölü üç, beş. Beş bölü beş, bir.
+Yani doksan, iki çarpı üç kare çarpı beş.
+Dikkat! Farklı asal çarpanlar: iki, üç, beş. Üç farklı asal; üsler sayılmaz!
+Sıra sende: yüz sekiz. Cevabı yorumlara yaz!
+Yarın yine buluşalım!

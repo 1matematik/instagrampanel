@@ -1,0 +1,23 @@
+{
+  "baslik": "Çarpan Ağacı 1: 60 sayısının asal çarpanları",
+  "tur": "özgün",
+  "sure": 60,
+  "fps": 30,
+  "caption": "ÇARPAN AĞACI • Bölüm 1 🌳\n\n60 = 2² · 3 · 5\nFarklı asal çarpanlar: 2, 3, 5 (3 tane)\nDikkat: üsler sayılmaz, 1 asal değildir!\n\nSıra sende: 150 sayısını asal çarpanlarına ayır. Cevabı yorumlara yaz!\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
+  "hashtagler": [
+    "keşfet",
+    "yapayzeka",
+    "teknoloji",
+    "izleöğren",
+    "mathlemur"
+  ],
+  "kaynak": "Asal çarpanlara ayırma (bölen listesi / çarpan ağacı); özgün Mathlemur tasarımı ve sayı setleri",
+  "durum": "taslak",
+  "ana_izgara": false,
+  "kayit": [
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)"
+  ]
+}

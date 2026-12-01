@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Seksen dört sayısını ağaç gibi dallara ayıralım.
+Geçen cevap: yüz sekiz, iki kare çarpı üç üzeri üç.
+Kural: sayıyı çarpanlarına dallandır, yapraklar hep asal olsun.
+Seksen dört, iki çarpı kırk iki. Kırk iki, iki çarpı yirmi bir.
+Yirmi bir, üç çarpı yedi.
+Yapraklar: iki, iki, üç, yedi. Yani seksen dört, iki kare çarpı üç çarpı yedi.
+Dikkat! Farklı asal çarpanlar: iki, üç, yedi. Üç farklı asal; üsler sayılmaz!
+Sıra sende: yüz otuz iki. Cevabı yorumlara yaz!
+Yarın yine buluşalım!

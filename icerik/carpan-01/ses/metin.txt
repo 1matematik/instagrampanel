@@ -1,0 +1,8 @@
+Merhaba, ben Matlemur! Altmış sayısını asal parçalara ayıralım.
+Kural: en küçük asal sayıdan başla, bir olana kadar böl.
+Altmış bölü iki, otuz. Otuz bölü iki, on beş.
+On beş bölü üç, beş. Beş bölü beş, bir.
+Yani altmış, iki kare çarpı üç çarpı beş.
+Dikkat! Farklı asal çarpanlar: iki, üç, beş. Üç farklı asal; üsler sayılmaz!
+Sıra sende: yüz elli. Cevabı yorumlara yaz!
+Yarın yine buluşalım!

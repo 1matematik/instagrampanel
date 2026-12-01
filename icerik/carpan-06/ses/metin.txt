@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Yüz seksen sayısını ağaç gibi dallara ayıralım.
+Geçen cevap: yüz kırk dört, iki üzeri dört çarpı üç kare.
+Kural: sayıyı çarpanlarına dallandır, yapraklar hep asal olsun.
+Yüz seksen, iki çarpı doksan. Doksan, iki çarpı kırk beş.
+Kırk beş, üç çarpı on beş. On beş, üç çarpı beş.
+Yapraklar: iki, iki, üç, üç, beş. Yani yüz seksen, iki kare çarpı üç kare çarpı beş.
+Dikkat! Farklı asal çarpanlar: iki, üç, beş. Üç farklı asal; üsler sayılmaz!
+Sıra sende: iki yüz on. Cevabı yorumlara yaz!
+Yarın yine buluşalım!

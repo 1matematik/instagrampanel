@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Yetmiş iki sayısını ağaç gibi dallara ayıralım.
+Geçen cevap: yüz elli, iki çarpı üç çarpı beş kare.
+Kural: sayıyı çarpanlarına dallandır, yapraklar hep asal olsun.
+Yetmiş iki, iki çarpı otuz altı. Otuz altı, iki çarpı on sekiz.
+On sekiz, iki çarpı dokuz. Dokuz, üç çarpı üç.
+Yapraklar: iki, iki, iki, üç, üç. Yani yetmiş iki, iki üzeri üç çarpı üç kare.
+Dikkat! Farklı asal çarpanlar: iki, üç. İki farklı asal; üsler sayılmaz!
+Sıra sende: doksan altı. Cevabı yorumlara yaz!
+Yarın yine buluşalım!

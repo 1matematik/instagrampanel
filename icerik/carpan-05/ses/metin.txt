@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Yüz yirmi altı sayısını asal parçalara ayıralım.
+Geçen cevap: yüz otuz iki, iki kare çarpı üç çarpı on bir.
+Kural: en küçük asal sayıdan başla, bir olana kadar böl.
+Yüz yirmi altı bölü iki, altmış üç. Altmış üç bölü üç, yirmi bir.
+Yirmi bir bölü üç, yedi. Yedi bölü yedi, bir.
+Yani yüz yirmi altı, iki çarpı üç kare çarpı yedi.
+Dikkat! Farklı asal çarpanlar: iki, üç, yedi. Üç farklı asal; üsler sayılmaz!
+Sıra sende: yüz kırk dört. Cevabı yorumlara yaz!
+Yarın yine buluşalım!

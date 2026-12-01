@@ -152,7 +152,106 @@ def asal_video(no):
                f"\n\nSıra sende: {ss} asal mı? Cevabı yorumlara yaz!" + SON_ETIKET)
     return v, cap_txt, 'Asal sayı tanımı; özgün Mathlemur tasarımı ve sayı setleri'
 
-GENEL = {'asal': lambda: [asal_video(i) for i in range(1, 7)]}
+
+# ================================================================ GÜN 7 · ÇARPAN AĞACI
+SUP = {'2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶'}
+def carpanlar(n):
+    f, d = [], 2
+    while n > 1:
+        while n % d == 0: f.append(d); n //= d
+        d += 1
+    return f
+def uslu(f):   # [(p, e)]
+    out = []
+    for p in f:
+        if out and out[-1][0] == p: out[-1][1] += 1
+        else: out.append([p, 1])
+    return out
+def fac_alt(n):
+    return ' · '.join(f'{p}{SUP[str(e)] if e > 1 else ""}' for p, e in uslu(carpanlar(n)))
+def fac_ses(n):
+    return ' çarpı '.join(soz(p) if e == 1 else (f'{soz(p)} kare' if e == 2 else f'{soz(p)} üzeri {soz(e)}') for p, e in uslu(carpanlar(n)))
+
+CARPAN = [(60, 150), (72, 96), (90, 108), (84, 132), (126, 144), (180, 210)]
+
+def carpan_video(no):
+    n, ss = CARPAN[no - 1]
+    f = carpanlar(n); asal = sorted(set(f)); agac = (no % 2 == 0)
+    v = V(f'carpan-{no:02d}', f'Çarpan Ağacı {no}: {n} sayısının asal çarpanları', 'ÇARPAN AĞACI', no)
+    if agac: v.line(f"Merhaba, ben Matlemur! {cap(soz(n))} sayısını ağaç gibi dallara ayıralım.")
+    else: v.line(f"Merhaba, ben Matlemur! {cap(soz(n))} sayısını asal parçalara ayıralım.")
+    if no > 1:
+        pn = CARPAN[no - 2][1]
+        bg = v.line(f"Geçen cevap: {soz(pn)}, {fac_ses(pn)}.", f"Geçen cevap: {pn} = {fac_alt(pn)}")
+        v.add(x=540, y=520, txt=f"Geçen cevap: {pn} = {fac_alt(pn)}", s=38, c=CY, mw=940, b0=bg, b1=bg + 1)
+    if agac: bk = v.line("Kural: sayıyı çarpanlarına dallandır, yapraklar hep asal olsun.")
+    else: bk = v.line("Kural: en küçük asal sayıdan başla, bir olana kadar böl.")
+    v.kart('kural', bk, bk + 1, [("YAPRAKLAR HEP ASAL" if agac else "EN KÜÇÜK ASALDAN BAŞLA", 44, WH), ("1 OLANA KADAR BÖL" if not agac else "ASAL OLANA KADAR DALLAN", 44, YESIL)])
+    # adımlar
+    steps, cur = [], n
+    for p in f: steps.append((cur, p, cur // p)); cur //= p
+    first = None
+    if not agac:
+        grp = [steps[i:i + 2] for i in range(0, len(steps), 2)]
+        bl = []
+        for g in grp:
+            s = ' '.join(f"{cap(soz(c))} bölü {soz(p)}, {soz(q) if q > 1 else 'bir'}." for c, p, q in g)
+            a = ' '.join(f"{c} ÷ {p} = {q}" + '.' for c, p, q in g)
+            bl.append(v.line(s, a))
+        rb = v.line(f"Yani {soz(n)}, {fac_ses(n)}.", f"Yani {n} = {fac_alt(n)}.")
+        for i, (c, p, q) in enumerate(steps):
+            gi = i // 2
+            v.add(x=540, y=600 + i * 78, txt=f"{c} ÷ {p} = {q}", s=60, c=WH, b0=bl[gi], b1=None, d=.25 * (i % 2),
+                  rc=[rb, '#12345e', YESIL, GOLD])
+        ky = 1040
+    else:
+        k = len(f); lv = steps  # her adımda: sayı = p × q (q sonraki bileşik ya da son asal)
+        grp = [steps[i:i + 2] for i in range(0, len(steps) - 1, 2)] if len(steps) > 1 else []
+        # son adım: kalan q zaten asal; son iki asalı birlikte göster
+        bl = []; gi = []
+        i = 0
+        while i < len(steps) - 1:
+            g = steps[i:i + 2] if i + 1 < len(steps) - 1 else steps[i:i + 1]
+            s = ' '.join(f"{cap(soz(c))}, {soz(p)} çarpı {soz(q)}." for c, p, q in g)
+            a = ' '.join(f"{c} = {p} × {q}." for c, p, q in g)
+            b = v.line(s, a)
+            for _ in g: gi.append(b)
+            i += len(g)
+        rb = v.line(f"Yapraklar: {', '.join(soz(x) for x in f)}. Yani {soz(n)}, {fac_ses(n)}.", f"Yapraklar: {', '.join(map(str, f))}. Yani {n} = {fac_alt(n)}.")
+        X0, XL, y0, dy = 620, 460, 555, 96
+        def node(x, y, t, b, rcb, d=0.0):
+            kw = dict(x=x, y=y, w=84, h=84, rx=42, fill='#12345e', stroke='#6fa8ff', sw=5, txt=str(t), s=42, c=WH, b0=b, b1=None, d=d)
+            if rcb is not None: kw['rc'] = [rcb, '#14522e', YESIL, '#9dffb0']
+            v.add(**kw)
+        v.add(x=X0, y=y0, w=84, h=84, rx=42, fill='#12345e', stroke='#6fa8ff', sw=5, txt=str(n), s=42, c=WH, b0=bk, b1=None)
+        for i, (c, p, q) in enumerate(steps[:-1]):
+            b = gi[i]; ya, yb = y0 + i * dy, y0 + (i + 1) * dy
+            v.add(x=X0, y=(ya + yb) / 2, w=6, h=dy - 84, rx=3, fill='#6fa8ff', stroke='none', sw=0, b0=b, b1=None, d=.1)
+            v.add(x=(XL + X0) / 2, y=yb, w=X0 - XL - 84, h=6, rx=3, fill='#6fa8ff', stroke='none', sw=0, b0=b, b1=None, d=.1)
+            node(XL, yb, p, b, rb, .25)
+            node(X0, yb, q, b, rb if i == len(steps) - 2 else None, .25)
+            if i == len(steps) - 2:
+                pass
+        # son seviyedeki sağ düğüm yaprak; önceki bileşik düğümler yeşile dönmez
+        # (rc: bileşik düğümler için rcb yerine rb tekrar kullanılmadı → kendi rengi kalır)
+        ky = 1112
+    bd = v.line(f"Dikkat! Farklı asal çarpanlar: {', '.join(soz(x) for x in asal)}. {cap(soz(len(asal)))} farklı asal; üsler sayılmaz!",
+                f"Dikkat! Farklı asal çarpanlar: {', '.join(map(str, asal))}. {len(asal)} farklı asal; üsler sayılmaz!")
+    bs = v.line(f"Sıra sende: {soz(ss)}. Cevabı yorumlara yaz!", f"Sıra sende: {ss}. Cevabı yorumlara yaz!")
+    v.line("Yarın yine buluşalım!")
+    v.kart('kural', rb, bd, [(f"{n} = {fac_alt(n)}", 64, GOLD), ("hepsi asal çarpan", 36, WH)], y=ky, baslik='SONUÇ')
+    v.kart('dikkat', bd, bs, [("Farklı asal: " + ', '.join(map(str, asal)), 48, '#ffb3b3'), (f"{len(asal)} farklı asal • üsler sayılmaz", 34, WH)], y=ky)
+    v.kart('sira', bs, bs + 1, [(f"{ss} = ?", 80, GOLD), ("asal çarpanlara ayır ↓", 36, WH)], y=1010)
+    # rows/tree bs'de kaybolsun
+    for it in v.items:
+        if it.get('b1', 0) is None and 'rc' in it or (it.get('b1', 0) is None and it.get('w') in (6, None) and 'fill' in it): it['b1'] = bs
+        if it.get('b1', 0) is None: it['b1'] = bs
+    cap_txt = (f"ÇARPAN AĞACI • Bölüm {no} 🌳\n\n{n} = {fac_alt(n)}\nFarklı asal çarpanlar: {', '.join(map(str, asal))} ({len(asal)} tane)\n"
+               f"Dikkat: üsler sayılmaz, 1 asal değildir!\n\nSıra sende: {ss} sayısını asal çarpanlarına ayır. Cevabı yorumlara yaz!" + SON_ETIKET)
+    return v, cap_txt, 'Asal çarpanlara ayırma (bölen listesi / çarpan ağacı); özgün Mathlemur tasarımı ve sayı setleri'
+
+GENEL = {'asal': lambda: [asal_video(i) for i in range(1, 7)],
+         'carpan': lambda: [carpan_video(i) for i in range(1, 7)]}
 
 if __name__ == '__main__':
     secim = sys.argv[1:] or list(GENEL)
