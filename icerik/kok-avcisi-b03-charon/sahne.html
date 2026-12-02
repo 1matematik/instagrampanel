@@ -104,12 +104,15 @@ el('circle',{cx:-46,cy:-132,r:50,fill:'#ffffff',opacity:.12,stroke:'#14171c','st
 el('line',{x1:-4,y1:-134,x2:4,y2:-134,stroke:'#14171c','stroke-width':8},head);
 el('ellipse',{cx:0,cy:-82,rx:38,ry:28,fill:'#22252b'},head); el('ellipse',{cx:0,cy:-90,rx:15,ry:8,fill:'#5b6270'},head);
 const mouth=el('ellipse',{cx:0,cy:-60,rx:26,ry:4,fill:'#5a1f2b'},head);
-const smile=el('path',{d:'M-30,-66 Q0,-46 30,-66',fill:'none',stroke:'#22252b','stroke-width':5,'stroke-linecap':'round'},head);
-const chL=el('ellipse',{cx:-84,cy:-84,rx:20,ry:13,fill:'#ff8fa8',opacity:.5},head), chR=el('ellipse',{cx:84,cy:-84,rx:20,ry:13,fill:'#ff8fa8',opacity:.5},head);
+const smile=el('path',{d:'M-26,-62 Q4,-52 32,-72',fill:'none',stroke:'#22252b','stroke-width':5,'stroke-linecap':'round'},head);
+const chL=el('ellipse',{cx:-84,cy:-84,rx:20,ry:13,fill:'#ff8fa8',opacity:.1},head), chR=el('ellipse',{cx:84,cy:-84,rx:20,ry:13,fill:'#ff8fa8',opacity:.1},head);
 const mo=el('g',{},head); el('path',{d:'M-30,0 Q0,7 30,0 Q25,34 0,36 Q-25,34 -30,0Z',fill:'#e9788f'},mo); el('path',{d:'M-22,10 Q0,14 22,10 Q18,30 0,31 Q-18,30 -22,10Z',fill:'#d4566f'},mo);
 el('ellipse',{cx:0,cy:27,rx:11,ry:6,fill:'#e8324c'},mo);
-const teeth=el('g',{transform:'translate(0,-61) scale(.5) translate(0,61)'},head); el('path',{d:'M-11,-61 h10 v12 q0,5 -5,5 q-5,0 -5,-5z',fill:'#fff',stroke:'#d8dbe2','stroke-width':1.5},teeth); el('path',{d:'M1,-61 h10 v12 q0,5 -5,5 q-5,0 -5,-5z',fill:'#fff',stroke:'#d8dbe2','stroke-width':1.5},teeth);
+const teeth=el('g',{transform:'translate(0,-61) scale(.3) translate(0,61)'},head); el('path',{d:'M-11,-61 h10 v12 q0,5 -5,5 q-5,0 -5,-5z',fill:'#fff',stroke:'#d8dbe2','stroke-width':1.5},teeth); el('path',{d:'M1,-61 h10 v12 q0,5 -5,5 q-5,0 -5,-5z',fill:'#fff',stroke:'#d8dbe2','stroke-width':1.5},teeth);
 const tng=el('g',{},head); el('path',{d:'M2,-52 Q0,-36 9,-35 Q18,-36 16,-52Z',fill:'#ef3b55'},tng); el('line',{x1:9,y1:-50,x2:9,y2:-40,stroke:'#c42640','stroke-width':1.5},tng);
+/*V5YAMA*/const lidL=el('path',{d:'M-72.5,-146 A30,30 0 0 1 -19.5,-146 Z',fill:'#22252b'},head), lidR=el('path',{d:'M19.5,-146 A30,30 0 0 1 72.5,-146 Z',fill:'#22252b'},head);
+el('path',{d:'M-80,-196 Q-50,-222 -18,-200',fill:'none',stroke:'#22252b','stroke-width':8,'stroke-linecap':'round'},head);
+el('path',{d:'M18,-196 Q48,-206 80,-192',fill:'none',stroke:'#22252b','stroke-width':8,'stroke-linecap':'round'},head);
 const wink=el('path',{d:'M18,-128 Q46,-112 74,-128',fill:'none',stroke:'#14171c','stroke-width':7,'stroke-linecap':'round'},head);
 const six=T('2',540,1215,150,GOLD,{opacity:0,filter:'url(#glow)'}), five=T('3',540,1215,150,GOLD,{opacity:0,filter:'url(#glow)'});
 const dun=TS([['Geçen cevap: ',CY],['√8 = ',WH],['2',GOLD],['√2',CY]],540,620,56,{opacity:0});
@@ -189,7 +192,7 @@ function extra(t){
  tng.setAttribute('opacity',wk?1:0); tng.setAttribute('transform',`translate(0,${wk?0:-12})`);
  wink.setAttribute('opacity',wk?1:0); if(wk){eR.setAttribute('ry',2);[iR,pR,hR].forEach(e=>e.setAttribute('opacity',0));}
  const big=Math.max(...[6.5,20.8].map(k=>t>k&&t<k+1.2?Math.sin(Math.PI*(t-k)/1.2):0)); [iL,iR].forEach(e=>e.setAttribute('r',19+5*big)); [pL,pR].forEach(e=>e.setAttribute('r',10+4*big));
- [chL,chR].forEach(e=>e.setAttribute('opacity',.45+.25*Math.max(big,wk?1:0)));
+ [chL,chR].forEach(e=>e.setAttribute('opacity',.07+.05*Math.max(big,wk?1:0)));
  wsh.setAttribute('x',300+(((t*330)%1700+1700)%1700)-300);
  WSP.forEach((e,i)=>{const q=.5+.5*Math.sin(t*4+i*1.9), [x,y]=[[210,1742],[872,1818],[700,1734],[380,1826]][i]; e.setAttribute('opacity',q); e.setAttribute('transform',`translate(${x},${y}) scale(${.35+.65*q}) rotate(${t*50}) translate(${-x},${-y})`)});
  // cam buton: salto ile giriş, parıltı, yıldızlar
