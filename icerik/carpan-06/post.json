@@ -12,13 +12,15 @@
     "mathlemur"
   ],
   "kaynak": "Asal çarpanlara ayırma (bölen listesi / çarpan ağacı); özgün Mathlemur tasarımı ve sayı setleri",
-  "durum": "onay-bekliyor",
+  "durum": "onaylandi",
   "ana_izgara": false,
   "kayit": [
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
-    "2 Ara: seslendirildi (Charon), süre/ölçek kontrolü geçti; Paket 4 onayı bekleniyor"
-  ]
+    "2 Ara: seslendirildi (Charon), süre/ölçek kontrolü geçti; Paket 4 onayı bekleniyor",
+    "2 Ara 12:05 kullanıcı onayı; 3 Ara 21:50 için zamanlandı"
+  ],
+  "yayin_zamani": "2026-12-03T21:50:00+03:00"
 }
