@@ -12,11 +12,13 @@
     "mathlemur"
   ],
   "kaynak": "Negatif üs hatası + ters çevirme; özgün Mathlemur tasarımı ve sayı setleri",
-  "durum": "onay-bekliyor",
+  "durum": "onaylandi",
   "ana_izgara": false,
   "kayit": [
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
-    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)"
-  ]
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "kullanıcı onayı 5 Ara 17:49; 6 Ara için zamanlandı"
+  ],
+  "yayin_zamani": "2026-12-06T14:10:00+03:00"
 }
