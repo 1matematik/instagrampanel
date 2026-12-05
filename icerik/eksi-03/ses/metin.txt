@@ -1,0 +1,11 @@
+Merhaba, ben Matlemur! Beş üzeri eksi üç eksi yüz yirmi beş mi?
+Geçen cevap: parantez içinde iki bölü beş, üzeri eksi iki, yirmi beş bölü dört.
+Hayır! Dikkat! Eksi üs, sonucu eksi yapmaz.
+Eksi üs bir komuttur: ters çevir!
+Beş, beş bölü bir olur. Çevir: bir bölü beş, üssü artı üç.
+Parantez içinde bir bölü beş, üzeri üç: bir bölü yüz yirmi beş.
+Kesirde de aynı: parantez içinde dört bölü üç, üzeri eksi iki.
+Çevir: parantez içinde üç bölü dört, üzeri iki. Dokuz bölü on altı!
+Kural: ters çevir, üs artı olsun.
+Sıra sende: parantez içinde bir bölü iki, üzeri eksi beş?
+Yarın yine buluşalım!

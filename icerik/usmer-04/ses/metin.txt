@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! On üzeri eksi iki neden bir bölü yüz? Merdivene bak.
+Geçen cevap: on üzeri eksi dört, bir bölü on bin.
+On üzeri üç, bin. Her basamak aşağı, ona böl.
+On üzeri iki, yüz. On üzeri bir, on.
+On üzeri sıfır: bir. Dikkat! Sıfır değil, bir!
+Devam et: On üzeri eksi bir, bir bölü on. On üzeri eksi iki, bir bölü yüz.
+Kural: a üzeri eksi n, bir bölü a üzeri n.
+Sıra sende: dört üzeri eksi üç kaç?
+Yarın yine buluşalım!

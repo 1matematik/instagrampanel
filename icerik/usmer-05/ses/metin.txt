@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Dört üzeri eksi iki neden bir bölü on altı? Merdivene bak.
+Geçen cevap: dört üzeri eksi üç, bir bölü altmış dört.
+Dört üzeri üç, altmış dört. Her basamak aşağı, dörde böl.
+Dört üzeri iki, on altı. Dört üzeri bir, dört.
+Dört üzeri sıfır: bir. Dikkat! Sıfır değil, bir!
+Devam et: Dört üzeri eksi bir, bir bölü dört. Dört üzeri eksi iki, bir bölü on altı.
+Kural: a üzeri eksi n, bir bölü a üzeri n.
+Sıra sende: altı üzeri eksi iki kaç?
+Yarın yine buluşalım!

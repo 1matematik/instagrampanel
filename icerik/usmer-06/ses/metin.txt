@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Altı üzeri eksi iki neden bir bölü otuz altı? Merdivene bak.
+Geçen cevap: altı üzeri eksi iki, bir bölü otuz altı.
+Altı üzeri iki, otuz altı. Her basamak aşağı, altıya böl.
+Altı üzeri bir, altı.
+Altı üzeri sıfır: bir. Dikkat! Sıfır değil, bir!
+Devam et: Altı üzeri eksi bir, bir bölü altı. Altı üzeri eksi iki, bir bölü otuz altı.
+Kural: a üzeri eksi n, bir bölü a üzeri n.
+Sıra sende: beş üzeri eksi üç kaç?
+Yarın yine buluşalım!

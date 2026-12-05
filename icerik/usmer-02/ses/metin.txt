@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Üç üzeri eksi iki neden bir bölü dokuz? Merdivene bak.
+Geçen cevap: dört üzeri eksi iki, bir bölü on altı.
+Üç üzeri üç, yirmi yedi. Her basamak aşağı, üçe böl.
+Üç üzeri iki, dokuz. Üç üzeri bir, üç.
+Üç üzeri sıfır: bir. Dikkat! Sıfır değil, bir!
+Devam et: Üç üzeri eksi bir, bir bölü üç. Üç üzeri eksi iki, bir bölü dokuz.
+Kural: a üzeri eksi n, bir bölü a üzeri n.
+Sıra sende: iki üzeri eksi beş kaç?
+Yarın yine buluşalım!

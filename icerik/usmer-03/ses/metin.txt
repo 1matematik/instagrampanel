@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Beş üzeri eksi üç neden bir bölü yüz yirmi beş? Merdivene bak.
+Geçen cevap: iki üzeri eksi beş, bir bölü otuz iki.
+Beş üzeri üç, yüz yirmi beş. Her basamak aşağı, beşe böl.
+Beş üzeri iki, yirmi beş. Beş üzeri bir, beş.
+Beş üzeri sıfır: bir. Dikkat! Sıfır değil, bir!
+Devam et: Beş üzeri eksi bir, bir bölü beş. Beş üzeri eksi iki, bir bölü yirmi beş.
+Beş üzeri eksi üç, bir bölü yüz yirmi beş.
+Kural: a üzeri eksi n, bir bölü a üzeri n.
+Sıra sende: on üzeri eksi dört kaç?
+Yarın yine buluşalım!

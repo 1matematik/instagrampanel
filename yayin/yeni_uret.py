@@ -250,8 +250,239 @@ def carpan_video(no):
                f"Dikkat: üsler sayılmaz, 1 asal değildir!\n\nSıra sende: {ss} sayısını asal çarpanlarına ayır. Cevabı yorumlara yaz!" + SON_ETIKET)
     return v, cap_txt, 'Asal çarpanlara ayırma (bölen listesi / çarpan ağacı); özgün Mathlemur tasarımı ve sayı setleri'
 
+
+# ================================================================ ÜSLÜ FORMATLAR (Gün 3, 4, 8, 9)
+from decimal import Decimal
+_SUP = {**{str(i): c for i, c in enumerate('⁰¹²³⁴⁵⁶⁷⁸⁹')}, '-': '⁻'}
+def sup(n): return ''.join(_SUP[c] for c in str(n))
+DAT = {2: 'ikiye', 3: 'üçe', 4: 'dörde', 5: 'beşe', 6: 'altıya', 10: 'ona'}
+def ters_ses(a, n):   # a üzeri eksi n
+    return f'{soz(a)} üzeri eksi {soz(n)}'
+
+def sira_ve_bye(v, bk_prev, sira_ses, sira_alt, sira_satir):
+    bs = v.line(sira_ses, sira_alt)
+    v.line("Yarın yine buluşalım!")
+    v.kart('sira', bs, bs + 1, sira_satir, y=1010)
+    return bs
+
+def gecen(v, onc_ses, onc_alt):
+    bg = v.line('Geçen cevap: ' + onc_ses, 'Geçen cevap: ' + onc_alt)
+    v.add(x=540, y=520, txt='Geçen cevap: ' + onc_alt, s=36, c=CY, mw=940, b0=bg, b1=bg + 1)
+    return bg
+
+# ---------------------------------------------------------------- ÜS MERDİVENİ
+USMER = [(2, [16, 8, 4, 2, 1, (1, 2), (1, 4), (1, 8)], (4, 2)), (3, [27, 9, 3, 1, (1, 3), (1, 9)], (2, 5)),
+         (5, [125, 25, 5, 1, (1, 5), (1, 25), (1, 125)], (10, 4)), (10, [1000, 100, 10, 1, (1, 10), (1, 100)], (4, 3)),
+         (4, [64, 16, 4, 1, (1, 4), (1, 16)], (6, 2)), (6, [36, 6, 1, (1, 6), (1, 36)], (5, 3))]
+def fv(x): return str(x) if isinstance(x, int) else f'{x[0]}/{x[1]}'
+def fs(x): return soz(x) if isinstance(x, int) else f'bir bölü {soz(x[1])}'
+
+def usmer_video(no):
+    a, lad, (sb, sn) = USMER[no - 1]
+    z = lad.index(1); e0 = z; m = len(lad) - 1 - z   # e0: en üst üs
+    v = V(f'usmer-{no:02d}', f'Üs Merdiveni {no}: {a} tabanı, eksi üsler', 'ÜS MERDİVENİ', no)
+    v.line(f"Merhaba, ben Matlemur! {cap(ters_ses(a, m))} neden {fs(lad[-1])}? Merdivene bak.", f"Merhaba, ben Matlemur! {a}{sup(-m)} neden {fv(lad[-1])}? Merdivene bak.")
+    if no > 1:
+        pa, pl, (pb, pn) = USMER[no - 2]
+        gecen(v, f"{ters_ses(*USMER[no - 2][2])}, bir bölü {soz(USMER[no - 2][2][0] ** USMER[no - 2][2][1])}.", f"{USMER[no - 2][2][0]}{sup(-USMER[no - 2][2][1])} = 1/{USMER[no - 2][2][0] ** USMER[no - 2][2][1]}")
+    rows = {}
+    def row(i, b, d=0.0):
+        e = e0 - i; y = 560 + i * 64
+        rows[i] = dict(b=b, y=y, e=e)
+        v.add(x=560, y=y, txt=f"{a}{sup(e)} = {fv(lad[i])}", s=54, c=WH, b0=b, b1=None, d=d)
+        if i > 0: v.add(x=215, y=y, txt=f"÷ {a}", s=34, c=CY, b0=b, b1=None, d=d)
+    b1 = v.line(f"{cap(soz(a))} üzeri {soz(e0)}, {soz(lad[0])}. Her basamak aşağı, {DAT[a]} böl.", f"{a}{sup(e0)} = {lad[0]}. Her basamak aşağı, {a}'ya böl.")
+    row(0, b1)
+    pos = list(range(1, z)); k = 0
+    while k < len(pos):
+        ch = pos[k:k + 2]
+        bb = v.line(' '.join(f"{cap(soz(a))} üzeri {soz(e0 - i)}, {soz(lad[i])}." for i in ch), ' '.join(f"{a}{sup(e0 - i)} = {lad[i]}." for i in ch))
+        for j, i in enumerate(ch): row(i, bb, .3 * j)
+        k += 2
+    bz = v.line(f"{cap(soz(a))} üzeri sıfır: bir. Dikkat! Sıfır değil, bir!", f"{a}⁰ = 1. Dikkat! Sıfır değil, bir!")
+    row(z, bz)
+    rows[z]['dik'] = True
+    v.add(x=560, y=560 + z * 64, txt=f"{a}⁰ = 1", s=54, c=KIRMIZI, b0=bz, d=.1, b1=None)
+    v.add(x=880, y=560 + z * 64, txt='0 DEĞİL, 1!', s=36, c=KIRMIZI, b0=bz, d=.2, b1=None)
+    neg = list(range(z + 1, len(lad))); k = 0
+    first = True
+    while k < len(neg):
+        ch = neg[k:k + 2]
+        pre = 'Devam et: ' if first else ''
+        bb = v.line(pre + ' '.join(f"{cap(soz(a))} üzeri eksi {soz(i - z)}, {fs(lad[i])}." for j, i in enumerate(ch)),
+                    pre + ' '.join(f"{a}{sup(-(i - z))} = {fv(lad[i])}." for i in ch))
+        for j, i in enumerate(ch): row(i, bb, .3 * j)
+        first = False; k += 2
+    bk = v.line("Kural: a üzeri eksi n, bir bölü a üzeri n.", "Kural: a üzeri eksi n, bir bölü a üzeri n.")
+    bs = v.line(f"Sıra sende: {ters_ses(sb, sn)} kaç?", f"Sıra sende: {sb}{sup(-sn)} kaç?")
+    v.line("Yarın yine buluşalım!")
+    # önceki satırlar (merdiven) kural anında kaybolur; kuralı tek kartta özetle
+    for it in v.items:
+        if it.get('b1', 0) is None: it['b1'] = bk
+    v.kart('kural', bk, bs, [(f"a{'⁻ⁿ'} = 1 / aⁿ", 64, GOLD), (f"{a}{sup(-m)} = 1/{a ** m}", 46, YESIL)], y=1040)
+    v.kart('sira', bs, bs + 1, [(f"{sb}{sup(-sn)} = ?", 80, GOLD), ("kesir olarak yaz ↓", 36, WH)], y=1010)
+    cap_txt = (f"ÜS MERDİVENİ • Bölüm {no} 🪜\n\n{a} tabanında merdiven: " + ', '.join(fv(x) for x in lad) +
+               f"\nKural: a{'⁻ⁿ'} = 1/aⁿ\nDikkat: {a}⁰ = 1 (sıfır değil!)\n\nSıra sende: {sb}{sup(-sn)} kaç? Cevabı yorumlara yaz!" + SON_ETIKET)
+    return v, cap_txt, 'Negatif üs (merdiven deseni); özgün Mathlemur tasarımı ve sayı setleri'
+
+# ---------------------------------------------------------------- EKSİ TUZAĞI
+EKSI = [((2, 4), (5, 2, 2), (3, 4, 2)), ((3, 2), (2, 3, 3), (2, 5, 2)), ((5, 3), (4, 3, 2), (1, 2, 5)),
+        ((10, 3), (1, 2, 4), (2, 3, 2)), ((4, 2), (2, 5, 2), (3, 2, 3)), ((2, 5), (3, 2, 3), (1, 3, 3))]
+def frs(p, q): return f'{p}/{q}' if q != 1 else str(p)
+def frsp(p, q): return soz(p) if q == 1 else f'{soz(p)} bölü {soz(q)}'
+def par(p, q): return soz(p) if q == 1 else f'parantez içinde {soz(p)} bölü {soz(q)},'
+
+def eksi_video(no):
+    (a, n), (p, q, mm), (sp_, sq, sm) = EKSI[no - 1]
+    val = a ** n
+    v = V(f'eksi-{no:02d}', f'Eksi Tuzağı {no}: {a}{sup(-n)} eksi mi?', 'EKSİ TUZAĞI', no)
+    v.line(f"Merhaba, ben Matlemur! {cap(ters_ses(a, n))} eksi {soz(val)} mi?", f"Merhaba, ben Matlemur! {a}{sup(-n)} = −{val} mi?")
+    if no > 1:
+        pp, pq, pm = EKSI[no - 2][2]; pr = (pq ** pm, pp ** pm)
+        gecen(v, f"{par(pp, pq)} üzeri eksi {soz(pm)}, {frsp(*pr)}.", f"({frs(pp, pq)}){sup(-pm)} = {frs(*pr)}")
+    b0 = 1 + (1 if no > 1 else 0)
+    v.add(x=540, y=660, txt=f"{a}{sup(-n)} = −{val} ?", s=92, c=WH, b0=0, b1=b0 + 2, rc=[b0, '#12345e', KIRMIZI, KIRMIZI])
+    bd = b0
+    v.line("Hayır! Dikkat! Eksi üs, sonucu eksi yapmaz.")
+    v.add(x=900, y=545, txt='✗', s=110, c=KIRMIZI, b0=bd, b1=bd + 2)
+    v.kart('dikkat', bd, bd + 1, [("EKSİ ÜS ≠ EKSİ SONUÇ", 46, '#ffb3b3'), (f"{a}{sup(-n)} negatif değil!", 40, WH)], y=1040)
+    bc = v.line("Eksi üs bir komuttur: ters çevir!")
+    v.kart('kural', bc, bc + 1, [("EKSİ ÜS = KOMUT", 44, WH), ("TERS ÇEVİR!", 60, YESIL)], y=1040)
+    bt = v.line(f"{cap(soz(a))}, {soz(a)} bölü bir olur. Çevir: bir bölü {soz(a)}, üssü artı {soz(n)}.", f"{a} = {a}/1. Çevir: 1/{a}, üs +{n}.")
+    v.add(x=540, y=660, txt=f"{a}{sup(-n)}", s=90, c=WH, b0=bt, b1=bt + 1)
+    v.add(x=540, y=800, txt=f"({a}/1)  →  (1/{a})", s=64, c=GOLD, b0=bt, b1=bt + 1, d=.3)
+    v.add(x=540, y=920, txt=f"üs: −{n}  →  +{n}", s=56, c=CY, b0=bt, b1=bt + 1, d=.6)
+    br = v.line(f"Parantez içinde bir bölü {soz(a)}, üzeri {soz(n)}: bir bölü {soz(val)}.", f"(1/{a}){sup(n)} = 1/{val}")
+    v.add(x=540, y=660, txt=f"(1/{a}){sup(n)} = 1/{val}", s=82, c=YESIL, b0=br, b1=br + 1)
+    v.add(x=540, y=790, txt='✓', s=110, c=YESIL, b0=br, b1=br + 1, d=.3)
+    bf = v.line(f"Kesirde de aynı: {par(p, q)} üzeri eksi {soz(mm)}.", f"Kesirde de aynı: ({frs(p, q)}){sup(-mm)}")
+    v.add(x=540, y=640, txt=f"({frs(p, q)}){sup(-mm)}", s=100, c=WH, b0=bf, b1=None)
+    pr = (q ** mm, p ** mm)
+    bz = v.line(f"Çevir: {par(q, p)} üzeri {soz(mm)}. {cap(frsp(*pr))}!" if p != 1 else f"Çevir: {soz(q)} üzeri {soz(mm)}. {cap(soz(q ** mm))}!",
+                f"Çevir: ({frs(q, p)}){sup(mm)} = {frs(*pr)}")
+    v.add(x=540, y=780, txt=f"= ({frs(q, p)}){sup(mm)}", s=84, c=GOLD, b0=bz, b1=None)
+    v.add(x=540, y=915, txt=f"= {frs(*pr)}" if pr[1] != 1 else f"= {pr[0]}", s=96, c=YESIL, b0=bz, d=.4, b1=None)
+    bk = v.line("Kural: ters çevir, üs artı olsun.")
+    bs = v.line(f"Sıra sende: {par(sp_, sq)} üzeri eksi {soz(sm)}?", f"Sıra sende: ({frs(sp_, sq)}){sup(-sm)} = ?")
+    v.line("Yarın yine buluşalım!")
+    for it in v.items:
+        if it.get('b1', 0) is None: it['b1'] = bk
+    v.kart('kural', bk, bs, [("TERS ÇEVİR, ÜS ARTI", 56, GOLD), (f"({frs(p, q)}){sup(-mm)} → ({frs(q, p)}){sup(mm)}", 44, WH)], y=1040)
+    v.kart('sira', bs, bs + 1, [(f"({frs(sp_, sq)}){sup(-sm)} = ?", 76, GOLD), ("ters çevir, hesapla ↓", 36, WH)], y=1010)
+    cap_txt = (f"EKSİ TUZAĞI • Bölüm {no} ⚠️\n\n{a}{sup(-n)} = −{val} DEĞİL, 1/{val} ✅\n({frs(p, q)}){sup(-mm)} = {frs(*pr)}\nKural: ters çevir, üs artı olsun.\n\n"
+               f"Sıra sende: ({frs(sp_, sq)}){sup(-sm)} kaç? Cevabı yorumlara yaz!" + SON_ETIKET)
+    return v, cap_txt, 'Negatif üs hatası + ters çevirme; özgün Mathlemur tasarımı ve sayı setleri'
+
+# ---------------------------------------------------------------- VİRGÜL TRENİ
+def dec_fmt(d):
+    t = format(d.normalize(), 'f')
+    if '.' in t: t = t.rstrip('0').rstrip('.')
+    return t.replace('.', ',')
+def kay(m, e, k):   # k>0 sağa
+    d = Decimal(m.replace(',', '.')) * (Decimal(10) ** k)
+    return dec_fmt(d), e - k
+def dec_ses(m):
+    ip, _, fp = m.partition(',')
+    s = soz(int(ip))
+    return s if not fp else s + ' virgül ' + ' '.join(soz(int(c)) if c != '0' else 'sıfır' for c in fp)
+def us10(e): return f"on üzeri {soz(e)}" if e >= 0 else f"on üzeri eksi {soz(-e)}"
+def form_ses(m, e): return f"{dec_ses(m)} çarpı {us10(e)}"
+VIRGUL = [(('345,6', 7), [-1, -1]), (('72,5', -4), [-1, 2]), (('0,048', 9), [1, 1]), (('912', -8), [-2, 1]), (('5,07', 12), [1, -2]), (('0,0063', -2), [3, 1])]
+KAYS = {1: 'bir', 2: 'iki', 3: 'üç'}
+
+def virgul_video(no):
+    (m0, e0), moves = VIRGUL[no - 1]
+    v = V(f'virgul-{no:02d}', f'Virgül Treni {no}: {m0}·10{sup(e0)}', 'VİRGÜL TRENİ', no)
+    v.line("Merhaba, ben Matlemur! Virgülü kaydırdıkça sayı aynı kalıyor. Nasıl?")
+    if no > 1:
+        pm, pe = VIRGUL[no - 2][0]; r = kay(pm, pe, 2)
+        gecen(v, form_ses(*r) + '.', f"{r[0]}·10{sup(r[1])}")
+    forms = [(m0, e0)]
+    for k in moves: forms.append(kay(forms[-1][0], forms[-1][1], k))
+    ys = [590, 740, 890]
+    b = v.line(f"{cap(form_ses(m0, e0))}.", f"{m0}·10{sup(e0)}")
+    v.add(x=540, y=ys[0], txt=f"{m0} · 10{sup(e0)}", s=76, c=WH, b0=b, b1=None)
+    bl = []
+    for i, k in enumerate(moves, 1):
+        yon = 'sola' if k < 0 else 'sağa'; art = 'artar' if k < 0 else 'azalır'
+        ks = KAYS[abs(k)]
+        bb = v.line(f"Virgül {ks} {yon}, üs {ks} {art}: {form_ses(*forms[i])}.", f"Virgül {abs(k)} {yon}, üs {abs(k)} {art}: {forms[i][0]}·10{sup(forms[i][1])}")
+        bl.append(bb)
+        v.add(x=540, y=ys[i] - 78, txt=f"virgül {'◀' if k < 0 else '▶'} {abs(k)}   •   üs {'+' if k < 0 else '−'}{abs(k)}", s=34, c=CY, b0=bb, b1=None)
+        v.add(x=540, y=ys[i], txt=f"{forms[i][0]} · 10{sup(forms[i][1])}", s=76, c=GOLD if i == 2 else WH, b0=bb, b1=None, d=.3)
+    bk = v.line("Kural: sola kayınca üs artar, sağa kayınca üs azalır.")
+    a_, b_ = e0, e0 + (1 if moves[0] < 0 else -1)
+    if e0 < 0: dik = f"Dikkat! Eksi üste de aynı: eksi {soz(-a_)}'{'dan' if False else ''}"
+    if e0 < 0 and moves[0] < 0: dik, dalt = f"Dikkat! Eksi üste de kural aynı: üs eksi {soz(-a_)} iken eksi {soz(-b_)} olur, yani yine artar!", f"Dikkat! Eksi üste de aynı: {a_} → {b_} (artar!)"
+    else: dik, dalt = "Dikkat! Sağa kayınca üs küçülür, sola kayınca büyür.", "Dikkat! Sağa kayınca üs küçülür, sola kayınca büyür."
+    bd = v.line(dik, dalt)
+    r2 = kay(m0, e0, 2)
+    bs = v.line("Sıra sende: virgülü iki sağa kaydır, üs kaç olur?")
+    v.line("Yarın yine buluşalım!")
+    for it in v.items:
+        if it.get('b1', 0) is None: it['b1'] = bk
+    v.kart('kural', bk, bd, [("SOLA → ÜS ARTAR", 52, GOLD), ("SAĞA → ÜS AZALIR", 52, YESIL)], y=1040)
+    v.kart('dikkat', bd, bs, [(dalt.replace('Dikkat! ', ''), 40, '#ffb3b3'), ("kural her zaman aynı", 36, WH)], y=1040)
+    v.kart('sira', bs, bs + 1, [(f"{m0}·10{sup(e0)}", 66, GOLD), ("virgülü 2 sağa kaydır ↓", 38, WH)], y=1010)
+    cap_txt = (f"VİRGÜL TRENİ • Bölüm {no} 🚂\n\n{m0}·10{sup(e0)} = " + ' = '.join(f"{x}·10{sup(y)}" for x, y in forms[1:]) +
+               f"\nKural: sola kayınca üs artar, sağa kayınca azalır.\n\nSıra sende: virgülü iki sağa kaydır, üs kaç olur? Cevabı yorumlara yaz!" + SON_ETIKET)
+    return v, cap_txt, '10 un tam sayı kuvvetleri (virgül kaydırma); özgün Mathlemur tasarımı ve sayı setleri'
+def ters_ses_k(a, b): return f"eksi {soz(a)}'{'dan' if a in (1, 2, 3, 4, 5, 8, 9, 10, 11, 13, 14) else 'den'} eksi {soz(b)}'{'e' if b in (2, 4, 5, 7, 9, 10) else 'a'} çıkılır"
+
+# ---------------------------------------------------------------- YARI TERAZİSİ
+def P(b, e): return f"{b}{sup(e)}"
+_UN = {c: k for k, c in _SUP.items()}
+def us_ses(t):   # '2⁷⁹' -> 'iki üzeri yetmiş dokuz'
+    i = next(k for k, ch in enumerate(t) if ch in _UN)
+    return f"{soz(int(t[:i]))} üzeri {soz(int(''.join(_UN[c] for c in t[i:])))}"
+YARI = [
+ dict(q=("2⁸⁰'in yarısı", "iki üzeri seksen sayısının yarısı"), t=P(2, 40), a=P(2, 79), e1=("2⁸⁰ ÷ 2", "İki üzeri seksen bölü iki."), e2=("2⁸⁰ = 2⁷⁹ · 2", "İki üzeri seksen, iki üzeri yetmiş dokuz çarpı iki."),
+      cizgi="Biri götürdük", kural=("YARISI: ÜS 1 AZALIR", "Kural: ikiye bölünürse üs bir azalır."), sira=("2¹⁰⁰'ün yarısı", "iki üzeri yüz sayısının yarısı"), sa=P(2, 99)),
+ dict(q=("2⁵⁰ + 2⁵⁰", "iki üzeri elli artı iki üzeri elli"), t=P(2, 100), a=P(2, 51), e1=("2 · 2⁵⁰", "İki tane iki üzeri elli: iki çarpı iki üzeri elli."), e2=("2¹ · 2⁵⁰ = 2⁵¹", "Üsler toplanır: bir artı elli, elli bir."),
+      kural=("TANE = TABAN → ÜS +1", "Kural: tane sayısı tabana eşitse üs bir artar."), sira=("3²⁰ + 3²⁰ + 3²⁰", "üç tane üç üzeri yirmi toplamı"), sa=P(3, 21)),
+ dict(q=("2⁶⁰ · 8", "iki üzeri altmış çarpı sekiz"), t=P(2, 180), a=P(2, 63), e1=("8 = 2³", "Sekiz, iki üzeri üç."), e2=("2⁶⁰ · 2³ = 2⁶³", "Taban aynı: üsler toplanır, altmış artı üç, altmış üç."),
+      kural=("TABANI EŞİTLE, ÜSLERİ TOPLA", "Kural: tabanı eşitle, üsleri topla."), sira=("2⁴⁰ · 16", "iki üzeri kırk çarpı on altı"), sa=P(2, 44)),
+ dict(q=("3⁴⁰ + 3⁴⁰ + 3⁴⁰", "üç tane üç üzeri kırk toplamı"), t=P(3, 120), a=P(3, 41), e1=("3 · 3⁴⁰", "Üç tane üç üzeri kırk: üç çarpı üç üzeri kırk."), e2=("3¹ · 3⁴⁰ = 3⁴¹", "Üsler toplanır: bir artı kırk, kırk bir."),
+      kural=("TANE = TABAN → ÜS +1", "Kural: tane sayısı tabana eşitse üs bir artar."), sira=("5 tane 5¹⁰", "beş tane beş üzeri on toplamı"), sa=P(5, 11)),
+ dict(q=("4³⁰'un yarısı", "dört üzeri otuz sayısının yarısı"), t=P(4, 15), a=P(2, 59), e1=("4 = 2²  →  4³⁰ = 2⁶⁰", "Dört, iki kare. Dört üzeri otuz, iki üzeri altmış."), e2=("2⁶⁰ ÷ 2 = 2⁵⁹", "Yarısı: iki üzeri altmış bölü iki, iki üzeri elli dokuz."),
+      kural=("ÖNCE TABANI EŞİTLE", "Kural: önce tabanı eşitle, sonra yarısını al."), sira=("16¹⁰'un yarısı", "on altı üzeri on sayısının yarısı"), sa=P(2, 39)),
+ dict(q=("5 tane 5²⁵", "beş tane beş üzeri yirmi beş toplamı"), t=P(5, 125), a=P(5, 26), e1=("5 · 5²⁵", "Beş tane beş üzeri yirmi beş: beş çarpı beş üzeri yirmi beş."), e2=("5¹ · 5²⁵ = 5²⁶", "Üsler toplanır: bir artı yirmi beş, yirmi altı."),
+      kural=("TANE = TABAN → ÜS +1", "Kural: tane sayısı tabana eşitse üs bir artar."), sira=("2⁷⁰ + 2⁷⁰", "iki üzeri yetmiş artı iki üzeri yetmiş"), sa=P(2, 71)),
+]
+def yari_video(no):
+    d = YARI[no - 1]
+    v = V(f'yari-{no:02d}', f'Yarı Terazisi {no}: {d["q"][0]}', 'YARI TERAZİSİ', no)
+    v.line(f"Merhaba, ben Matlemur! {cap(d['q'][1])} kaç?", f"Merhaba, ben Matlemur! {d['q'][0]} kaç?")
+    if no > 1:
+        pd = YARI[no - 2]
+        gecen(v, f"{pd['sira'][1]}, {us_ses(pd['sa'])}.", f"{pd['sira'][0]} = {pd['sa']}")
+    v.add(x=540, y=560, txt=f"{d['q'][0]} = ?", s=80, c=WH, b0=0, b1=None)
+    v.line("Terazinin bir kefesine yanlış, ötekine doğru cevabı koyacağım.")
+    bh = v.line(f"Herkes {us_ses(d['t'])} der. Dikkat! Yanlış!", f"Herkes {d['t']} der. Dikkat! Yanlış!")
+    v.add(x=290, y=730, w=420, h=150, rx=26, fill='#4a1620', stroke=KIRMIZI, sw=6, txt=f"{d['t']}  ✗", s=76, c='#ffb3b3', b0=bh, b1=None)
+    b1 = v.line(d['e1'][1], d['e1'][0])
+    v.add(x=540, y=890, txt=d['e1'][0], s=58, c=CY, mw=900, b0=b1, b1=None)
+    b2 = v.line(d['e2'][1], d['e2'][0])
+    v.add(x=540, y=980, txt=d['e2'][0], s=58, c=GOLD, mw=900, b0=b2, b1=None)
+    b3 = v.line(f"Doğru cevap: {us_ses(d['a'])}!", f"Doğru cevap: {d['a']}!")
+    v.add(x=790, y=730, w=420, h=150, rx=26, fill='#14522e', stroke=YESIL, sw=6, txt=f"{d['a']}  ✓", s=76, c='#9dffb0', b0=b3, b1=None)
+    bk = v.line(d['kural'][1])
+    bs = v.line(f"Sıra sende: {d['sira'][1]}?", f"Sıra sende: {d['sira'][0]}?")
+    v.line("Yarın yine buluşalım!")
+    for it in v.items:
+        if it.get('b1', 0) is None: it['b1'] = bk
+    v.kart('kural', bk, bs, [(d['kural'][0], 48, GOLD), (f"{d['q'][0]} = {d['a']}", 54, YESIL)], y=1040)
+    v.kart('sira', bs, bs + 1, [(d['sira'][0] + ' = ?', 70, GOLD), ("üslü yaz ↓", 36, WH)], y=1010)
+    cap_txt = (f"YARI TERAZİSİ • Bölüm {no} ⚖️\n\n{d['q'][0]} = {d['a']} ✅ (herkes {d['t']} der ❌)\n{d['e1'][0]}\n{d['e2'][0]}\n\n"
+               f"Sıra sende: {d['sira'][0]} kaç? Cevabı yorumlara yaz!" + SON_ETIKET)
+    return v, cap_txt, 'Üslü sayıların yarısı/toplamı/çarpımı; özgün Mathlemur tasarımı ve sayı setleri'
+
 GENEL = {'asal': lambda: [asal_video(i) for i in range(1, 7)],
-         'carpan': lambda: [carpan_video(i) for i in range(1, 7)]}
+         'carpan': lambda: [carpan_video(i) for i in range(1, 7)],
+         'usmer': lambda: [usmer_video(i) for i in range(1, 7)],
+         'eksi': lambda: [eksi_video(i) for i in range(1, 7)],
+         'virgul': lambda: [virgul_video(i) for i in range(1, 7)],
+         'yari': lambda: [yari_video(i) for i in range(1, 7)]}
 
 if __name__ == '__main__':
     secim = sys.argv[1:] or list(GENEL)

@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Virgülü kaydırdıkça sayı aynı kalıyor. Nasıl?
+Geçen cevap: beş yüz yedi çarpı on üzeri on.
+Sıfır virgül sıfır sıfır altı üç çarpı on üzeri eksi iki.
+Virgül üç sağa, üs üç azalır: altı virgül üç çarpı on üzeri eksi beş.
+Virgül bir sağa, üs bir azalır: altmış üç çarpı on üzeri eksi altı.
+Kural: sola kayınca üs artar, sağa kayınca üs azalır.
+Dikkat! Sağa kayınca üs küçülür, sola kayınca büyür.
+Sıra sende: virgülü iki sağa kaydır, üs kaç olur?
+Yarın yine buluşalım!

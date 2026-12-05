@@ -1,0 +1,11 @@
+Merhaba, ben Matlemur! On üzeri eksi üç eksi bin mi?
+Geçen cevap: parantez içinde bir bölü iki, üzeri eksi beş, otuz iki.
+Hayır! Dikkat! Eksi üs, sonucu eksi yapmaz.
+Eksi üs bir komuttur: ters çevir!
+On, on bölü bir olur. Çevir: bir bölü on, üssü artı üç.
+Parantez içinde bir bölü on, üzeri üç: bir bölü bin.
+Kesirde de aynı: parantez içinde bir bölü iki, üzeri eksi dört.
+Çevir: iki üzeri dört. On altı!
+Kural: ters çevir, üs artı olsun.
+Sıra sende: parantez içinde iki bölü üç, üzeri eksi iki?
+Yarın yine buluşalım!

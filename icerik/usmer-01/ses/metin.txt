@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! İki üzeri eksi üç neden bir bölü sekiz? Merdivene bak.
+İki üzeri dört, on altı. Her basamak aşağı, ikiye böl.
+İki üzeri üç, sekiz. İki üzeri iki, dört.
+İki üzeri bir, iki.
+İki üzeri sıfır: bir. Dikkat! Sıfır değil, bir!
+Devam et: İki üzeri eksi bir, bir bölü iki. İki üzeri eksi iki, bir bölü dört.
+İki üzeri eksi üç, bir bölü sekiz.
+Kural: a üzeri eksi n, bir bölü a üzeri n.
+Sıra sende: dört üzeri eksi iki kaç?
+Yarın yine buluşalım!
