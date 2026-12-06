@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Bugün üslü sayının yarısını alıyoruz.
+Dikkat! İki üzeri seksenin yarısı için çoğu kişi bir üzeri kırk ya da iki üzeri kırk yazıyor. İkisi de yanlış!
+Yarısını almak ikiye bölmektir. İki üzeri seksen bölü iki, bir tane iki sadeleşir.
+Sonuç iki üzeri yetmiş dokuz. Üs sadece bir azalır.
+Kontrol: iki üzeri on, bin yirmi dört. Yarısı beş yüz on iki, yani iki üzeri dokuz.
+Kural çok kısa: iki üzeri n nin yarısı, iki üzeri n eksi bir.
+Sıra sende: dört üzeri beşin yarısı kaç? Önce tabanı ikiye eşitle!
+Cevap: dört üzeri beş bin yirmi dört, yarısı beş yüz on iki. Yani iki üzeri dokuz!
+Yarın yine buluşalım!

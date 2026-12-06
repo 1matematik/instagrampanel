@@ -546,7 +546,35 @@ def uslu_video(no):
                f"Tuzak: {d['yan']} ({d['ynot'].lower()})\n\nSıra sende: {d['sira']} Cevabı yorumlara yaz!" + SON_ETIKET)
     return v, cap_txt, 'Üslü işlemler (aynı taban, toplama/çıkarma, üssün üssü, eksi taban); özgün Mathlemur tasarımı'
 
-GENEL = {'uslu': lambda: [uslu_video(i) for i in range(1, 7)], 'asal': lambda: [asal_video(i) for i in range(1, 7)],
+# ================================================================ ÜSLÜ ATÖLYE 7 · YARISINI ALMA
+def atolye_yarisi():
+    v = V('uslu-07', 'Üslü Atölye 7: üslü sayının yarısı', 'ÜSLÜ ATÖLYE', 7)
+    b0 = v.line('Merhaba, ben Matlemur! Bugün üslü sayının yarısını alıyoruz.')
+    bw = v.line('Dikkat! İki üzeri seksenin yarısı için çoğu kişi bir üzeri kırk ya da iki üzeri kırk yazıyor. İkisi de yanlış!',
+                'Dikkat! 2⁸⁰ ÷ 2 ≠ 1⁴⁰ ve ≠ 2⁴⁰')
+    b1 = v.line('Yarısını almak ikiye bölmektir. İki üzeri seksen bölü iki, bir tane iki sadeleşir.', '2⁸⁰ ÷ 2 = 2⁸⁰ ÷ 2¹')
+    b2 = v.line('Sonuç iki üzeri yetmiş dokuz. Üs sadece bir azalır.', '= 2⁷⁹')
+    b3 = v.line('Kontrol: iki üzeri on, bin yirmi dört. Yarısı beş yüz on iki, yani iki üzeri dokuz.', '2¹⁰ = 1024  →  yarısı 512 = 2⁹')
+    b4 = b3
+    bk = v.line('Kural çok kısa: iki üzeri n nin yarısı, iki üzeri n eksi bir.')
+    bq = v.line('Sıra sende: dört üzeri beşin yarısı kaç? Önce tabanı ikiye eşitle!', 'Sıra sende: 4⁵ nin yarısı kaç? Önce tabanı 2 yap!')
+    bc = v.line('Cevap: dört üzeri beş bin yirmi dört, yarısı beş yüz on iki. Yani iki üzeri dokuz!', 'Cevap: 4⁵ = 1024 → yarısı 512 = 2⁹')
+    v.line('Yarın yine buluşalım!')
+    v.add(x=540, y=600, txt='2⁸⁰ in yarısı = ?', s=96, c=GOLD, mw=940, glow=True, b0=b0, b1=b1)
+    v.add(x=540, y=600, txt='2⁸⁰ ÷ 2 = ?', s=96, c=GOLD, mw=940, glow=True, b0=b1, b1=bk)
+    v.kart('dikkat', bw, b1, [('1⁴⁰   veya   2⁴⁰', 60, '#ffb3b3'), ('İkisi de yanlış!', 40, WH)], y=900)
+    v.add(x=540, y=760, txt='2⁸⁰ ÷ 2¹', s=60, c=WH, mw=840, b0=b1, b1=bk)
+    v.add(x=540, y=878, txt='= 2⁷⁹', s=64, c='#9dffb0', mw=840, w=900, h=100, rx=28, fill='#14522e', stroke=YESIL, sw=5, b0=b2, b1=bk)
+    v.add(x=540, y=1000, txt='2¹⁰ = 1024  →  512', s=52, c=WH, mw=840, b0=b3, b1=bk)
+    v.add(x=540, y=1100, txt='512 = 2⁹  ✓', s=56, c='#9dffb0', mw=840, w=900, h=96, rx=28, fill='#14522e', stroke=YESIL, sw=5, d=2.2, b0=b4, b1=bk)
+    v.kart('kural', bk, bq, [('2ⁿ NİN YARISI', 40, WH), ('ÜS BİR AZALIR', 54, YESIL), ('2ⁿ ÷ 2 = 2ⁿ⁻¹', 48, GOLD)], y=900)
+    v.kart('sira', bq, bc, [('4⁵ in yarısı?', 76, GOLD), ('Önce tabanı 2 yap', 38, WH)], y=900)
+    v.kart('bonus', bc, bc + 1, [('4⁵ = 1024', 56, WH), ('yarısı 512 = 2⁹', 60, GOLD)], y=900, baslik='CEVAP')
+    cap_txt = ("ÜSLÜ ATÖLYE • Bölüm 7 ✂️\n\n2⁸⁰'in yarısı: 2⁸⁰ ÷ 2 = 2⁷⁹ (üs bir azalır)\nTuzak: 1⁴⁰ ya da 2⁴⁰ ✗\n"
+               "Kontrol: 2¹⁰ = 1024, yarısı 512 = 2⁹\nCevap: 4⁵ = 1024, yarısı 512 = 2⁹\n\nSıra sende: 4⁵'in yarısı kaç? Cevabı yorumlara yaz!" + SON_ETIKET)
+    return v, cap_txt, 'Üslü sayının yarısı (üs bir azalır); özgün Mathlemur tasarımı'
+
+GENEL = {'atolye7': lambda: [atolye_yarisi()], 'uslu': lambda: [uslu_video(i) for i in range(1, 7)], 'asal': lambda: [asal_video(i) for i in range(1, 7)],
          'carpan': lambda: [carpan_video(i) for i in range(1, 7)],
          'usmer': lambda: [usmer_video(i) for i in range(1, 7)],
          'eksi': lambda: [eksi_video(i) for i in range(1, 7)],
