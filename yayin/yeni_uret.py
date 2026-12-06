@@ -27,11 +27,11 @@ class V:
     def kart(self, tip, b0, b1, satirlar, y=1040, baslik=None):
         col, fill, bas = {'kural': (YESIL, '#0f3a2a', 'KURAL'), 'dikkat': (KIRMIZI, '#4a1620', 'DİKKAT!'),
                           'sira': (CY, '#0f3050', 'SIRA SENDE'), 'bonus': (GOLD, '#3a3010', 'BONUS')}[tip]
-        n = len(satirlar); H = 70 + 62 * n
+        n = len(satirlar); H = 92 + 62 * n
         self.add(x=540, y=y, w=940, h=H, rx=34, fill=fill, stroke=col, sw=6, b0=b0, b1=b1)
-        self.add(x=540, y=y - H / 2 + 38, txt=baslik or bas, s=34, c=col, b0=b0, b1=b1, d=.1)
+        self.add(x=540, y=y - H / 2 + 40, txt=baslik or bas, s=34, c=col, b0=b0, b1=b1, d=.1)
         for i, (t, s, c) in enumerate([(a, 52, WH) if isinstance(a, str) else a for a in satirlar]):
-            self.add(x=540, y=y - H / 2 + 100 + i * 62, txt=t, s=s, c=c, mw=880, b0=b0, b1=b1, d=.2 + .1 * i)
+            self.add(x=540, y=y - H / 2 + 106 + i * 62, txt=t, s=s, c=c, mw=880, b0=b0, b1=b1, d=.2 + .1 * i)
     def cfg(self):
         b, end = MU.beats(self.ses)
         c = b[-1]
@@ -477,7 +477,76 @@ def yari_video(no):
                f"Sıra sende: {d['sira'][0]} kaç? Cevabı yorumlara yaz!" + SON_ETIKET)
     return v, cap_txt, 'Üslü sayıların yarısı/toplamı/çarpımı; özgün Mathlemur tasarımı ve sayı setleri'
 
-GENEL = {'asal': lambda: [asal_video(i) for i in range(1, 7)],
+
+# ================================================================ ÜSLÜ İŞLEMLER (6 video)
+USLU = [
+ dict(q='2³ · 2⁴ = ?', ac='Bugün üslü ifadelerde çarpmayı çözüyoruz.', yan='4⁷', ynot='Tabanlar çarpılmaz!',
+      ysp='Dikkat! Çoğu kişi tabanları çarpıp dört üzeri yedi yazıyor. Bu yanlış!',
+      adim=[('İki üzeri üç, üç tane ikinin çarpımıdır.', '2³ = 2·2·2'),
+            ('İki üzeri dört, dört tane iki.', '2⁴ = 2·2·2·2'),
+            ('Yan yana yazınca yedi tane iki çarpılır.', '2³·2⁴ = 2⁷'),
+            ('Yani üsler toplanır: üç artı dört, yedi.', '3 + 4 = 7  →  2⁷ = 128')],
+      kural=['AYNI TABAN ÇARPILIRSA', 'ÜSLER TOPLANIR', 'aᵐ · aⁿ = aᵐ⁺ⁿ'], sira='3⁵ · 3⁶ = ?', ssp='Sıra sende: üç üzeri beş çarpı üç üzeri altı, kaç üzeri kaç?', cev='3¹¹'),
+ dict(q='5⁹ ÷ 5⁶ = ?', ac='Bugün üslü ifadelerde bölmeyi çözüyoruz.', yan='9 ÷ 6 = 1,5', ynot='Üsler bölünmez!',
+      ysp='Dikkat! Çoğu kişi üsleri bölmeye çalışıyor. Bu yanlış!',
+      adim=[('Beş üzeri dokuz, dokuz tane beşin çarpımıdır.', '5⁹ = 5·5·5·5·5·5·5·5·5'),
+            ('Altta altı tane beş var. Üsttekilerle sadeleşir.', '6 tane 5 sadeleşir'),
+            ('Geriye üç tane beş kalır: yüz yirmi beş.', '5³ = 125'),
+            ('Yani üsler çıkarılır: dokuz eksi altı, üç.', '9 − 6 = 3  →  5³')],
+      kural=['AYNI TABAN BÖLÜNÜRSE', 'ÜSLER ÇIKARILIR', 'aᵐ ÷ aⁿ = aᵐ⁻ⁿ'], sira='6⁸ ÷ 6⁵ = ?', ssp='Sıra sende: altı üzeri sekiz bölü altı üzeri beş kaç eder?', cev='6³'),
+ dict(q='2⁵ + 2⁵ = ?', ac='Bugün üslü ifadelerde toplamayı çözüyoruz.', yan='2¹⁰', ynot='Üsler toplanmaz!',
+      ysp='Dikkat! Çoğu kişi üsleri toplayıp iki üzeri on yazıyor. Bu yanlış!',
+      adim=[('İki üzeri beş, otuz iki eder.', '2⁵ = 32'),
+            ('Otuz iki artı otuz iki, altmış dört.', '32 + 32 = 64'),
+            ('Altmış dört, iki üzeri altıdır. İki tane aynı terim, iki katı demek.', '2 · 2⁵ = 2⁶ = 64'),
+            ('Üç tane üç üzeri beş toplanırsa, üç üzeri altı olur.', '3⁵ + 3⁵ + 3⁵ = 3⁶')],
+      kural=['AYNI TERİM TOPLANIRSA', 'KAÇ TANE OLDUĞUNA BAK', 'n tane aᵏ = n · aᵏ'], sira='7⁴ + … (7 tane) = ?', ssp='Sıra sende: yedi üzeri dördü yedi kere toplarsan kaç olur?', cev='7⁵'),
+ dict(q='3¹⁰ − 3⁹ = ?', ac='Bugün üslü ifadelerde çıkarmayı çözüyoruz.', yan='3¹', ynot='Üsler çıkarılmaz!',
+      ysp='Dikkat! Çoğu kişi üsleri çıkarıp üç üzeri bir yazıyor. Bu yanlış!',
+      adim=[('Ortak çarpanı dışarı al: üç üzeri dokuz.', '3¹⁰ = 3 · 3⁹'),
+            ('Parantezde üç eksi bir kalır.', '3⁹ · (3 − 1)'),
+            ('Sonuç, iki çarpı üç üzeri dokuz.', '= 2 · 3⁹')],
+      kural=['ÇIKARMADA ORTAK ÇARPAN', 'PARANTEZE AL', 'aᵐ − aⁿ = aⁿ(aᵐ⁻ⁿ − 1)'], sira='5⁸ − 5⁷ = ?', ssp='Sıra sende: beş üzeri sekiz eksi beş üzeri yedi kaç eder?', cev='4 · 5⁷'),
+ dict(q='(2³)² = ?', ac='Bugün üssün üssünü çözüyoruz.', yan='2⁵', ynot='Üsler toplanmaz!',
+      ysp='Dikkat! Çoğu kişi üsleri toplayıp iki üzeri beş yazıyor. Bu yanlış!',
+      adim=[('İki üzeri üç, iki kere yazılır.', '(2³)² = 2³ · 2³'),
+            ('Çarpmada üsler toplanır: üç artı üç.', '= 2⁶ = 64'),
+            ('Kısaca, üssün üssünde üsler çarpılır.', '3 × 2 = 6'),
+            ('Taban eşitleme: dört üzeri üç de iki üzeri altıdır.', '4³ = (2²)³ = 2⁶')],
+      kural=['ÜSSÜN ÜSSÜ', 'ÜSLER ÇARPILIR', '(aᵐ)ⁿ = aᵐ·ⁿ'], sira='16³ = 2ˣ', ssp='Sıra sende: on altı üzeri üç, iki üzeri kaçtır?', cev='2¹²'),
+ dict(q='(−2)⁴  mü  −2⁴  mü?', ac='Bugün eksi tabanlı üslü sayıları çözüyoruz.', yan='İkisi de 16', ynot='Parantez fark yaratır!',
+      ysp='Dikkat! Çoğu kişi ikisini de on altı sanıyor. Bu yanlış!',
+      adim=[('Parantezli: eksi iki, dört kere çarpılır.', '(−2)⁴ = (−2)(−2)(−2)(−2)'),
+            ('Eksiler çift sayıda, birbirini siler: on altı.', '= +16'),
+            ('Parantezsiz: eksi, üssün dışında kalır.', '−2⁴ = −(2·2·2·2)'),
+            ('Sonuç eksi on altı.', '= −16')],
+      kural=['ÇİFT ÜS: İŞARET SİLİNİR', 'TEK ÜS: EKSİ KALIR', 'PARANTEZ YOKSA EKSİ DIŞARIDA'], sira='(−3)³ = ?', ssp='Sıra sende: eksi üç üzeri üç kaç eder?', cev='−27'),
+]
+
+def uslu_video(no):
+    d = USLU[no - 1]
+    v = V(f'uslu-{no:02d}', f'Üslü İşlemler {no}: {d["q"].replace(" = ?", "")}', 'ÜSLÜ İŞLEMLER', no)
+    b0 = v.line('Merhaba, ben Matlemur! ' + d['ac'])
+    bw = v.line(d['ysp'], 'Dikkat! ' + d['ynot'])
+    bs = [v.line(sp, al) for sp, al in d['adim']]
+    bk = v.line('Kural çok kısa. ' + {0: 'Aynı tabanda çarpma yapılırsa üsler toplanır.', 1: 'Aynı tabanda bölme yapılırsa üsler çıkarılır.',
+                2: 'Aynı terimi toplarken kaç tane olduğuna bak.', 3: 'Çıkarmada ortak çarpanı parantez dışına al.',
+                4: 'Üssün üssünde üsler çarpılır.', 5: 'Çift üs işareti siler, tek üs eksiyi korur.'}[no - 1])
+    bq = v.line(d['ssp'], 'Sıra sende: ' + d['ssp'].split(': ', 1)[1] if ': ' in d['ssp'] else d['ssp'])
+    v.line('Cevabı yorumlara yaz. Yarın yine buluşalım!')
+    v.add(x=540, y=600, txt=d['q'], s=100, c=GOLD, mw=940, glow=True, b0=b0, b1=bk)
+    v.kart('dikkat', bw, bs[0], [(d['yan'], 64, '#ffb3b3'), (d['ynot'], 40, WH)], y=900)
+    for i, (sp, al) in enumerate(d['adim']):
+        son = i == len(d['adim']) - 1
+        kw = dict(w=900, h=100, rx=28, fill='#14522e', stroke=YESIL, sw=5) if son else {}
+        v.add(x=540, y=740 + i * 118, txt=al, s=54, c=(WH if not son else '#9dffb0'), mw=840, b0=bs[i], b1=bk, **kw)
+    v.kart('kural', bk, bq, [(d['kural'][0], 38, WH), (d['kural'][1], 52, YESIL), (d['kural'][2], 46, GOLD)], y=900)
+    v.kart('sira', bq, bq + 1, [(d['sira'], 76, GOLD), ('Cevabı yorumlara yaz ↓', 36, WH)], y=900)
+    cap_txt = (f"ÜSLÜ İŞLEMLER • Bölüm {no} ✨\n\n{d['q'].replace('?', '').strip()} → doğru kural: {d['kural'][1].lower()}\n"
+               f"Tuzak: {d['yan']} ({d['ynot'].lower()})\n\nSıra sende: {d['sira']} Cevabı yorumlara yaz!" + SON_ETIKET)
+    return v, cap_txt, 'Üslü işlemler (aynı taban, toplama/çıkarma, üssün üssü, eksi taban); özgün Mathlemur tasarımı'
+
+GENEL = {'uslu': lambda: [uslu_video(i) for i in range(1, 7)], 'asal': lambda: [asal_video(i) for i in range(1, 7)],
          'carpan': lambda: [carpan_video(i) for i in range(1, 7)],
          'usmer': lambda: [usmer_video(i) for i in range(1, 7)],
          'eksi': lambda: [eksi_video(i) for i in range(1, 7)],

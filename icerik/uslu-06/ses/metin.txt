@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Bugün eksi tabanlı üslü sayıları çözüyoruz.
+Dikkat! Çoğu kişi ikisini de on altı sanıyor. Bu yanlış!
+Parantezli: eksi iki, dört kere çarpılır.
+Eksiler çift sayıda, birbirini siler: on altı.
+Parantezsiz: eksi, üssün dışında kalır.
+Sonuç eksi on altı.
+Kural çok kısa. Çift üs işareti siler, tek üs eksiyi korur.
+Sıra sende: eksi üç üzeri üç kaç eder?
+Cevabı yorumlara yaz. Yarın yine buluşalım!

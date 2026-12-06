@@ -1,0 +1,8 @@
+Merhaba, ben Matlemur! Bugün üslü ifadelerde çıkarmayı çözüyoruz.
+Dikkat! Çoğu kişi üsleri çıkarıp üç üzeri bir yazıyor. Bu yanlış!
+Ortak çarpanı dışarı al: üç üzeri dokuz.
+Parantezde üç eksi bir kalır.
+Sonuç, iki çarpı üç üzeri dokuz.
+Kural çok kısa. Çıkarmada ortak çarpanı parantez dışına al.
+Sıra sende: beş üzeri sekiz eksi beş üzeri yedi kaç eder?
+Cevabı yorumlara yaz. Yarın yine buluşalım!
