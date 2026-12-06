@@ -12,13 +12,17 @@
     "mathlemur"
   ],
   "kaynak": "Negatif üs hatası + ters çevirme; özgün Mathlemur tasarımı ve sayı setleri",
-  "durum": "onaylandi",
+  "durum": "yayinlandi",
   "ana_izgara": false,
   "kayit": [
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
-    "kullanıcı onayı 5 Ara 17:49; 6 Ara için zamanlandı"
+    "kullanıcı onayı 5 Ara 17:49; 6 Ara için zamanlandı",
+    "2026-12-06T15:14:24.050Z yayın başladı",
+    "2026-12-06T15:15:07.683Z yayınlandı https://www.instagram.com/reel/DgnJtBMBbx0/"
   ],
-  "yayin_zamani": "2026-12-06T18:10:00+03:00"
+  "yayin_zamani": "2026-12-06T18:10:00+03:00",
+  "permalink": "https://www.instagram.com/reel/DgnJtBMBbx0/",
+  "yayin_id": "18120655016117564"
 }
