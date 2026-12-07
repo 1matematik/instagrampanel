@@ -1,0 +1,21 @@
+{
+  "baslik": "Kareli Zemin 1: Mavi − Sarı = 11 · 2¹² cm²",
+  "tur": "özgün",
+  "sure": 60,
+  "fps": 30,
+  "caption": "KARELİ ZEMİN • Bölüm 1 🟨\n\nVerilen: Mavi − Sarı = 11 · 2¹² cm²\nKenarları uzat → 7×7 = 49 küçük kare, her dikdörtgen 3 kare.\n12 kare − 1 kare = 11 kare → 1 kare = 2¹² cm² → kenar = 2⁶ cm\nÇevre = 7 · 2⁸ cm\n\nSıra sende: Kartonun alanı kaç? Cevabı yorumlara yaz! (Cevap: 49 · 2¹² cm²)\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
+  "hashtagler": [
+    "keşfet",
+    "yapayzeka",
+    "teknoloji",
+    "izleöğren",
+    "mathlemur"
+  ],
+  "kaynak": "Geometrik düşünme + cebirsel ifadeler/üslü sayılar: kenarları uzatıp kareli zemin; özgün Mathlemur tasarımı ve sayıları",
+  "durum": "taslak",
+  "ana_izgara": false,
+  "kayit": [
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)"
+  ]
+}

@@ -574,7 +574,91 @@ def atolye_yarisi():
                "Kontrol: 2¹⁰ = 1024, yarısı 512 = 2⁹\nCevap: 4⁵ = 1024, yarısı 512 = 2⁹\n\nSıra sende: 4⁵'in yarısı kaç? Cevabı yorumlara yaz!" + SON_ETIKET)
     return v, cap_txt, 'Üslü sayının yarısı (üs bir azalır); özgün Mathlemur tasarımı'
 
-GENEL = {'atolye7': lambda: [atolye_yarisi()], 'uslu': lambda: [uslu_video(i) for i in range(1, 7)], 'asal': lambda: [asal_video(i) for i in range(1, 7)],
+# ================================================================ KARELİ ZEMİN (geometrik düşünme, 6 video)
+KZ_PARCA = [(0,0,1,3,'b'),(1,0,3,1,'w'),(1,1,3,1,'w'),(1,2,3,1,'w'),
+            (4,0,3,1,'b'),(4,1,1,3,'w'),(5,1,1,3,'w'),(6,1,1,3,'w'),
+            (6,4,1,3,'b'),(3,4,3,1,'w'),(3,5,3,1,'w'),(3,6,3,1,'w'),
+            (0,6,3,1,'b'),(0,3,1,3,'w'),(1,3,1,3,'w'),(2,3,1,3,'w')]
+KZ = [
+ dict(ver='Mavi − Sarı = 11 · 2¹² cm²', vs='Mavilerin alanı, sarı kareden on bir çarpı iki üzeri on iki santimetrekare fazla.',
+      say=('Mavi on iki kare, sarı bir kare. Fark on bir kare.', '12 kare − 1 kare = 11 kare'),
+      bir=('Demek ki bir küçük kare, iki üzeri on iki.', '1 kare = 2¹² cm²'),
+      ken=('Kenarı iki üzeri altı, çünkü iki üzeri altının karesi iki üzeri on iki.', 'kenar = 2⁶ cm'),
+      cev=('Büyük kenar yedi kare. Çevre dört çarpı yedi çarpı iki üzeri altı, yani yedi çarpı iki üzeri sekiz.', 'Çevre = 4 · 7 · 2⁶ = 7 · 2⁸'),
+      ss=('Kartonun alanı kaç?', 'Sıra sende: kartonun alanı kaç?'), cv='49 · 2¹² cm²', cvs='Cevap: kırk dokuz kare, yani kırk dokuz çarpı iki üzeri on iki.'),
+ dict(ver='Mavi − Sarı = 11 · 3⁴ cm²', vs='Mavilerin alanı, sarı kareden on bir çarpı üç üzeri dört santimetrekare fazla.',
+      say=('Mavi on iki kare, sarı bir kare. Fark on bir kare.', '12 kare − 1 kare = 11 kare'),
+      bir=('Demek ki bir küçük kare, üç üzeri dört.', '1 kare = 3⁴ = 81 cm²'),
+      ken=('Kenarı üç üzeri iki, yani dokuz.', 'kenar = 3² = 9 cm'),
+      cev=('Büyük kenar yedi kare. Çevre dört çarpı yedi çarpı dokuz, iki yüz elli iki.', 'Çevre = 4 · 7 · 9 = 252 cm'),
+      ss=('Kartonun alanı kaç?', 'Sıra sende: kartonun alanı kaç?'), cv='49 · 3⁴ = 3969 cm²', cvs='Cevap: kırk dokuz çarpı seksen bir, üç bin dokuz yüz altmış dokuz.'),
+ dict(ver='Beyaz − Mavi = 24 · 2⁸ cm²', vs='Beyazların alanı, mavilerden yirmi dört çarpı iki üzeri sekiz santimetrekare fazla.',
+      say=('Beyaz otuz altı kare, mavi on iki kare. Fark yirmi dört kare.', '36 kare − 12 kare = 24 kare'),
+      bir=('Demek ki bir küçük kare, iki üzeri sekiz.', '1 kare = 2⁸ cm²'),
+      ken=('Kenarı iki üzeri dört, yani on altı.', 'kenar = 2⁴ cm'),
+      cev=('Büyük kenar yedi kare. Çevre dört çarpı yedi çarpı iki üzeri dört, yani yedi çarpı iki üzeri altı.', 'Çevre = 4 · 7 · 2⁴ = 7 · 2⁶'),
+      ss=('Sarı karenin çevresi kaç?', 'Sıra sende: sarı karenin çevresi kaç?'), cv='4 · 2⁴ = 2⁶ cm', cvs='Cevap: dört çarpı iki üzeri dört, yani iki üzeri altı.'),
+ dict(ver='Beyaz + Sarı = 37 · 2⁶ cm²', vs='Beyazlarla sarının alanları toplamı, otuz yedi çarpı iki üzeri altı santimetrekare.',
+      say=('Beyaz otuz altı kare, sarı bir kare. Toplam otuz yedi kare.', '36 kare + 1 kare = 37 kare'),
+      bir=('Demek ki bir küçük kare, iki üzeri altı.', '1 kare = 2⁶ cm²'),
+      ken=('Kenarı iki üzeri üç, yani sekiz.', 'kenar = 2³ cm'),
+      cev=('Büyük kenar yedi kare. Çevre dört çarpı yedi çarpı iki üzeri üç, yani yedi çarpı iki üzeri beş.', 'Çevre = 4 · 7 · 2³ = 7 · 2⁵'),
+      ss=('Mavilerin alanı kaç?', 'Sıra sende: mavilerin alanı kaç?'), cv='12 · 2⁶ = 3 · 2⁸ cm²', cvs='Cevap: on iki çarpı iki üzeri altı, yani üç çarpı iki üzeri sekiz.'),
+ dict(ver='Bir dikdörtgenin çevresi = 2⁵ cm', vs='Bir dikdörtgenin çevresi iki üzeri beş santimetre.',
+      say=('Bir dikdörtgenin çevresinde sekiz küçük kenar var.', 'Dikdörtgen çevresi = 8 kenar'),
+      bir=('Sekiz kenar iki üzeri beş. Sekiz de iki üzeri üç.', '2³ kenar = 2⁵ cm'),
+      ken=('Bir kenar, iki üzeri beş bölü iki üzeri üç, yani iki üzeri iki.', 'kenar = 2⁵ ÷ 2³ = 2² cm'),
+      cev=('Büyük karenin çevresi yirmi sekiz kenar. Dört çarpı yedi çarpı iki üzeri iki, yani yedi çarpı iki üzeri dört.', 'Çevre = 4 · 7 · 2² = 7 · 2⁴'),
+      ss=('Kartonun alanı kaç?', 'Sıra sende: kartonun alanı kaç?'), cv='49 · 2⁴ = 784 cm²', cvs='Cevap: kırk dokuz çarpı on altı, yedi yüz seksen dört.'),
+ dict(ver='Mavilerin alanı = 12 · 3⁶ cm²', vs='Mavi dikdörtgenlerin alanları toplamı, on iki çarpı üç üzeri altı santimetrekare.',
+      say=('Mavi dört dikdörtgen, toplam on iki kare.', '4 mavi = 12 kare'),
+      bir=('Demek ki bir küçük kare, üç üzeri altı.', '1 kare = 3⁶ cm²'),
+      ken=('Kenarı üç üzeri üç, yani yirmi yedi.', 'kenar = 3³ = 27 cm'),
+      cev=('Büyük kenar yedi kare. Çevre dört çarpı yedi çarpı yirmi yedi, yedi yüz elli altı.', 'Çevre = 4 · 7 · 27 = 756 cm'),
+      ss=('Beyazların alanı kaç?', 'Sıra sende: beyazların alanı kaç?'), cv='36 · 3⁶ = 4 · 3⁸ cm²', cvs='Cevap: otuz altı çarpı üç üzeri altı, yani dört çarpı üç üzeri sekiz.'),
+]
+KZ_SONUC = ['7 · 2⁸', '252', '7 · 2⁶', '7 · 2⁵', '7 · 2⁴', '756']
+
+def kareli_video(no):
+    d = KZ[no - 1]
+    v = V(f'kareli-{no:02d}', f'Kareli Zemin {no}: {d["ver"]}', 'KARELİ ZEMİN', no)
+    b0 = v.line('Merhaba, ben Matlemur! Uzunluk yok, ama kareler konuşacak.', 'Merhaba, ben Matlemur! Hiçbir uzunluk yok. Kareler konuşacak!')
+    b1 = v.line('On altı özdeş dikdörtgen, bir sarı kare. ' + d['vs'] + ' Çevre kaç?', d['ver'] + '  →  Çevre?')
+    b2 = v.line('Kenarları uzat: yedi çarpı yedi, kırk dokuz küçük kare çıkar.', 'Kenarları uzat → 7 × 7 = 49 kare')
+    b3 = b2
+    b4 = v.line('Her dikdörtgen üç kare. Sarı, tek kare.', 'Her dikdörtgen = 3 kare, sarı = 1 kare')
+    b5 = v.line(*d['say']); b6 = v.line(*d['bir']); b7 = v.line(*d['ken']); b8 = v.line(*d['cev'])
+    bk = v.line('Kural: karışık şekilde önce kenarları uzat, kareleri say.', 'Kural: kenarları uzat, kareleri say!')
+    bq = v.line(d['ss'][1]); bc = v.line(d['cvs'], 'Cevap: ' + d['cv'])
+    v.line('Yarın yine buluşalım!')
+    c = 62; X0 = 540 - 3.5 * c; Y0 = 528
+    v.add(x=540, y=478, txt=d['ver'], s=44, c=GOLD, mw=980, b0=b1, b1=bk)
+    MAV, BEY = '#2f8fe0', '#e8eef7'
+    for i, (cl, rw, w, h, t) in enumerate(KZ_PARCA):
+        x = X0 + (cl + w / 2) * c; y = Y0 + (rw + h / 2) * c
+        v.add(x=x, y=y, w=w * c - 4, h=h * c - 4, rx=4, fill=(MAV if t == 'b' else BEY), stroke='#0b2140', sw=4, b0=b1, d=.04 * i, b1=bk)
+    v.add(x=X0 + 3.5 * c, y=Y0 + 3.5 * c, w=c - 4, h=c - 4, rx=4, fill=GOLD, stroke='#0b2140', sw=4, b0=b1, d=.7, b1=bk)
+    for k in range(1, 7):   # uzatılan kenarlar = kareli zemin
+        v.add(x=X0 + k * c, y=Y0 + 3.5 * c, w=5, h=7 * c + 30, rx=2, fill='#ff8a3d', b0=b2, d=.08 * k, b1=bk)
+        v.add(x=X0 + 3.5 * c, y=Y0 + k * c, w=7 * c + 30, h=5, rx=2, fill='#ff8a3d', b0=b2, d=.5 + .08 * k, b1=bk)
+    v.add(x=X0 + 7 * c + 40, y=Y0 + 3.5 * c, txt='7', s=40, c=CY, b0=b3, d=1.4, b1=bk)
+    v.add(x=X0 - 40, y=Y0 + 3.5 * c, txt='7', s=40, c=CY, b0=b3, d=1.4, b1=bk)
+    for i, (cl, rw, w, h, t) in enumerate(KZ_PARCA):
+        if t == 'b' or i in (1, 5): v.add(x=X0 + (cl + w / 2) * c, y=Y0 + (rw + h / 2) * c + 12, txt='3', s=34, c=('#ffffff' if t == 'b' else '#0b2140'), b0=b4, d=.1 * i, b1=bk)
+    v.add(x=X0 + 3.5 * c, y=Y0 + 3.5 * c + 12, txt='1', s=34, c='#0b2140', b0=b4, d=.5, b1=bk)
+    yA = Y0 + 7 * c + 66
+    for b, (sp, al) in ((b5, d['say']), (b6, d['bir']), (b7, d['ken'])):
+        v.add(x=540, y=yA, txt=al, s=46, c=WH, mw=940, b0=b, b1=b + 1)
+    v.add(x=540, y=yA, txt=d['cev'][1], s=48, c='#9dffb0', mw=900, w=960, h=92, rx=26, fill='#14522e', stroke=YESIL, sw=5, b0=b8, b1=bk)
+    v.kart('kural', bk, bq, [('KARIŞIK ŞEKİLDE', 40, WH), ('KENARLARI UZAT', 54, YESIL), ('KARELERİ SAY', 54, GOLD)], y=820)
+    v.kart('sira', bq, bc, [(d['ss'][0], 64, GOLD), ('Cevabı yorumlara yaz ↓', 36, WH)], y=820)
+    v.kart('bonus', bc, bc + 1, [(d['cv'], 60, GOLD)], y=820, baslik='CEVAP')
+    cap_txt = (f"KARELİ ZEMİN • Bölüm {no} 🟨\n\nVerilen: {d['ver']}\nKenarları uzat → 7×7 = 49 küçük kare, her dikdörtgen 3 kare.\n"
+               f"{d['say'][1]} → {d['bir'][1]} → {d['ken'][1]}\nÇevre = {KZ_SONUC[no-1]} cm\n\n"
+               f"Sıra sende: {d['ss'][0]} Cevabı yorumlara yaz! (Cevap: {d['cv']})" + SON_ETIKET)
+    return v, cap_txt, 'Geometrik düşünme + cebirsel ifadeler/üslü sayılar: kenarları uzatıp kareli zemin; özgün Mathlemur tasarımı ve sayıları'
+
+GENEL = {'kareli': lambda: [kareli_video(i) for i in range(1, 7)], 'atolye7': lambda: [atolye_yarisi()], 'uslu': lambda: [uslu_video(i) for i in range(1, 7)], 'asal': lambda: [asal_video(i) for i in range(1, 7)],
          'carpan': lambda: [carpan_video(i) for i in range(1, 7)],
          'usmer': lambda: [usmer_video(i) for i in range(1, 7)],
          'eksi': lambda: [eksi_video(i) for i in range(1, 7)],

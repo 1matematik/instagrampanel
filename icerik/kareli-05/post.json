@@ -1,0 +1,21 @@
+{
+  "baslik": "Kareli Zemin 5: Bir dikdörtgenin çevresi = 2⁵ cm",
+  "tur": "özgün",
+  "sure": 60,
+  "fps": 30,
+  "caption": "KARELİ ZEMİN • Bölüm 5 🟨\n\nVerilen: Bir dikdörtgenin çevresi = 2⁵ cm\nKenarları uzat → 7×7 = 49 küçük kare, her dikdörtgen 3 kare.\nDikdörtgen çevresi = 8 kenar → 2³ kenar = 2⁵ cm → kenar = 2⁵ ÷ 2³ = 2² cm\nÇevre = 7 · 2⁴ cm\n\nSıra sende: Kartonun alanı kaç? Cevabı yorumlara yaz! (Cevap: 49 · 2⁴ = 784 cm²)\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
+  "hashtagler": [
+    "keşfet",
+    "yapayzeka",
+    "teknoloji",
+    "izleöğren",
+    "mathlemur"
+  ],
+  "kaynak": "Geometrik düşünme + cebirsel ifadeler/üslü sayılar: kenarları uzatıp kareli zemin; özgün Mathlemur tasarımı ve sayıları",
+  "durum": "taslak",
+  "ana_izgara": false,
+  "kayit": [
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)"
+  ]
+}

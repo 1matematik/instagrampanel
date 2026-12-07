@@ -1,0 +1,12 @@
+Merhaba, ben Matlemur! Uzunluk yok, ama kareler konuşacak.
+On altı özdeş dikdörtgen, bir sarı kare. Bir dikdörtgenin çevresi iki üzeri beş santimetre. Çevre kaç?
+Kenarları uzat: yedi çarpı yedi, kırk dokuz küçük kare çıkar.
+Her dikdörtgen üç kare. Sarı, tek kare.
+Bir dikdörtgenin çevresinde sekiz küçük kenar var.
+Sekiz kenar iki üzeri beş. Sekiz de iki üzeri üç.
+Bir kenar, iki üzeri beş bölü iki üzeri üç, yani iki üzeri iki.
+Büyük karenin çevresi yirmi sekiz kenar. Dört çarpı yedi çarpı iki üzeri iki, yani yedi çarpı iki üzeri dört.
+Kural: karışık şekilde önce kenarları uzat, kareleri say.
+Sıra sende: kartonun alanı kaç?
+Cevap: kırk dokuz çarpı on altı, yedi yüz seksen dört.
+Yarın yine buluşalım!

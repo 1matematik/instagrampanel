@@ -1,0 +1,12 @@
+Merhaba, ben Matlemur! Uzunluk yok, ama kareler konuşacak.
+On altı özdeş dikdörtgen, bir sarı kare. Mavi dikdörtgenlerin alanları toplamı, on iki çarpı üç üzeri altı santimetrekare. Çevre kaç?
+Kenarları uzat: yedi çarpı yedi, kırk dokuz küçük kare çıkar.
+Her dikdörtgen üç kare. Sarı, tek kare.
+Mavi dört dikdörtgen, toplam on iki kare.
+Demek ki bir küçük kare, üç üzeri altı.
+Kenarı üç üzeri üç, yani yirmi yedi.
+Büyük kenar yedi kare. Çevre dört çarpı yedi çarpı yirmi yedi, yedi yüz elli altı.
+Kural: karışık şekilde önce kenarları uzat, kareleri say.
+Sıra sende: beyazların alanı kaç?
+Cevap: otuz altı çarpı üç üzeri altı, yani dört çarpı üç üzeri sekiz.
+Yarın yine buluşalım!

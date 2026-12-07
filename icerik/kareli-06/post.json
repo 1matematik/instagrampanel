@@ -1,0 +1,21 @@
+{
+  "baslik": "Kareli Zemin 6: Mavilerin alanı = 12 · 3⁶ cm²",
+  "tur": "özgün",
+  "sure": 60,
+  "fps": 30,
+  "caption": "KARELİ ZEMİN • Bölüm 6 🟨\n\nVerilen: Mavilerin alanı = 12 · 3⁶ cm²\nKenarları uzat → 7×7 = 49 küçük kare, her dikdörtgen 3 kare.\n4 mavi = 12 kare → 1 kare = 3⁶ cm² → kenar = 3³ = 27 cm\nÇevre = 756 cm\n\nSıra sende: Beyazların alanı kaç? Cevabı yorumlara yaz! (Cevap: 36 · 3⁶ = 4 · 3⁸ cm²)\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
+  "hashtagler": [
+    "keşfet",
+    "yapayzeka",
+    "teknoloji",
+    "izleöğren",
+    "mathlemur"
+  ],
+  "kaynak": "Geometrik düşünme + cebirsel ifadeler/üslü sayılar: kenarları uzatıp kareli zemin; özgün Mathlemur tasarımı ve sayıları",
+  "durum": "taslak",
+  "ana_izgara": false,
+  "kayit": [
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)"
+  ]
+}
