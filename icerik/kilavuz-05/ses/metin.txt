@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Panodaki boşlukları kılavuz çizgilerle parçalıyoruz.
+Soruyu okuyalım: üç eş mavi kare, örtüşen yerler bir santimetrekare.
+Boş bölgelerin alanı altı x kare artı otuz altı x artı elli dört.
+Kırmızı kılavuz çizgilerle mavi kenarları uzat.
+Boş bölgeler altı eş kareye ayrıldı!
+Altıya böl: x kare artı altı x artı dokuz. Bu, x artı üçün karesi.
+Küçük karenin kenarı x artı üç. Mavi karenin kenarı bir fazla: x artı dört.
+Pano kenarı: x artı dört, artı iki kere x artı üç: üç x artı on.
+Çevre dört katı: on iki x artı kırk. Cevap A!
+Yarın yine buluşalım!

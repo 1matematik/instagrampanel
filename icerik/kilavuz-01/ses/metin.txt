@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Bu cebirsel ifade sorusunu kılavuz çizgilerle çözeceğiz.
+Önce soruyu okuyalım, önemli yerleri işaretleyelim.
+Kenar üç x. Beyaz karton bir santim yukarı, bir santim sola kaydı.
+Şimdi kırmızı kılavuz çizgilerle kenarları uzat.
+Görünen mavi, iki şeride ayrıldı: sağda bir şerit, altta bir şerit.
+Sağdaki şeridin eni bir, boyu üç x. Alanı üç x.
+Alttaki şeridin eni bir, boyu üç x eksi bir. Alanı üç x eksi bir.
+Topla: üç x artı üç x eksi bir, altı x eksi bir. Cevap A!
+Kenarları uzat, parçala, topla. Bu kadar basit!
+Yarın yine buluşalım!

@@ -1,0 +1,129 @@
+<!doctype html><meta charset=utf-8>
+<style>html,body{margin:0;width:1080px;height:1920px;background:#f4f7fb;overflow:hidden}
+text{font-family:'DejaVu Sans','FreeSans',sans-serif;font-weight:700}</style>
+<svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id=gr width=40 height=40 patternUnits=userSpaceOnUse><path d="M40,0 H0 V40" fill=none stroke="#c9d6e8" stroke-width=1 opacity=.5 /></pattern>
+<filter id=glow x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=6 result=b /><feMerge><feMergeNode in=b /><feMergeNode in=SourceGraphic /></feMerge></filter></defs>
+<rect width=1080 height=1920 fill="#f4f7fb"/><rect width=1080 height=1920 fill="url(#gr)"/>
+<g id=main></g></svg>
+<script>
+const NS='http://www.w3.org/2000/svg', main=document.getElementById('main');
+const el=(tag,attrs,parent=main)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e};
+const clamp=x=>Math.max(0,Math.min(1,x)), ramp=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), mix=(c1,c2,k)=>'rgb('+hex(c1).map((v,i)=>Math.round(v+(hex(c2)[i]-v)*k)).join(',')+')';
+const GOLD='#f6c945', CY='#6ee7ff', WH='#f5f7fb', INK='#071a33', CELL='#1d4f93';
+function T(txt,x,y,size,fill=WH,extra={},parent=main){const t=el('text',{x,y,'font-size':size,fill,'text-anchor':'middle',...extra},parent);t.textContent=txt;return t}
+function TS(parts,x,y,size,extra={}){const t=el('text',{x,y,'font-size':size,'text-anchor':'middle',...extra});parts.forEach(([s,c])=>{const sp=document.createElementNS(NS,'tspan');sp.setAttribute('fill',c);sp.textContent=s;t.appendChild(sp)});return t}
+function setT(t,op,sc,cx,cy){t.setAttribute('opacity',op);t.setAttribute('transform',`translate(${cx},${cy}) scale(${sc}) translate(${-cx},${-cy})`)}
+
+const CFG={"no": 2, "beats": [0.0, 4.2, 9.6, 15.4, 19.6, 25.4, 30.4, 34.2, 40.0, 43.4], "end": 47.0, "Q": ["Alanı [[36x² cm²]] olan kare, alanları [[birbirine eşit]]", "mavi, sarı ve beyaz üç dikdörtgene ayrılıyor.", "[[Sarı dikdörtgenin çevresi]] hangisidir?"], "items": [{"t": "rect", "x": 270, "y": 780, "w": 180.0, "h": 540, "fill": "#8fd3f4", "stroke": "#1d2433", "sw": 3, "b0": 0}, {"t": "rect", "x": 450.0, "y": 780, "w": 360.0, "h": 270.0, "fill": "#fbef8a", "stroke": "#1d2433", "sw": 3, "b0": 0}, {"t": "rect", "x": 450.0, "y": 1050.0, "w": 360.0, "h": 270.0, "fill": "#ffffff", "stroke": "#1d2433", "sw": 3, "b0": 0}, {"t": "text", "x": 360.0, "y": 1062.0, "txt": "Mavi", "s": 32, "c": "#1e5f87"}, {"t": "text", "x": 630.0, "y": 927.0, "txt": "Sarı", "s": 32, "c": "#8a7a10"}, {"t": "text", "x": 630.0, "y": 1197.0, "txt": "Beyaz", "s": 32, "c": "#8a93a6"}, {"t": "text", "x": 540.0, "y": 762, "txt": "6x", "s": 36, "c": "#1d2433", "b0": 2}, {"t": "text", "x": 226, "y": 1062.0, "txt": "6x", "s": 36, "c": "#1d2433", "b0": 2}, {"t": "line", "x1": 240, "y1": 1050.0, "x2": 840, "y2": 1050.0, "c": "#e5383b", "w": 7, "b0": 3, "d": 0}, {"t": "line", "x1": 630.0, "y1": 750, "x2": 630.0, "y2": 1350, "c": "#e5383b", "w": 7, "b0": 3, "d": 0.4}, {"t": "text", "x": 360.0, "y": 975.0, "txt": "A", "s": 40, "c": "#e5383b", "b0": 4, "d": 0.0}, {"t": "text", "x": 360.0, "y": 1245.0, "txt": "A", "s": 40, "c": "#e5383b", "b0": 4, "d": 0.44999999999999996}, {"t": "text", "x": 540.0, "y": 975.0, "txt": "A", "s": 40, "c": "#e5383b", "b0": 4, "d": 0.15}, {"t": "text", "x": 540.0, "y": 1245.0, "txt": "A", "s": 40, "c": "#e5383b", "b0": 4, "d": 0.6}, {"t": "text", "x": 720.0, "y": 975.0, "txt": "A", "s": 40, "c": "#e5383b", "b0": 4, "d": 0.3}, {"t": "text", "x": 720.0, "y": 1245.0, "txt": "A", "s": 40, "c": "#e5383b", "b0": 4, "d": 0.75}, {"t": "text", "x": 360.0, "y": 1360, "txt": "2x", "s": 32, "c": "#c2410c", "b0": 4}, {"t": "text", "x": 850, "y": 927.0, "txt": "3x", "s": 32, "c": "#c2410c", "b0": 4}, {"t": "rect", "x": 450.0, "y": 780, "w": 360.0, "h": 270.0, "fill": "none", "stroke": "#2e9e5b", "sw": 10, "b0": 6}, {"t": "text", "x": 630.0, "y": 728, "txt": "4x", "s": 36, "c": "#2e9e5b", "b0": 6}], "eqs": [[2, "36x² = 6x · 6x  →  kenar 6x", "#1d2433"], [4, "Bir parça: 2x · 3x = 6x²", "#c2410c"], [6, "Sarı: 4x ve 3x", "#8a7a10"], [7, "Çevre = 2 · (4x + 3x) = 14x", "#2e9e5b"]], "opts": ["24x", "20x", "14x", "7x"], "dogru": 2, "cev": 7, "subs": ["Merhaba, ben Matlemur! Kılavuz çizgilerle bir alan sorusu çözüyoruz.", "Soruyu okuyalım: karenin alanı otuz altı x kare, üç bölgenin alanı eşit.", "Otuz altı x kare, altı x çarpı altı x. Karenin kenarı altı x.", "Kırmızı kılavuz çizgileri uzat: kare altı eş parçaya bölündü.", "Her parçanın eni iki x, boyu üç x. Her biri altı x kare.", "Mavi iki parça, sarı iki parça, beyaz iki parça. Hepsi eşit!", "Sarı dikdörtgen: eni dört x, boyu üç x.", "Çevre: iki çarpı dört x artı üç x, on dört x. Cevap C!", "Kenarları uzat, parçaları say. Bu kadar basit!", "Yarın yine buluşalım!"]}; const B=CFG.beats, N=B.length;
+const beatAt=t=>{let k=0;for(let i=0;i<N;i++)if(t>=B[i])k=i;return k};
+const Q=el('g',{}), FIG=el('g',{}), EQ=el('g',{}), OPT=el('g',{}), MG=el('g',{}), SUB=el('g',{});
+// üst bant
+el('rect',{x:40,y:46,width:1000,height:76,rx:38,fill:'#ffffff',stroke:'#dfe5ee','stroke-width':3});
+T('MATLEMUR',170,98,32,'#e0a100'); T('KILAVUZ ÇİZGİ',440,98,32,'#e5383b');
+T('Soru '+CFG.no+' / 6',880,98,32,'#55607a'); el('line',{x1:620,y1:66,x2:620,y2:102,stroke:'#dfe5ee','stroke-width':3});
+// soru kartı
+const QY=160, QH=CFG.Q.length*56+48;
+el('rect',{x:40,y:QY,width:1000,height:QH,rx:26,fill:'#ffffff',stroke:'#dfe5ee','stroke-width':3},Q);
+const HLs=[];
+CFG.Q.forEach((ln,i)=>{const parts=ln.split(/(\[\[.*?\]\])/).filter(s=>s);let plain='',spans=[];
+  parts.forEach(p=>{if(p.startsWith('[[')){const s=p.slice(2,-2);spans.push([plain.length,plain.length+s.length]);plain+=s}else plain+=p});
+  const y=QY+58+i*56; const g=el('g',{},Q); const hlg=el('g',{},g);
+  const t=el('text',{x:70,y,'font-size':36,fill:'#1d2433','font-weight':600},g); t.textContent=plain;
+  const w=t.getComputedTextLength(); if(w>940){t.setAttribute('textLength',940);t.setAttribute('lengthAdjust','spacingAndGlyphs')}
+  spans.forEach(([a,b])=>{const x0=t.getStartPositionOfChar(a).x, x1=t.getEndPositionOfChar(b-1).x;
+    HLs.push({r:el('rect',{x:x0-4,y:y-32,width:0,height:44,rx:8,fill:'#ffe45c',opacity:.75},hlg),x0,w:x1-x0+8})});
+});
+// cevap şıkları
+const OP=CFG.opts.map((o,i)=>{const x=60+i*245, g=el('g',{},OPT);
+  const r=el('rect',{x,y:1745,width:225,height:84,rx:22,fill:'#ffffff',stroke:'#cfd7e3','stroke-width':3},g);
+  const t=T('ABCD'[i]+')  '+o,x+112,1798,30,'#1d2433',{},g); {const w=t.getComputedTextLength(); if(w>205)t.setAttribute('font-size',30*205/w)}
+  return {g,r,t}});
+// şekil öğeleri
+const IT=CFG.items.map(it=>{const g=el('g',{opacity:0},FIG);let e;
+  if(it.t==='rect'){e=el('rect',{x:it.x,y:it.y,width:it.w,height:it.h,fill:it.fill,stroke:it.stroke,'stroke-width':it.sw,rx:it.rx||0},g); if(it.op!=null)e.setAttribute('fill-opacity',it.op)}
+  else if(it.t==='poly'){e=el('polygon',{points:it.pts,fill:it.fill,stroke:it.stroke,'stroke-width':it.sw,'stroke-linejoin':'round'},g)}
+  else if(it.t==='line'){e=el('line',{x1:it.x1,y1:it.y1,x2:it.x2,y2:it.y2,stroke:it.c,'stroke-width':it.w,'stroke-linecap':'round'},g);
+    it.L=Math.hypot(it.x2-it.x1,it.y2-it.y1); if(it.dash){e.setAttribute('stroke-dasharray','10 10')} else {e.setAttribute('stroke-dasharray',it.L+' '+it.L)}}
+  else if(it.t==='text'){e=T(it.txt,it.x,it.y,it.s,it.c,{},g)}
+  return {it,g,e}});
+// denklemler
+const EQS=CFG.eqs.map(([b,txt,c],i)=>{const g=el('g',{opacity:0},EQ);const t=T(txt,540,0,44,c,{},g);
+  {const w=t.getComputedTextLength(); if(w>760)t.setAttribute('font-size',44*760/w)} return {b,g,t,i}});
+// ---------- MATLEMUR
+const M=el('g',{});
+const tailW=el('path',{d:'M70,120 C230,140 290,10 255,-110 C238,-170 195,-195 158,-172',fill:'none',stroke:'#f4f4f6','stroke-width':46,'stroke-linecap':'round'},M);
+const tailB=el('path',{d:'M70,120 C230,140 290,10 255,-110 C238,-170 195,-195 158,-172',fill:'none',stroke:'#22252b','stroke-width':46,'stroke-dasharray':'30 34','stroke-dashoffset':'10'},M);
+el('ellipse',{cx:0,cy:182,rx:150,ry:16,fill:'#000',opacity:.28},M);
+el('ellipse',{cx:-70,cy:166,rx:52,ry:26,fill:'#3a3f47'},M); el('ellipse',{cx:70,cy:166,rx:52,ry:26,fill:'#3a3f47'},M);
+const armL=el('g',{},M), armR=el('g',{},M);
+el('ellipse',{cx:-128,cy:52,rx:32,ry:80,fill:'#9aa0a8',transform:'rotate(12 -128 52)'},armL); el('ellipse',{cx:-138,cy:122,rx:27,ry:24,fill:'#3a3f47'},armL);
+el('ellipse',{cx:128,cy:52,rx:32,ry:80,fill:'#9aa0a8',transform:'rotate(-12 128 52)'},armR); el('ellipse',{cx:138,cy:122,rx:27,ry:24,fill:'#3a3f47'},armR);
+el('ellipse',{cx:0,cy:40,rx:118,ry:138,fill:'#9aa0a8'},M); el('ellipse',{cx:0,cy:72,rx:76,ry:98,fill:'#f4f4f6'},M);
+
+const head=el('g',{},M);
+el('circle',{cx:-92,cy:-208,r:36,fill:'#9aa0a8'},head); el('circle',{cx:92,cy:-208,r:36,fill:'#9aa0a8'},head);
+el('circle',{cx:-92,cy:-208,r:19,fill:'#f4f4f6'},head); el('circle',{cx:92,cy:-208,r:19,fill:'#f4f4f6'},head);
+el('ellipse',{cx:0,cy:-132,rx:110,ry:96,fill:'#f7f7f9'},head);
+el('ellipse',{cx:0,cy:-212,rx:74,ry:30,fill:'#9aa0a8'},head);
+el('ellipse',{cx:-48,cy:-132,rx:42,ry:54,fill:'#22252b',transform:'rotate(18 -48 -132)'},head); el('ellipse',{cx:48,cy:-132,rx:42,ry:54,fill:'#22252b',transform:'rotate(-18 48 -132)'},head);
+const eL=el('ellipse',{cx:-46,cy:-132,rx:30,ry:30,fill:'#fff'},head), eR=el('ellipse',{cx:46,cy:-132,rx:30,ry:30,fill:'#fff'},head);
+const iL=el('circle',{cx:-46,cy:-132,r:19,fill:'#4aa0d8'},head), iR=el('circle',{cx:46,cy:-132,r:19,fill:'#4aa0d8'},head);
+const pL=el('circle',{cx:-46,cy:-132,r:10,fill:'#0b1020'},head), pR=el('circle',{cx:46,cy:-132,r:10,fill:'#0b1020'},head);
+const hL=el('circle',{cx:-40,cy:-139,r:5,fill:'#fff'},head), hR=el('circle',{cx:52,cy:-139,r:5,fill:'#fff'},head);
+el('circle',{cx:-46,cy:-132,r:50,fill:'#ffffff',opacity:.12,stroke:'#14171c','stroke-width':9},head); el('circle',{cx:46,cy:-132,r:50,fill:'#ffffff',opacity:.12,stroke:'#14171c','stroke-width':9},head);
+el('line',{x1:-4,y1:-134,x2:4,y2:-134,stroke:'#14171c','stroke-width':8},head);
+el('ellipse',{cx:0,cy:-82,rx:38,ry:28,fill:'#22252b'},head); el('ellipse',{cx:0,cy:-90,rx:15,ry:8,fill:'#5b6270'},head);
+const mouth=el('ellipse',{cx:0,cy:-60,rx:26,ry:4,fill:'#5a1f2b'},head);
+const smile=el('path',{d:'M-26,-62 Q4,-52 32,-72',fill:'none',stroke:'#22252b','stroke-width':5,'stroke-linecap':'round'},head);
+const chL=el('ellipse',{cx:-84,cy:-84,rx:20,ry:13,fill:'#ff8fa8',opacity:.1},head), chR=el('ellipse',{cx:84,cy:-84,rx:20,ry:13,fill:'#ff8fa8',opacity:.1},head);
+const mo=el('g',{},head); el('path',{d:'M-30,0 Q0,7 30,0 Q25,34 0,36 Q-25,34 -30,0Z',fill:'#e9788f'},mo); el('path',{d:'M-22,10 Q0,14 22,10 Q18,30 0,31 Q-18,30 -22,10Z',fill:'#d4566f'},mo);
+el('ellipse',{cx:0,cy:27,rx:11,ry:6,fill:'#e8324c'},mo);
+const teeth=el('g',{transform:'translate(0,-61) scale(.3) translate(0,61)'},head); el('path',{d:'M-11,-61 h10 v12 q0,5 -5,5 q-5,0 -5,-5z',fill:'#fff',stroke:'#d8dbe2','stroke-width':1.5},teeth); el('path',{d:'M1,-61 h10 v12 q0,5 -5,5 q-5,0 -5,-5z',fill:'#fff',stroke:'#d8dbe2','stroke-width':1.5},teeth);
+const tng=el('g',{},head); el('path',{d:'M2,-52 Q0,-36 9,-35 Q18,-36 16,-52Z',fill:'#ef3b55'},tng); el('line',{x1:9,y1:-50,x2:9,y2:-40,stroke:'#c42640','stroke-width':1.5},tng);
+/*V5YAMA*/const lidL=el('path',{d:'M-72.5,-146 A30,30 0 0 1 -19.5,-146 Z',fill:'#22252b'},head), lidR=el('path',{d:'M19.5,-146 A30,30 0 0 1 72.5,-146 Z',fill:'#22252b'},head);
+el('path',{d:'M-80,-196 Q-50,-222 -18,-200',fill:'none',stroke:'#22252b','stroke-width':8,'stroke-linecap':'round'},head);
+el('path',{d:'M18,-196 Q48,-206 80,-192',fill:'none',stroke:'#22252b','stroke-width':8,'stroke-linecap':'round'},head);
+const wink=el('path',{d:'M18,-128 Q46,-112 74,-128',fill:'none',stroke:'#14171c','stroke-width':7,'stroke-linecap':'round'},head);
+
+MG.appendChild(M);
+// altyazı
+const subBg=el('rect',{x:90,y:1652,width:900,height:64,rx:32,fill:'#1d2433',opacity:.9},SUB);
+const subT=T('',540,1695,30,'#ffffff',{},SUB);
+el('text',{x:540,y:1890,'text-anchor':'middle','font-size':28,fill:'#8a93a6'}).textContent='www.sariakademi.com';
+
+window.seek=function(t){
+  const k=beatAt(t);
+  // fosforlu kalem: beat 1
+  HLs.forEach((h,i)=>{const a=B[1]+.4+i*.6, p=eo(ramp(t,a,a+.5)); h.r.setAttribute('width',h.w*p)});
+  IT.forEach(o=>{const it=o.it, a=B[it.b0||0]+(it.d||0)+(it.b0?0:.2), e1=it.b1!=null?B[it.b1]:1e9;
+    let v=ramp(t,a,a+.35)*(1-ramp(t,e1-.1,e1+.2));
+    if(it.t==='line'&&!it.dash){const p=eo(ramp(t,a,a+.7)); o.e.setAttribute('stroke-dashoffset',it.L*(1-p)); v=ramp(t,a,a+.05)*(1-ramp(t,e1-.1,e1+.2))}
+    o.g.setAttribute('opacity',v)});
+  // denklemler: son 3 görünür satır
+  const vis=EQS.filter(q=>t>=B[q.b]); const last=vis.slice(-3);
+  EQS.forEach(q=>{const r=last.indexOf(q); if(r<0){q.g.setAttribute('opacity',0);return}
+    const a=B[q.b]+.3, v=ramp(t,a,a+.4), y=1440+r*68+(last.length<3?0:0);
+    q.g.setAttribute('opacity',v*(r===last.length-1?1:.55)); q.g.setAttribute('transform',`translate(0,${y+16*(1-v)})`)});
+  // doğru şık
+  const ca=B[CFG.cev]+.6, cv=ramp(t,ca,ca+.4);
+  OP.forEach((o,i)=>{if(i===CFG.dogru){o.r.setAttribute('fill',mix('#ffffff','#2e9e5b',cv));o.r.setAttribute('stroke',mix('#cfd7e3','#2e9e5b',cv));
+     o.t.setAttribute('fill',mix('#1d2433','#ffffff',cv)); o.g.setAttribute('transform',`translate(${(60+i*245+112)*(1-(1+.08*Math.sin(Math.PI*cv)))},${1787*(1-(1+.08*Math.sin(Math.PI*cv)))}) scale(${1+.08*Math.sin(Math.PI*cv)})`)}
+    else o.g.setAttribute('opacity',1-.5*cv)});
+  // Matlemur: küçük; açılışta sağ altta, kılavuz çizgide ve cevapta sağdan yarım görünür
+  const show=[[0,1],[3,4],[CFG.cev,N]].map(([a,b])=>ramp(t,B[a],B[a]+.5)*(1-ramp(t,(b<N?B[b]:1e9)-.3,(b<N?B[b]:1e9)+.2))).reduce((x,y)=>Math.max(x,y),0);
+  const bob=5*Math.sin(t*3.1);
+  M.setAttribute('transform',`translate(${1150-170*eo(show)},${1505+bob}) rotate(-14) scale(.36)`);
+  tailB.setAttribute('transform',`rotate(${5*Math.sin(t*2.2)} 70 120)`); tailW.setAttribute('transform',`rotate(${5*Math.sin(t*2.2)} 70 120)`);
+  const talk=show>.5?(.5+.5*Math.sin(t*11)):0; mouth.setAttribute('ry',3+talk*8); smile.setAttribute('opacity',talk>.35?0:1);
+  const bph=t%3.4, blink=Math.max(0,1-Math.abs((bph-3.3)/.09)); [eL,eR].forEach(e=>e.setAttribute('ry',30*(1-.9*blink)));
+  armR.setAttribute('transform',`rotate(${-6*Math.sin(t*3+1)-show*70} 95 -20)`);
+  // altyazı
+  subT.textContent=CFG.subs[k]; subT.setAttribute('font-size',30); {const w=subT.getComputedTextLength(), s=w>860?30*860/w:30; subT.setAttribute('font-size',s)}
+  SUB.setAttribute('opacity',ramp(t,.2,.5));
+};
+window.seek(0);
+</script>

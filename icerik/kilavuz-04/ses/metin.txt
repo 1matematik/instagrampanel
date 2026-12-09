@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! On iki kâğıt şeridi kılavuz çizgiyle hesaplıyoruz.
+Soruyu okuyalım: kısa kenarlar x, en üstteki uzun kenar x artı iki, her biri iki santim uzuyor.
+Uzun kenarlar: x artı iki, x artı dört, böyle gider, sonuncusu x artı yirmi dört.
+Kırmızı kılavuz çizgiyi x hizasından aşağı indir.
+Soldaki parçalar on iki tane x'e x kare: on iki x kare.
+Sağda kalan fazlalıkların eni x, boyları iki, dört, altı, yirmi dörde kadar.
+İki artı yirmi dört, yirmi altı. Altı çift var: yüz elli altı.
+Fazlalıklar yüz elli altı x. Alan: on iki x kare artı yüz elli altı x. Cevap D!
+Kılavuz çizgi, karmaşık şekli iki kolay parçaya ayırdı!
+Yarın yine buluşalım!

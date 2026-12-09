@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Kılavuz çizgilerle bir alan sorusu çözüyoruz.
+Soruyu okuyalım: karenin alanı otuz altı x kare, üç bölgenin alanı eşit.
+Otuz altı x kare, altı x çarpı altı x. Karenin kenarı altı x.
+Kırmızı kılavuz çizgileri uzat: kare altı eş parçaya bölündü.
+Her parçanın eni iki x, boyu üç x. Her biri altı x kare.
+Mavi iki parça, sarı iki parça, beyaz iki parça. Hepsi eşit!
+Sarı dikdörtgen: eni dört x, boyu üç x.
+Çevre: iki çarpı dört x artı üç x, on dört x. Cevap C!
+Kenarları uzat, parçaları say. Bu kadar basit!
+Yarın yine buluşalım!

@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Bu soruda kâğıt kesip kare yapıyoruz.
+Soruyu okuyalım: parçalar birleşince alanı on altı x kare olan kare çıkıyor.
+On altı x kare, dört x çarpı dört x. Karenin kenarı dört x.
+Kılavuz çizgilerle kareyi dört eş küçük kareye böl.
+Küçük karenin kenarı, dört x'in yarısı: iki x.
+Dikdörtgene de kılavuz çiz: o da dört küçük kare, yan yana.
+Dikdörtgenin uzun kenarı sekiz x, kısa kenarı iki x.
+Çevre: iki çarpı sekiz x artı iki x, yirmi x. Cevap B!
+Kesip birleştirmek alanı değiştirmez. Kareleri say, yeter!
+Yarın yine buluşalım!

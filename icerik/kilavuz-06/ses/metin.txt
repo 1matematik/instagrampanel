@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Beyaz ve mavi bölgeleri kılavuz çizgilerle sayıyoruz.
+Soruyu okuyalım: sekiz eş beyaz kare, dört eş mavi bölge.
+Beyaz karenin alanı dört x kare artı sekiz x artı dört; bu, iki x artı ikinin karesi.
+Beyaz karenin kenarı iki x artı iki, yani iki kere x artı bir.
+Kırmızı kılavuz çizgilerle her beyaz kareyi dörde böl.
+Küçük karelerin kenarı x artı bir. Bütün kâğıt küçük karelere ayrıldı.
+Say: bir beyaz kare dört küçük kare, bir mavi bölge sekiz küçük kare.
+Mavi bölge: sekiz çarpı x artı birin karesi. Cevap B!
+Kılavuz çizgiyle say, formül ezberleme!
+Yarın yine buluşalım!
