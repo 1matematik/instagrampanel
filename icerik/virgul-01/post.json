@@ -12,10 +12,12 @@
     "mathlemur"
   ],
   "kaynak": "10 un tam sayı kuvvetleri (virgül kaydırma); özgün Mathlemur tasarımı ve sayı setleri",
-  "durum": "taslak",
+  "durum": "onaylandi",
   "ana_izgara": false,
   "kayit": [
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
-    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)"
-  ]
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "kullanıcı toplu onayı 9 Ara 22:58; 12 Ara 12:40"
+  ],
+  "yayin_zamani": "2026-12-12T12:40:00+03:00"
 }
