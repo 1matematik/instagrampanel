@@ -12,10 +12,12 @@
     "mathlemur"
   ],
   "kaynak": "Üslü işlemler (aynı taban, toplama/çıkarma, üssün üssü, eksi taban); özgün Mathlemur tasarımı",
-  "durum": "taslak",
+  "durum": "onaylandi",
   "ana_izgara": false,
   "kayit": [
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
-    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)"
-  ]
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "kullanıcı toplu onayı 10 Ara 16:50; 14 Ara 12:40"
+  ],
+  "yayin_zamani": "2026-12-14T12:40:00+03:00"
 }
