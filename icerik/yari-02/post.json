@@ -12,10 +12,12 @@
     "mathlemur"
   ],
   "kaynak": "Üslü sayıların yarısı/toplamı/çarpımı; özgün Mathlemur tasarımı ve sayı setleri",
-  "durum": "taslak",
+  "durum": "onaylandi",
   "ana_izgara": false,
   "kayit": [
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
-    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)"
-  ]
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "12 Ara yeniden seslendirildi (41,5 sn, sağlam); 10 Ara toplu onayla 13 Ara 14:40"
+  ],
+  "yayin_zamani": "2026-12-13T14:40:00+03:00"
 }
