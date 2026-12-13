@@ -12,10 +12,12 @@
     "mathlemur"
   ],
   "kaynak": "Üslü sayının yarısı (üs bir azalır); özgün Mathlemur tasarımı",
-  "durum": "taslak",
+  "durum": "onaylandi",
   "ana_izgara": false,
   "kayit": [
     "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
-    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)"
-  ]
+    "yeni format taslağı üretildi (gün gelince kullanıcıdan toplu onay alınacak)",
+    "13 Ara seslendirildi (55,7 sn, sağlam); kullanıcı onayı 13 Ara (\"ONAY\"); 17 Ara 20:40"
+  ],
+  "yayin_zamani": "2026-12-17T20:40:00+03:00"
 }
