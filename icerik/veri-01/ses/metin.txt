@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Dairesel grafikte k ne zaman yazılır? Gel birlikte öğrenelim.
+Bir sınıfın en sevdiği meyveler dairesel grafikte. Elmayı sevenler, armudu sevenlerden on beş kişi fazla. Sınıf kaç kişi?
+Önce üç soruya bak: toplam var mı, biri var mı, fark var mı?
+Fark verilmiş! O zaman k yazmana gerek yok.
+Açı farkı: yüz elli eksi doksan, altmış derece. Bu altmış derece, on beş kişi.
+Altmış bölü on beş, dört. Yani her kişi dört derece.
+Tam daire üç yüz altmış derece. Üç yüz altmış bölü dört, doksan kişi!
+Kural: fark verildiyse açı farkını kişi farkıyla eşleştir.
+Sıra sende: muzu seven kaç kişi?
+Cevabı yorumlara yaz. Yarın yine buluşalım!

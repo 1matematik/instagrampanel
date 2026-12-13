@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Geçen cevap: on altı kişi.
+Bir sınıfın en sevdiği hayvanlar dairesel grafikte. Mevcut yirmi beş ile otuz beş arasında. En çok ve en az seçilen arasında kaç kişi fark var?
+Önce üç soruya bak: toplam var mı, biri var mı, fark var mı?
+Yine üç bilgi de yok. k yazıyoruz.
+Hepsini otuz altıya böl: iki, üç, beş. Toplam on k.
+On k, yirmi beş ile otuz beş arasında: otuz. k üç.
+En çok beş k, en az iki k. Fark üç k: dokuz kişi!
+Kural: fark sorulduysa önce k cinsinden farkı yaz.
+Sıra sende: köpeği seven kaç kişi?
+Cevabı yorumlara yaz. Yarın yine buluşalım!

@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Geçen cevap: yirmi beş kişi.
+Bir sınıfın en sevdiği etkinlikler dairesel grafikte. Sınıf mevcudu otuz ile kırk arasında. Sporu kaç kişi seviyor?
+Önce üç soruya bak: toplam var mı, biri var mı, fark var mı?
+Üçü de yok! İşte şimdi k yazma zamanı.
+Açıları sadeleştir: hepsini kırka böl. İki, üç, dört.
+İki k, üç k, dört k. Toplam dokuz k.
+Dokuz k, otuz ile kırk arasında: otuz altı. k dört. Spor üç k, on iki kişi!
+Kural: hiç bilgi yoksa açıları sadeleştir ve k yaz.
+Sıra sende: müziği seven kaç kişi?
+Cevabı yorumlara yaz. Yarın yine buluşalım!

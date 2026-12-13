@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Geçen cevap: on beş kişi.
+Altmış kişiye en sevdiği yer soruldu: on iki okul, on sekiz park, otuz ev. Dairesel grafiği çizelim.
+Önce üç soruya bak: toplam var mı, biri var mı, fark var mı?
+Toplam altmış kişi. Üç yüz altmışı altmışa böl: her kişi altı derece.
+Okul on iki kişi: yetmiş iki derece.
+Park on sekiz kişi: yüz sekiz derece. Ev otuz kişi: yüz seksen derece.
+Kontrol: yetmiş iki artı yüz sekiz artı yüz seksen, üç yüz altmış!
+Özet: toplam, biri, fark; hiçbiri yoksa k yaz.
+Sıra sende: kırk kişi olsaydı, on iki kişi kaç derece olurdu?
+Cevabı yorumlara yaz. Yarın yine buluşalım!

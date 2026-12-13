@@ -35,7 +35,7 @@ class V:
     def cfg(self):
         b, end = MU.beats(self.ses)
         c = b[-1]
-        return dict(kind='dsl', accent=GOLD, label=f'BÖLÜM {self.no}', title=self.seri, beats=b, end=end, cta=round(c + .6, 2),
+        return dict(kind='dsl', accent=getattr(self, 'acc', GOLD), label=f'BÖLÜM {self.no}', title=self.seri, beats=b, end=end, cta=round(c + .6, 2),
                     subs=self.alt, items=self.items, bursts=[[round(c + .1, 2), 540, 1180, GOLD]], rings=[])
 
 # ---------------------------------------------------------------- JS (MU çerçevesine takılır)
@@ -46,7 +46,8 @@ ARA = MU.JS[MU.JS.index("/*MASCOT*/"):MU.JS.index("function content(t){")]
 SON = MU.JS[MU.JS.index("function mascot(t){"):]
 ORTA = r"""
 const IT=CFG.items.map(it=>{const g=el('g',{opacity:0});let r=null,tx=null;
- if(it.w) r=el('rect',{x:-it.w/2,y:-it.h/2,width:it.w,height:it.h,rx:it.rx==null?18:it.rx,fill:it.fill||'#12345e',stroke:it.stroke||'none','stroke-width':it.sw||4},g);
+ if(it.arc) r=el('path',{fill:it.fill,stroke:it.stroke||'#071a33','stroke-width':it.sw||5,'stroke-linejoin':'round'},g);
+ else if(it.w) r=el('rect',{x:-it.w/2,y:-it.h/2,width:it.w,height:it.h,rx:it.rx==null?18:it.rx,fill:it.fill||'#12345e',stroke:it.stroke||'none','stroke-width':it.sw||4},g);
  if(it.txt!==undefined){tx=T(it.txt,0,(it.s||50)*.34,it.s||50,it.c||WH,{filter:it.glow?'url(#glow)':''},g);
   if(it.mw){const w=tx.getComputedTextLength(); if(w>it.mw) tx.setAttribute('font-size',(it.s||50)*it.mw/w)}}
  return {it,g,r,tx}});
@@ -61,6 +62,10 @@ function content(t){
   if(it.rc){const c0=B[it.rc[0]]+(it.rc[4]||0), k=ramp(t,c0,c0+.4);
    if(o.r){o.r.setAttribute('fill',mix(it.fill||'#12345e',it.rc[1],k)); o.r.setAttribute('stroke',mix(it.stroke||'#12345e',it.rc[2],k))}
    if(o.tx&&it.rc[3]) o.tx.setAttribute('fill',mix(it.c||WH,it.rc[3],k)); if(k>0&&k<1) sc*=1+.12*Math.sin(Math.PI*k)}
+  if(it.arc){const q=eio(ramp(t,a,a+.9)), R=it.r, a0=it.arc[0]*Math.PI/180, a1=(it.arc[0]+(it.arc[1]-it.arc[0])*Math.max(q,.001))*Math.PI/180;
+   const P=th=>`${(R*Math.sin(th)).toFixed(2)},${(-R*Math.cos(th)).toFixed(2)}`;
+   o.r.setAttribute('d',`M0,0 L${P(a0)} A${R},${R} 0 ${a1-a0>Math.PI?1:0} 1 ${P(a1)} Z`); sc=it.k||1;
+   if(it.ex){const e0=B[it.ex[0]]+(it.ex[1]||0), m=(it.arc[0]+it.arc[1])/2*Math.PI/180, d=18*eio(ramp(t,e0,e0+.4))*(1-ramp(t,B[it.ex[2]||N-1],B[it.ex[2]||N-1]+.3)); x+=d*Math.sin(m); y-=d*Math.cos(m)}}
   o.g.setAttribute('opacity',v); o.g.setAttribute('transform',`translate(${x},${y}) scale(${sc})`)});
 }
 """
@@ -658,7 +663,108 @@ def kareli_video(no):
                f"Sıra sende: {d['ss'][0]} Cevabı yorumlara yaz! (Cevap: {d['cv']})" + SON_ETIKET)
     return v, cap_txt, 'Geometrik düşünme + cebirsel ifadeler/üslü sayılar: kenarları uzatıp kareli zemin; özgün Mathlemur tasarımı ve sayıları'
 
-GENEL = {'kareli': lambda: [kareli_video(i) for i in range(1, 7)], 'atolye7': lambda: [atolye_yarisi()], 'uslu': lambda: [uslu_video(i) for i in range(1, 7)], 'asal': lambda: [asal_video(i) for i in range(1, 7)],
+# ================================================================ VERİ ANALİZİ · DAİRESEL GRAFİK (Mathlemur sunsun, tema turkuaz)
+TURK = '#22d3ee'
+DILIM_RENK = ['#f6c945', '#ff8fab', '#7dd3fc']
+import math as _m
+def pasta(v, dilimler, b0, b1=None, cx=540, cy=770, R=185):
+    a = 0
+    for i, (ad, aci) in enumerate(dilimler):
+        v.add(x=cx, y=cy, arc=[a, a + aci], r=R, fill=DILIM_RENK[i], b0=b0, d=.5 * i, b1=b1, ex=None)
+        m = _m.radians(a + aci / 2); rr = R * .58
+        v.add(x=cx + rr * _m.sin(m), y=cy - rr * _m.cos(m) - 20, txt=ad, s=30, c='#071a33', b0=b0, d=.5 * i + .6, b1=b1)
+        v.add(x=cx + rr * _m.sin(m), y=cy - rr * _m.cos(m) + 22, txt=f'{aci}°', s=38, c='#071a33', b0=b0, d=.5 * i + .7, b1=b1)
+        a += aci
+    return v.items[-3 * len(dilimler)::3]
+
+def kontrol(v, b, var):
+    ad = ['Toplam', 'Biri', 'Fark']
+    t = '   '.join(f'{a} {"✓" if x else "✗"}' for a, x in zip(ad, var))
+    v.kart('bonus', b, b + 1, [(t, 50, WH)], y=1045, baslik='ÖNCE 3 SORU: K YAZAYIM MI?')
+
+def satir(v, b, txt, y=1012, c=WH, b1=None, son=False):
+    kw = dict(w=960, h=78, rx=24, fill='#0f3a2a', stroke=YESIL, sw=4) if son else {}
+    v.add(x=540, y=y, txt=txt, s=44 if not son else 46, c=('#9dffb0' if son else c), mw=900, b0=b, b1=b1, **kw)
+
+VERI = [
+ dict(soru='Elma, armuttan 15 kişi fazla. Sınıf kaç kişi?', dil=[('Elma', 150), ('Armut', 90), ('Muz', 120)], var=(0, 0, 1),
+      qs='Bir sınıfın en sevdiği meyveler dairesel grafikte. Elmayı sevenler, armudu sevenlerden on beş kişi fazla. Sınıf kaç kişi?',
+      adim=[('Fark verilmiş! O zaman k yazmana gerek yok.', '✓ Fark var → k yazma'),
+            ('Açı farkı: yüz elli eksi doksan, altmış derece. Bu altmış derece, on beş kişi.', '150° − 90° = 60°  ↔  15 kişi'),
+            ('Altmış bölü on beş, dört. Yani her kişi dört derece.', '60° ÷ 15 = 4°  →  1 kişi'),
+            ('Tam daire üç yüz altmış derece. Üç yüz altmış bölü dört, doksan kişi!', '360° ÷ 4° = 90 kişi')],
+      kural=['FARK VERİLDİYSE', 'AÇI FARKI ↔ KİŞİ FARKI'], kural_s='Kural: fark verildiyse açı farkını kişi farkıyla eşleştir.',
+      ss='Muzu seven kaç kişi?', sss='Sıra sende: muzu seven kaç kişi?', cv='120° ÷ 4° = 30 kişi', cvs='otuz kişi'),
+ dict(soru='Sınıf 48 kişi. Her renkten kaç kişi?', dil=[('Kırmızı', 135), ('Mavi', 105), ('Yeşil', 120)], var=(1, 0, 0),
+      qs='Kırk sekiz kişilik bir sınıfın en sevdiği renkler dairesel grafikte. Her rengi kaç kişi seviyor?',
+      adim=[('Toplam verilmiş! k yazma, oranla dağıt.', '✓ Toplam var → k yazma'),
+            ('Yüz otuz beş derece, dairenin sekizde üçü. Kırk sekizin sekizde üçü, on sekiz.', '135° = 3/8 daire → 48 · 3/8 = 18'),
+            ('Yüz yirmi derece, dairenin üçte biri. Kırk sekizin üçte biri, on altı.', '120° = 1/3 daire → 48 ÷ 3 = 16'),
+            ('Geriye kalan mavi: kırk sekiz eksi otuz dört, on dört kişi.', 'Mavi = 48 − 18 − 16 = 14')],
+      kural=['TOPLAM VERİLDİYSE', 'DİLİM = AÇI ÷ 360 × TOPLAM'], kural_s='Kural: toplam verildiyse dilim, açı bölü üç yüz altmış çarpı toplamdır.',
+      ss='Toplam 72 olsaydı Yeşil?', sss='Sıra sende: toplam yetmiş iki olsaydı yeşili kaç kişi severdi?', cv='72 ÷ 3 = 24 kişi', cvs='yirmi dört kişi'),
+ dict(soru='Basketbol 14 kişi. Sınıf kaç kişi?', dil=[('Basket', 84), ('Voleybol', 126), ('Yüzme', 150)], var=(0, 1, 0),
+      qs='Bir sınıfın en sevdiği sporlar dairesel grafikte. Basketbolu on dört kişi seviyor. Sınıf kaç kişi?',
+      adim=[('Birinin sayısı verilmiş! k yazma, bir kişinin açısını bul.', '✓ Biri var → k yazma'),
+            ('Seksen dört derece on dört kişi. Seksen dört bölü on dört, altı.', '84° ÷ 14 = 6°  →  1 kişi'),
+            ('Voleybol yüz yirmi altı derece. Altıya böl: yirmi bir kişi.', '126° ÷ 6° = 21 kişi'),
+            ('Bütün sınıf: üç yüz altmış bölü altı, altmış kişi!', '360° ÷ 6° = 60 kişi')],
+      kural=['BİRİ VERİLDİYSE', '1 KİŞİ KAÇ DERECE? BUL'], kural_s='Kural: biri verildiyse önce bir kişinin kaç derece olduğunu bul.',
+      ss='Yüzmeyi seven kaç kişi?', sss='Sıra sende: yüzmeyi seven kaç kişi?', cv='150° ÷ 6° = 25 kişi', cvs='yirmi beş kişi'),
+ dict(soru='Sınıf 30 ile 40 arasında. Spor kaç kişi?', dil=[('Kitap', 80), ('Spor', 120), ('Müzik', 160)], var=(0, 0, 0),
+      qs='Bir sınıfın en sevdiği etkinlikler dairesel grafikte. Sınıf mevcudu otuz ile kırk arasında. Sporu kaç kişi seviyor?',
+      adim=[('Üçü de yok! İşte şimdi k yazma zamanı.', '✗ ✗ ✗ → k yaz'),
+            ('Açıları sadeleştir: hepsini kırka böl. İki, üç, dört.', '80 : 120 : 160 = 2 : 3 : 4'),
+            ('İki k, üç k, dört k. Toplam dokuz k.', '2k + 3k + 4k = 9k'),
+            ('Dokuz k, otuz ile kırk arasında: otuz altı. k dört. Spor üç k, on iki kişi!', '9k = 36 → k = 4 → Spor = 3k = 12')],
+      kural=['HİÇ BİLGİ YOKSA', 'SADELEŞTİR, k YAZ'], kural_s='Kural: hiç bilgi yoksa açıları sadeleştir ve k yaz.',
+      ss='Müziği seven kaç kişi?', sss='Sıra sende: müziği seven kaç kişi?', cv='4k = 4 · 4 = 16 kişi', cvs='on altı kişi'),
+ dict(soru='Sınıf 25 ile 35 arasında. En çok − en az?', dil=[('Tavşan', 72), ('Kedi', 108), ('Köpek', 180)], var=(0, 0, 0),
+      qs='Bir sınıfın en sevdiği hayvanlar dairesel grafikte. Mevcut yirmi beş ile otuz beş arasında. En çok ve en az seçilen arasında kaç kişi fark var?',
+      adim=[('Yine üç bilgi de yok. k yazıyoruz.', '✗ ✗ ✗ → k yaz'),
+            ('Hepsini otuz altıya böl: iki, üç, beş. Toplam on k.', '72 : 108 : 180 = 2 : 3 : 5 → 10k'),
+            ('On k, yirmi beş ile otuz beş arasında: otuz. k üç.', '10k = 30 → k = 3'),
+            ('En çok beş k, en az iki k. Fark üç k: dokuz kişi!', '5k − 2k = 3k = 9 kişi')],
+      kural=['FARK SORULDUYSA', 'k FARKINI BUL, SONRA ÇARP'], kural_s='Kural: fark sorulduysa önce k cinsinden farkı yaz.',
+      ss='Köpeği seven kaç kişi?', sss='Sıra sende: köpeği seven kaç kişi?', cv='5k = 5 · 3 = 15 kişi', cvs='on beş kişi'),
+ dict(soru='Tablodan grafiğe: 12, 18, 30 kişi', dil=[('Okul', 72), ('Park', 108), ('Ev', 180)], var=(1, 1, 0),
+      qs='Altmış kişiye en sevdiği yer soruldu: on iki okul, on sekiz park, otuz ev. Dairesel grafiği çizelim.',
+      adim=[('Toplam altmış kişi. Üç yüz altmışı altmışa böl: her kişi altı derece.', '360° ÷ 60 = 6°  →  1 kişi'),
+            ('Okul on iki kişi: yetmiş iki derece.', '12 · 6° = 72°'),
+            ('Park on sekiz kişi: yüz sekiz derece. Ev otuz kişi: yüz seksen derece.', '18 · 6° = 108°   30 · 6° = 180°'),
+            ('Kontrol: yetmiş iki artı yüz sekiz artı yüz seksen, üç yüz altmış!', '72° + 108° + 180° = 360° ✓')],
+      kural=['TOPLAM → ORANLA · BİRİ → 1 KİŞİ', 'FARK → AÇI FARKI · YOK → k YAZ'], kural_s='Özet: toplam, biri, fark; hiçbiri yoksa k yaz.',
+      ss='40 kişi olsa 12 kişi kaç °?', sss='Sıra sende: kırk kişi olsaydı, on iki kişi kaç derece olurdu?', cv='360 ÷ 40 = 9° → 12 · 9° = 108°', cvs='yüz sekiz derece'),
+]
+
+def veri_video(no):
+    d = VERI[no - 1]
+    v = V(f'veri-{no:02d}', f'Dairesel Grafik {no}: {d["soru"]}', 'DAİRESEL GRAFİK', no); v.acc = TURK
+    if no == 1:
+        b0 = v.line('Merhaba, ben Matlemur! Dairesel grafikte k ne zaman yazılır? Gel birlikte öğrenelim.', 'Merhaba, ben Mathlemur! Dairesel grafikte k ne zaman yazılır?')
+    else:
+        p = VERI[no - 2]
+        b0 = v.line(f'Merhaba, ben Matlemur! Geçen cevap: {p["cvs"]}.', f'Geçen cevap: {p["cv"]}')
+    b1 = v.line(d['qs'], d['soru'])
+    b2 = v.line('Önce üç soruya bak: toplam var mı, biri var mı, fark var mı?')
+    bs = [v.line(sp, al) for sp, al in d['adim']]
+    bk = v.line(d['kural_s'])
+    bq = v.line(d['sss'])
+    v.line('Cevabı yorumlara yaz. Yarın yine buluşalım!', 'Cevabı yorumlara yaz. Yarın yine buluşalım!')
+    v.add(x=540, y=505, txt=d['soru'], s=40, c=TURK, mw=980, b0=b1, b1=bk)
+    pasta(v, d['dil'], b1, bk)
+    kontrol(v, b2, d['var'])
+    for i, (sp, al) in enumerate(d['adim']):
+        son = i == len(bs) - 1
+        satir(v, bs[i], al, y=1085, b1=(bk if son else min(bs[i] + 2, bk)), son=son)
+        if not son: v.items[-1]['mv'] = [bs[i] + 1, 540, 1005]; v.items[-1]['c'] = '#cfe3ff'
+    v.kart('kural', bk, bq, [(d['kural'][0], 44, WH), (d['kural'][1], 48, YESIL)], y=1050)
+    v.kart('sira', bq, bq + 1, [(d['ss'], 64, GOLD), ('Cevabı yorumlara yaz ↓', 36, WH)], y=1050)
+    cap_txt = (f"DAİRESEL GRAFİK • Bölüm {no} 🥧\n\n{d['soru']}\nÖnce 3 soru: toplam var mı, biri var mı, fark var mı?\n"
+               f"{d['adim'][-1][1]}\n\nKural: {d['kural'][0].lower()} → {d['kural'][1].lower()}\n\nSıra sende: {d['ss']} Cevabı yorumlara yaz!" + SON_ETIKET)
+    return v, cap_txt, 'Veri analizi: dairesel grafikte k ne zaman yazılır; özgün Mathlemur anlatımı ve sayıları'
+
+GENEL = {'veri': lambda: [veri_video(i) for i in range(1, 7)], 'kareli': lambda: [kareli_video(i) for i in range(1, 7)], 'atolye7': lambda: [atolye_yarisi()], 'uslu': lambda: [uslu_video(i) for i in range(1, 7)], 'asal': lambda: [asal_video(i) for i in range(1, 7)],
          'carpan': lambda: [carpan_video(i) for i in range(1, 7)],
          'usmer': lambda: [usmer_video(i) for i in range(1, 7)],
          'eksi': lambda: [eksi_video(i) for i in range(1, 7)],

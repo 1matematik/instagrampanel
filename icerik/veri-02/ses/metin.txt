@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Geçen cevap: otuz kişi.
+Kırk sekiz kişilik bir sınıfın en sevdiği renkler dairesel grafikte. Her rengi kaç kişi seviyor?
+Önce üç soruya bak: toplam var mı, biri var mı, fark var mı?
+Toplam verilmiş! k yazma, oranla dağıt.
+Yüz otuz beş derece, dairenin sekizde üçü. Kırk sekizin sekizde üçü, on sekiz.
+Yüz yirmi derece, dairenin üçte biri. Kırk sekizin üçte biri, on altı.
+Geriye kalan mavi: kırk sekiz eksi otuz dört, on dört kişi.
+Kural: toplam verildiyse dilim, açı bölü üç yüz altmış çarpı toplamdır.
+Sıra sende: toplam yetmiş iki olsaydı yeşili kaç kişi severdi?
+Cevabı yorumlara yaz. Yarın yine buluşalım!
