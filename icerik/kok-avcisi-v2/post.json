@@ -12,10 +12,10 @@
     "mathlemur"
   ],
   "kaynak": "Özgün Mathlemur karakteri ve kurgu",
-  "durum": "onaylandi",
+  "durum": "taslak",
   "ana_izgara": false,
   "kayit": [
-    "kullanıcı onayı 13 Ara (\"ONAY\"); 18 Ara 20:40"
-  ],
-  "yayin_zamani": "2026-12-18T20:40:00+03:00"
+    "kullanıcı onayı 13 Ara (\"ONAY\"); 18 Ara 20:40",
+    "13 Ara: kullanıcı 'uslu-07 ve Kök Avcısı denemeleri yayınlanmasın' seçti → taslağa geri alındı (18 Ara zamanlaması iptal)"
+  ]
 }
