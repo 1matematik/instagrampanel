@@ -4,9 +4,18 @@
   "sure": 29,
   "fps": 30,
   "caption": "Kök avında 2 örnek: √72 = 6√2 ve √50 = 5√2 🦝\nSıra sende: √98 kaç eder? Cevabını yoruma yaz, yarın cevabı birlikte kontrol edelim!\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
-  "hashtagler": ["matematik","karekök","lgs","8sınıf","mathlemur"],
+  "hashtagler": [
+    "matematik",
+    "karekök",
+    "lgs",
+    "8sınıf",
+    "mathlemur"
+  ],
   "kaynak": "Özgün Mathlemur karakteri ve kurgu",
-  "durum": "taslak",
+  "durum": "onaylandi",
   "ana_izgara": false,
-  "kayit": []
+  "kayit": [
+    "kullanıcı onayı 13 Ara (\"ONAY\"); 18 Ara 20:40"
+  ],
+  "yayin_zamani": "2026-12-18T20:40:00+03:00"
 }
