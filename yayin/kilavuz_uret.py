@@ -209,7 +209,7 @@ def s6():
     it.append(yazi(X0 + h / 2, Y0 + S + 40, 'x+1', 28, RED, b0=5))
     sayi = [(3, 0), (4, 0), (3, 1), (4, 1)]
     for i, (a, b) in enumerate(sayi): it.append(yazi(X0 + a * h + h / 2, Y0 + b * h + h / 2 + 10, str(i + 1), 28, '#c2410c', b0=6, d=.15 * i))
-    for i, (a, b) in enumerate([(5, 5), (6, 5), (7, 5), (7, 6), (7, 7), (6, 7), (5, 7), (6, 6)]):
+    for i, (a, b) in enumerate([(6, 5), (7, 5), (7, 6), (7, 7), (6, 7), (5, 7), (5, 6), (6, 6)]):
         it.append(yazi(X0 + a * h + h / 2, Y0 + b * h + h / 2 + 10, str(i + 1), 28, '#1e5f87', b0=6, d=1 + .15 * i))
     E = [(2, '4x² + 8x + 4 = (2x + 2)²', INK), (3, 'kenar = 2x + 2 = 2(x + 1)', '#c2410c'),
          (5, 'küçük kare kenarı = x + 1', RED), (6, 'beyaz = 4 küçük kare,  mavi = 8 küçük kare', '#1e5f87'),
