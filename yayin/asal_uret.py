@@ -5,6 +5,7 @@ Kullanım: python3 yayin/asal_uret.py [asal-01 ...]  → icerik/asal-NN/{sahne.h
 import os, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 import ekok_uret as X
+import kok_uret as K
 import mufredat_uret as MU
 from ekok_uret import ln, ci, rc, tx, sp, GOLD, CY, KIRMIZI, YESIL, TURUNCU, PEMBE
 
@@ -130,9 +131,9 @@ def tanim(e, no):
                dia=e['dia'](), prev=e['prev'], hook=e['hook'], badge=e['badge'], bcol=e['bcol'], prob=e['prob'], ekok=e['ekok'], calc=e['calc'], rule=e['rule'], nextq=e['nextq'],
                bursts=[[b[5] + .3, 540, 800, e['bcol']]], rings=[[b[5] + .3, e['bcol'], 800]])
     nxt = 'Cevap sonraki videoda!' if no < 7 else 'Cevabı yoruma yaz!'
-    cap = (f"ARALARINDA ASAL: PEKİ SONRA? 🔗 (Bölüm {no}: {e['tur'].title()})\n\n" + ' · '.join(x for x in e['calc'] if x) + f"\n\nKural: {' — '.join(e['rule'])}\n\n"
+    cap = (f"ARALARINDA ASAL: PEKİ SONRA? 🔗 (Bölüm {no}: {K.tr_title(e['tur'])})\n\n" + ' · '.join(x for x in e['calc'] if x) + f"\n\nKural: {' — '.join(e['rule'])}\n\n"
            + 'SIRA SENDE: ' + ' '.join(x for x in e['nextq'] if x) + f' {nxt}\n\nKaydet, LGS matematik için lazım olur 📌\n\nHer gün matematik için takip et 👆')
-    return e['slug'], f'Aralarında asal {no}: {e["tur"].title()}', cfg, ses, cap
+    return e['slug'], f'Aralarında asal {no}: {K.tr_title(e["tur"])}', cfg, ses, cap
 
 def yaz(slug, baslik, cfg, ses, cap):
     X.ETIKET = ETIKET

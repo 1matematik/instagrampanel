@@ -21,6 +21,8 @@ for d in sorted(glob.glob(f'{R}/icerik/*/')):
         else:
             t = datetime.datetime.fromisoformat(z)
             if t < now: eksik.append((s, f'onaylandi ama zamanı geçmiş: {z}'))
+    if du != 'yayinlandi' and '̇' in p.get('caption', ''):
+        eksik.append((s, "caption'da bozuk Türkçe küçük harf (i̇ / birleşik nokta) — yeni_uret.tr_lower kullan"))
     if du == 'taslak' and vid: pass
 for v in sorted(glob.glob(f'{R}/yayin/video/*.mp4')):
     s = os.path.basename(v)[:-4]

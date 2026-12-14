@@ -69,7 +69,7 @@ def v_duyuru():
     ses = ["Merhaba, ben Matlemur! Önemli bir duyuru var!",
            f"MEB, yeni müfredata uyumlu soru modelinin lise giriş sınavında iki bin yirmi sekizden itibaren kullanılacağını açıkladı.",
            f"Yeni müfredat {soz(7)} temadan oluşuyor.",
-           f"{soz(23).capitalize()} öğrenme çıktısı var.",
+           f"{K.cap(soz(23))} öğrenme çıktısı var.",
            f"Toplam {soz(180)} ders saati!",
            "Önümüzdeki videolarda temaları tek tek anlatıyorum!",
            "Kaydet ve takip et, kaçırma!"]
@@ -111,7 +111,7 @@ def v_saatler():
 def v_tema(i):
     no, ad, saat, items = TEMALAR[i]; n = len(items)
     sonraki = TEMALAR[i + 1] if i + 1 < len(TEMALAR) else None
-    cikti = 'Tek çıktı' if n == 1 else f'{soz(n).capitalize()} çıktı'
+    cikti = 'Tek çıktı' if n == 1 else f'{K.cap(soz(n))} çıktı'
     ses = [f"Maarif modeli, {ORD_KUCUK[no]} tema: {ad}! {cikti}, {soz(saat)} saat."]
     alt = [f"Maarif modeli • {no}. tema: {ad} • {n} çıktı, {saat} saat"]
     for j, (kod, tam, kisa) in enumerate(items):

@@ -37,7 +37,7 @@ def duello(no):
                f"Kural: kök, ikisini de biraz daha küçültür! İkisinin de {soz(100)}üncü kökünü alıyorum.",
                f"İki üzeri {soz(1000)}, kökten sonra iki üzeri on. On üzeri {soz(300)}, kökten sonra on üzeri üç.",
                f"İki üzeri on, {soz(1024)}. On üzeri üç, {soz(1000)}.",
-               f"{soz(1024).capitalize()}, binden büyük! Kazanan iki üzeri {soz(1000)}! Köklerde fark sadece {soz(24)}, kıl payı!",
+               f"{K.cap(soz(1024))}, binden büyük! Kazanan iki üzeri {soz(1000)}! Köklerde fark sadece {soz(24)}, kıl payı!",
                "Kaydet ve takip et, yeni düellolar yolda!"]
         alt = ["Ben Matlemur, düellonun hakemiyim! Üslü sayı düellosu, ikinci bölüm!", "2¹⁰⁰⁰ mi büyük, 10³⁰⁰ mü? Tahminini yoruma yaz!",
                "Kural: kök, ikisini de biraz daha küçültür! İkisinin de 100. kökünü alıyorum.", "2¹⁰⁰⁰ → 2¹⁰ ve 10³⁰⁰ → 10³",

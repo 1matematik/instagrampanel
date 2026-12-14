@@ -256,9 +256,9 @@ def tanim(e, no):
                dia=e['dia'](), prev=e['prev'], hook=e['hook'], badge=e['badge'], bcol=e['bcol'], prob=e['prob'], ekok=e['ekok'], calc=e['calc'], rule=e['rule'], nextq=e['nextq'],
                bursts=[[b[5] + .3, 540, 800, e['bcol']]], rings=[[b[5] + .3, e['bcol'], 800]])
     nxt = 'Cevap sonraki videoda!' if no < 8 else 'Cevabı yoruma yaz!'
-    cap = (f"EKOK BULUNDU, PEKİ SONRA? 🔁 (Bölüm {no}: {e['tur'].title()})\n\n" + ' · '.join(x for x in e['calc'] if x) + f"\n\nKural: {' — '.join(e['rule'])}\n\n"
+    cap = (f"EKOK BULUNDU, PEKİ SONRA? 🔁 (Bölüm {no}: {K.tr_title(e['tur'])})\n\n" + ' · '.join(x for x in e['calc'] if x) + f"\n\nKural: {' — '.join(e['rule'])}\n\n"
            + 'SIRA SENDE: ' + ' '.join(x for x in e['nextq'] if x) + f' {nxt}\n\nKaydet, LGS matematik için lazım olur 📌\n\nHer gün matematik için takip et 👆')
-    return e['slug'], f'EKOK tuzağı {no}: {e["tur"].title()}', cfg, ses, cap
+    return e['slug'], f'EKOK tuzağı {no}: {K.tr_title(e["tur"])}', cfg, ses, cap
 
 def sahne_html(cfg):
     MU.JS = JS_K

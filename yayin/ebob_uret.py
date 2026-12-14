@@ -155,9 +155,9 @@ def tanim(e, no):
                geo=g, counter=e['counter'], badge=e['badge'], bcol=e['bcol'], prob=e['prob'], ebob=e['ebob'], calc=e['calc'], rule=e['rule'], nextq=e['nextq'], prev=e['prev'], ans=e['ans'],
                rehber=REHBER, bursts=[[b[5] + .3, 540, 800, e['bcol']]], rings=[[b[5] + .3, e['bcol'], 800]])
     nxt = 'Cevap sonraki videoda!' if no < 7 else 'Cevabı yoruma yaz!'
-    cap = (f"EBOB HESAPLANDI, PEKİ SONRA? +1 mi, −1 mi? 🧮 (Bölüm {no}: {e['tur'].title()})\n\n" + ' · '.join(e['calc']) + f"\n\nKural: {' — '.join(e['rule'])}\n\n"
+    cap = (f"EBOB HESAPLANDI, PEKİ SONRA? +1 mi, −1 mi? 🧮 (Bölüm {no}: {K.tr_title(e['tur'])})\n\n" + ' · '.join(e['calc']) + f"\n\nKural: {' — '.join(e['rule'])}\n\n"
            + ('SIRA SENDE: ' + ' '.join(x for x in e['nextq'] if x) + f' {nxt}\n\n') + "Kaydet, LGS matematik için lazım olur 📌\n\nHer gün matematik için takip et 👆")
-    return e['slug'], f'EBOB +1/−1 tuzağı {no}: {e["tur"].title()}', cfg, e['ses'], cap
+    return e['slug'], f'EBOB +1/−1 tuzağı {no}: {K.tr_title(e["tur"])}', cfg, e['ses'], cap
 
 ON = MU.JS[:MU.JS.index("let big,mini")]
 ON = ON.replace("const tit=T('2028 RADARI',540,420,112,WH,{filter:'url(#glow)'});",

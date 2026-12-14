@@ -14,6 +14,8 @@ GOLD, CY, WH = '#f6c945', '#6ee7ff', '#f5f7fb'
 YESIL, KIRMIZI = '#7be08a', '#ff6b6b'
 ETIKET = ['keşfet', 'yapayzeka', 'teknoloji', 'izleöğren', 'mathlemur']
 
+tr_lower = K.tr_lower  # Türkçe küçük harf (.lower() kullanma)
+
 # ---------------------------------------------------------------- video tarif nesnesi
 class V:
     def __init__(self, slug, baslik, seri, no):
@@ -547,8 +549,8 @@ def uslu_video(no):
         v.add(x=540, y=740 + i * 118, txt=al, s=54, c=(WH if not son else '#9dffb0'), mw=840, b0=bs[i], b1=bk, **kw)
     v.kart('kural', bk, bq, [(d['kural'][0], 38, WH), (d['kural'][1], 52, YESIL), (d['kural'][2], 46, GOLD)], y=900)
     v.kart('sira', bq, bq + 1, [(d['sira'], 76, GOLD), ('Cevabı yorumlara yaz ↓', 36, WH)], y=900)
-    cap_txt = (f"ÜSLÜ İŞLEMLER • Bölüm {no} ✨\n\n{d['q'].replace('?', '').strip()} → doğru kural: {d['kural'][1].lower()}\n"
-               f"Tuzak: {d['yan']} ({d['ynot'].lower()})\n\nSıra sende: {d['sira']} Cevabı yorumlara yaz!" + SON_ETIKET)
+    cap_txt = (f"ÜSLÜ İŞLEMLER • Bölüm {no} ✨\n\n{d['q'].replace('?', '').strip()} → doğru kural: {tr_lower(d['kural'][1])}\n"
+               f"Tuzak: {d['yan']} ({tr_lower(d['ynot'])})\n\nSıra sende: {d['sira']} Cevabı yorumlara yaz!" + SON_ETIKET)
     return v, cap_txt, 'Üslü işlemler (aynı taban, toplama/çıkarma, üssün üssü, eksi taban); özgün Mathlemur tasarımı'
 
 # ================================================================ ÜSLÜ ATÖLYE 7 · YARISINI ALMA
@@ -761,7 +763,7 @@ def veri_video(no):
     v.kart('kural', bk, bq, [(d['kural'][0], 44, WH), (d['kural'][1], 48, YESIL)], y=1050)
     v.kart('sira', bq, bq + 1, [(d['ss'], 64, GOLD), ('Cevabı yorumlara yaz ↓', 36, WH)], y=1050)
     cap_txt = (f"DAİRESEL GRAFİK • Bölüm {no} 🥧\n\n{d['soru']}\nÖnce 3 soru: toplam var mı, biri var mı, fark var mı?\n"
-               f"{d['adim'][-1][1]}\n\nKural: {d['kural'][0].lower()} → {d['kural'][1].lower()}\n\nSıra sende: {d['ss']} Cevabı yorumlara yaz!" + SON_ETIKET)
+               f"{d['adim'][-1][1]}\n\nKural: {tr_lower(d['kural'][0])} → {tr_lower(d['kural'][1])}\n\nSıra sende: {d['ss']} Cevabı yorumlara yaz!" + SON_ETIKET)
     return v, cap_txt, 'Veri analizi: dairesel grafikte k ne zaman yazılır; özgün Mathlemur anlatımı ve sayıları'
 
 GENEL = {'veri': lambda: [veri_video(i) for i in range(1, 7)], 'kareli': lambda: [kareli_video(i) for i in range(1, 7)], 'atolye7': lambda: [atolye_yarisi()], 'uslu': lambda: [uslu_video(i) for i in range(1, 7)], 'asal': lambda: [asal_video(i) for i in range(1, 7)],

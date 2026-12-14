@@ -16,6 +16,12 @@ def soz(n):
 def lik(w):
     v=[c for c in w if c in 'aeıioöuü'][-1]; return w+{'a':'lık','ı':'lık','e':'lik','i':'lik','o':'luk','u':'luk','ö':'lük','ü':'lük'}[v]
 def cap(s): return ('İ' if s[0]=='i' else s[0].upper())+s[1:]
+def tr_lower(s):
+    """Türkçe küçük harf: I→ı, İ→i (Python .lower() 'AÇI'→'açi', 'İ'→'i̇' yapar)."""
+    return s.replace('I', 'ı').replace('İ', 'i').lower()
+def tr_title(s):
+    """Türkçe başlık biçimi (Python .title() 'değil'→'Deği̇l' yapar)."""
+    return ' '.join(cap(tr_lower(w)) if w else w for w in s.split(' '))
 def ayir(n):
     k=max(k for k in range(1,int(math.isqrt(n))+1) if n%(k*k)==0); return k, n//(k*k)
 MUZ=sorted(f for f in os.listdir(f'{R}/kutuphane/muzik') if f.endswith('.mp3'))
