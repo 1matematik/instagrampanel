@@ -1,0 +1,12 @@
+Merhaba, ben Matlemur! İki yıl, iki daire grafiği.
+İki bin on dokuzda L doksan, M yüz yirmi derece. İki bin yirmide K ve L doksanar, M yüz seksen.
+L yirmi beş azalmış, M kırk artmış. İki bin on dokuzda K kaç tane?
+Birinci adım: iki bin on dokuzu parçala. Otuz derece bir parça.
+L üç parça, M dört parça, K beş parça.
+İki bin yirmide L çeyrek, M yarım. Yani M, L'nin iki katı.
+İkinci adım: bir parça x olsun. L üç x, M dört x, K beş x.
+İki bin yirmide L üç x eksi yirmi beş, M dört x artı kırk.
+M, L'nin iki katı: dört x artı kırk, iki çarpı üç x eksi yirmi beş.
+Dört x artı kırk, altı x eksi elli. İki x doksan, x kırk beş.
+K beş x: beş çarpı kırk beş, iki yüz yirmi beş! Cevap C.
+Unutma: parça yaz, iki yılı bir denklemle bağla!

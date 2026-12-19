@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Lokanta sorusu: tuz ve porsiyon.
+Altmış gram tuz, altı yemeğe daire grafiğindeki gibi dağılmış.
+Bir müşteri üç farklı yemekten birer porsiyon yiyip beş gram tuz almış. Hangileri?
+Birinci adım: açıyı grama çevir. Üç yüz altmış derece altmış gram: altı derece bir gram.
+Köfte on beş, çorba on iki, pilav sekiz, musakka on, makarna altı, fasulye dokuz gram.
+İkinci adım: porsiyona böl.
+Çorba ve makarna bir virgül iki, pilav iki, musakka iki buçuk, fasulye ve köfte bir buçuk gram.
+Üçüncü adım: şıkları dene. Pilav iki, fasulye bir buçuk, köfte bir buçuk: tam beş!
+Diğer şıklar beş etmiyor. Cevap D!
+Unutma: açıdan grama, gramdan porsiyona!

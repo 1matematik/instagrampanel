@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Beş grafikli dev soru, sakin ol!
+Sütun grafiğinde yerler: Yason otuz, Ulugöl on beş, Kaya on, Boztepe beş öğrenci.
+Kız ve erkek dağılımları daire grafiklerinde. Boztepe'ye giden erkek kaç?
+Birinci adım: toplam altmış öğrenci. Kızlar yüz elli derece: yirmi beş kız.
+İkinci adım: yerlerdeki kızlar. Yason'da yüz kırk dört derece: on iki kız.
+Ulugöl'de iki yüz on altı derece: dokuz kız. Kaya'da yüz sekiz derece: üç kız.
+Üç yerde toplam yirmi dört kız. Boztepe'ye bir kız kalır.
+Boztepe beş öğrenci: beş eksi bir, dört erkek! Cevap D.
+Unutma: toplamdan kızları bul, kalanı Boztepe'ye ver!

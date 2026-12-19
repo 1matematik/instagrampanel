@@ -1,0 +1,11 @@
+Merhaba, ben Matlemur! Bilet sorusu: tablo ve daire grafiği.
+Biletlerin yüzde sekseni satılmış. Satılmayanların dağılımı grafikte.
+Satılmayan biletlerin ücreti on beş bin lira. Satışa kaç bilet çıktı?
+Birinci adım: A'nın açısı. Üç yüz altmış eksi diğerleri, otuz derece.
+Otuz derece bir parça: A bir, B iki, C dört, D beş. Toplam on iki parça.
+İkinci adım: ücretle çarp. A ve B yirmi lira, C ve D on lira.
+Bir parça x bilet: yirmi çarpı üç x, artı on çarpı dokuz x.
+Yüz elli x, on beş bin lira. x yüz.
+Satılmayan bilet on iki x: bin iki yüz.
+Üçüncü adım: satılmayanlar yüzde yirmi. Yüzde yirmi bin iki yüz ise, tamamı altı bin! Cevap B.
+Unutma: açıları parçala, fiyatla çarp, yüzdeyi tamamla!

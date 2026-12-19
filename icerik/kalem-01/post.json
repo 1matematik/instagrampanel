@@ -1,9 +1,9 @@
 {
-  "baslik": "Kalemli Çözüm 1: Yumurta kolileri (daire + sütun grafiği)",
+  "baslik": "Kalemli Çözüm 1: Yumurta kolileri",
   "tur": "özgün",
   "sure": 60,
   "fps": 30,
-  "caption": "KALEMLİ ÇÖZÜM ✍️ Veri Analizi • LGS\n\nDaire + sütun grafiği: imha edilen koli en az kaç?\n1) Açıları sadeleştir: 72:180:108 = 2:5:3 → 2k, 5k, 3k\n2) k'yı bul: EKOK(15, 5, 20) = 60\n3) Kolile: 4, 12, 9 koli\n4) Farkı al: 1 + 2 + 1 = 4\nCevap: B\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
+  "caption": "KALEMLİ ÇÖZÜM ✍️ 1/9 • Veri Analizi • LGS\n\nYumurta kolileri: 72:180:108 = 2:5:3 → k = EKOK(15, 5, 20) = 60 → 4, 12, 9 koli → imha 1 + 2 + 1 = 4\nCevap: B\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
   "hashtagler": [
     "keşfet",
     "yapayzeka",
@@ -11,7 +11,7 @@
     "izleöğren",
     "mathlemur"
   ],
-  "kaynak": "Kullanıcının gönderdiği LGS sorusu; Kalemli Çözüm tarzı, kendi çizimimiz",
+  "kaynak": "Kullanıcının gönderdiği LGS veri analizi sorusu; Kalemli Çözüm tarzı, kendi çizimimiz",
   "durum": "taslak",
   "ana_izgara": false,
   "kayit": [
@@ -24,6 +24,8 @@
     "kalemli çözüm taslağı",
     "kalemli çözüm taslağı",
     "kalemli çözüm taslağı",
-    "kalemli çözüm taslağı"
+    "kalemli çözüm taslağı",
+    "kalemli çözüm v2 taslağı",
+    "kalemli çözüm v2 taslağı"
   ]
 }

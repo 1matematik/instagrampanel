@@ -1,0 +1,10 @@
+Merhaba, ben Matlemur! Yirmi dört saatlik yayın akışı sorusu.
+Daire grafiğinde on program sırayla dizilmiş, ilk program sabah sekizde başlıyor.
+Altıncı program Ata Sporlarımız hangi saatte yayında?
+Birinci adım: yirmi dört saat, üç yüz altmış derece. Bir saat on beş derece.
+İkinci adım: açıları saate çevir. Bir: otuz derece, iki saat. İki: on beş derece, bir saat.
+Üç: kırk beş derece, üç saat. Dört: bir saat. Beş: altmış derece, dört saat.
+Üçüncü adım: saatleri ekle. Sekiz, on, on bir, on dört, on beş, on dokuz.
+Altıncı program on dokuzda başlar, on beş derece yani bir saat sürer.
+On dokuz ile yirmi arası. Cevap A!
+Unutma: on beş derece bir saattir!

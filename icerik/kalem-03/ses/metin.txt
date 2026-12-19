@@ -1,0 +1,9 @@
+Merhaba, ben Matlemur! Taksit sorusu: daire ve sütun birlikte.
+Daire grafiğinde A ve B mağazası, kareli zeminde A'nın üç taksiti var.
+B'ye bin sekiz yüz lira ödenmiş. A'nın birinci taksiti kaç lira?
+Birinci adım: açılar. B yüz yirmi derece, A iki yüz kırk derece.
+A, B'nin iki katı. Yani A'ya üç bin altı yüz lira.
+İkinci adım: kareleri say. Taksitler üç, dört, beş kare: toplam on iki kare.
+On iki kare üç bin altı yüz lira. Bir kare üç yüz lira.
+Birinci taksit üç kare: dokuz yüz lira. Cevap D!
+Unutma: açıdan tutara, tutardan kareye geç!

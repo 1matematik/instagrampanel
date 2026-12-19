@@ -1,0 +1,11 @@
+Merhaba, ben Matlemur! İki daire grafiği, üç ipucu.
+Kadınlar yüz altmış derece. Cevaplarda ekonomiklik yüz altmış, konfor seksen derece.
+Konforu seçen kadınlar altmış kişi. Ankete toplam kaç kişi katıldı?
+Birinci adım: açıları parçala. Kırk derece bir parça: kadın dört, erkek beş parça.
+Ekonomiklik dört parça, konfor iki, sağlamlık üç parça. Toplam dokuz.
+İkinci adım: ipuçları. Ekonomiklikte erkek kadının üç katı: kadın bir, erkek üç parça.
+Sağlamlıkta eşitler: kadın bir buçuk, erkek bir buçuk parça.
+Kadınlar dört parça. Konfordaki kadınlar: dört eksi iki buçuk, bir buçuk parça.
+Bir buçuk parça altmış kişi. Bir parça kırk kişi.
+Toplam dokuz parça: dokuz çarpı kırk, üç yüz altmış! Cevap C.
+Unutma: açıları parçaya çevir, ipuçlarını parçalara dağıt!

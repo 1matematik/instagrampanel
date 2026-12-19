@@ -1,0 +1,12 @@
+Merhaba, ben Matlemur! Tren sorusu: iki grafik, bir eşitlik.
+Birinci istasyonda kadın ve erkekler kareli zeminde, ikinci istasyonda kadınlar daire grafiğinde.
+İki istasyonda kadın sayısı eşit. Birinci istasyondaki erkek sayısı en az kaçtır?
+Birinci adım: kareleri say. Kadınlar üç, dört, altı, iki: on beş kare.
+Erkekler beş, üç, altı, üç: on yedi kare.
+İkinci adım: daireyi oku. A doksan, B ve D yetmişer, C yüz otuz derece.
+Hepsini ona böl: dokuz, yedi, on üç, yedi. Toplam otuz altı parça.
+Üçüncü adım: eşitle! Kadınlar hem on beş karenin, hem otuz altı parçanın katı.
+On beş ile otuz altının EKOK'u yüz seksen. Bir kare on iki kişi.
+Dördüncü adım: erkekler on yedi kare. On yedi çarpı on iki, iki yüz dört.
+En az iki yüz dört erkek yolcu. Cevap A!
+Unutma: kareleri say, açıları parçala, EKOK ile eşitle!
