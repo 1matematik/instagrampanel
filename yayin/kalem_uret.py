@@ -27,12 +27,12 @@ S1 = dict(
        "Sağlam kalanlar üç, on ve sekiz. Farkları al: bir, iki ve bir.",
        "Toplam dört koli. Cevap B, dört!",
        "Unutma: sadeleştir, en küçük k'yı bul, kolile!"],
-    Q=["Bir çiftlikte 1 günde üretilen yumurtalar küçük, orta ve büyük",
-       "boy olarak ayrılıyor; dağılım daire grafiğinde.",
+    Q=["¶Bir çiftlikte 1 günde üretilen yumurtalar küçük, orta",
+       "ve büyük boy olarak ayrılıyor; dağılım daire grafiğinde.",
        "Küçükler {1|30'lu (S)}, ortalar {1|25'li (M)}, büyükler {1|20'li (L)}",
        "kolilere {1|eksiksiz} konuyor. Bazı koliler zarar görüp imha",
        "ediliyor; {2|kalan sağlam koliler} sütun grafiğinde.",
-       "İmha edilen koli sayısı {2|en az} kaçtır?"],
+       "¶İmha edilen koli sayısı {2|en az} kaçtır?"],
     serit="S: 30'lu · M: 25'li · L: 20'li · imha EN AZ?",
     adimlar={3: '1. Adım • SADELEŞTİR', 6: '2. Adım • k\'yı BUL', 10: '3. Adım • KOLİLE', 13: '4. Adım • FARKI AL'},
     pasta=[('Orta', 180, '#38bdf8'), ('Büyük', 108, '#facc15'), ('Küçük', 72, '#f1f5f9')],
@@ -78,7 +78,7 @@ function TX(txt,x,y,size,fill,fam,weight,parent,anchor='middle'){const t=el('tex
 const BG=el('g',{}), HEAD=el('g',{}), QG=el('g',{}), STRIP=el('g',{}), CH=el('g',{}), WORK=el('g',{}), BOXG=el('g',{}), OPT=el('g',{}), SUB=el('g',{}), SUM=el('g',{}), PEN=el('g',{}), MG=el('g',{}), BR=el('g',{});
 /*MASCOT*/
 MG.appendChild(M);
-let built=null, Q=[], PL=[], LINES=[], BADGE=null, OPS=[], bars=[], tots=[], difs=[], kbox=null, ksonuc=null, bcircle=null, sumRows=[], subT=null, labs=[];
+let WAVE=[]; let built=null, Q=[], PL=[], LINES=[], BADGE=null, OPS=[], bars=[], tots=[], difs=[], kbox=null, ksonuc=null, bcircle=null, sumRows=[], subT=null, labs=[];
 const PCX=290, PCY=585, PR=225, BX=[665,810,955], BW=104, BASE=805, UNIT=34;
 function build(){
   [HEAD,QG,STRIP,CH,WORK,BOXG,OPT,SUB,SUM,BR].forEach(g=>{while(g.firstChild)g.removeChild(g.firstChild)});
@@ -86,13 +86,15 @@ function build(){
   const mt=TX('MATHLEMUR',60,92,50,'#f6c946',UI,900,HEAD,'start'); if(C.tema_ad!=='krem')mt.setAttribute('filter','url(#glow)'); {const w=mt.getComputedTextLength(); el('path',{d:`M60,108 Q${60+w/2},118 ${60+w},104`,fill:'none',stroke:'#f6c946','stroke-width':6,'stroke-linecap':'round'},HEAD)}
   el('rect',{x:640,y:52,width:390,height:58,rx:29,fill:'none',stroke:TH,'stroke-width':3},HEAD);
   TX(C.etiket,835,92,30,TH,UI,900,HEAD);
+  WAVE=[]; {const x0=60+mt.getComputedTextLength()+28; const n=11; for(let i=0;i<n;i++){const r=el('rect',{x:x0+i*15,y:80,width:8,height:8,rx:4,fill:`url(#dalgaG)`,filter:'url(#neon)'},HEAD); WAVE.push(r)}}
   BADGE=el('g',{opacity:0},HEAD); el('rect',{x:240,y:138,width:600,height:64,rx:32,fill:'#0b2a4a',stroke:TH,'stroke-width':3},BADGE);
   BADGE.t=TX('',540,182,34,'#ffffff',UI,900,BADGE);
   // soru kartı (aşama A)
   el('rect',{x:36,y:140,width:1008,height:460,rx:26,fill:'#fdfdf8'},QG);
-  Q=[]; C.Q.forEach((ln,i)=>{const y=200+i*68; let x=70; const g=el('g',{},QG); const hg=el('g',{},g);
+  Q=[]; let gap=0; C.Q.forEach((ln,i)=>{const par=ln.startsWith('¶'); if(par){ln=ln.slice(1); if(i>0)gap+=22} const son=par&&i>0;
+    const y=200+i*66+gap; let x=par?118:70; const g=el('g',{},QG); const hg=el('g',{},g);
     ln.split(/(\{\d+\|[^}]*\})/).filter(s=>s).forEach(p=>{const m=p.match(/^\{(\d+)\|(.*)\}$/); const s=m?m[2]:p;
-      const t=TX(s,x,y,38,'#14213d',UI,800,g,'start'); const w=t.getComputedTextLength();
+      const t=TX(s,x,y,38,'#14213d',UI,son?900:800,g,'start'); const w=t.getComputedTextLength();
       if(m) Q.push({b:+m[1],r:el('rect',{x:x-4,y:y-34,width:0,height:46,rx:8,fill:'#ffd23f',opacity:.85},hg),w:w+8,i:Q.length});
       x+=w+ (p.endsWith(' ')?0:0)});
     const w=g.getBBox().width; if(w>950) g.setAttribute('transform',`translate(${70*(1-950/w)},0) scale(${950/w},1)`)});
@@ -201,6 +203,11 @@ window.seek=function(t){
   {const W=C.subs[k].split(' '); let a=[],b=[],acc=0; const tot=C.subs[k].length; W.forEach(w=>{(tot>44&&acc>=tot/2-2?b:a).push(w); acc+=w.length+1});
    [[a,b.length?1595:1622],[b,1648]].forEach(([L,y],j)=>{const T0=subT[j]; T0.textContent=L.join(' '); T0.setAttribute('y',y); T0.setAttribute('font-size',38); const w=T0.getComputedTextLength(); if(w>950)T0.setAttribute('font-size',38*950/w)})}
   SUB.setAttribute('opacity',ramp(t,.2,.5));
+  // ses dalgası: konuşurken enerjiye göre büyür, susunca durur
+  {let en=0; if(window.ZARF){const A=ZARF.anch; let r=t; for(let i=0;i+1<A.length;i++){const [r0,s0]=A[i],[r1,s1]=A[i+1]; if(t>=s0&&t<=s1){r=r0+(t-s0)/(s1-s0||1)*(r1-r0);break}} en=ZARF.e[Math.min(ZARF.e.length-1,Math.max(0,Math.round(r*ZARF.fps)))]||0}
+   else {const e1=(k+1<N?B[k+1]:C.end)-.35; en=t<e1?(.55+.45*Math.abs(Math.sin(t*7.3))*Math.abs(Math.sin(t*3.1+1))):0}
+   WAVE.forEach((r,i)=>{const n=WAVE.length, c=1-Math.abs(i-(n-1)/2)/((n-1)/2)*.55; const w=.6+.4*Math.abs(Math.sin(t*(9+i*1.7)+i*1.3));
+     const h=8+Math.min(1.15,en)*58*c*w; r.setAttribute('height',h); r.setAttribute('y',84-h/2); r.setAttribute('opacity',.45+.55*Math.min(1,en+.1))})}
   // kalem ucu
   if(pen){PEN.setAttribute('opacity',1); PEN.setAttribute('transform',`translate(${pen.x},${pen.y+4*Math.sin(t*40)}) scale(${pen.s})`)} else PEN.setAttribute('opacity',0);
   // Mathlemur: küçük, sağ alttan; açılış, k=60 ve cevapta
@@ -224,10 +231,12 @@ html,body{margin:0;width:1080px;height:1920px;background:#06162e;overflow:hidden
 <defs><linearGradient id=bgG x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#06162e"/><stop offset=1 stop-color="#10386c"/></linearGradient>
 <pattern id=gr width=54 height=54 patternUnits=userSpaceOnUse><path d="M54,0 H0 V54" fill=none stroke="#2a5a9a" stroke-width=1 opacity=.25 /></pattern>
 <radialGradient id=vg cx=.5 cy=.45 r=.75><stop offset=.6 stop-color="#000" stop-opacity=0 /><stop offset=1 stop-color="#000" stop-opacity=.45 /></radialGradient>
+<linearGradient id=dalgaG x1=0 y1=1 x2=0 y2=0><stop offset=0 stop-color="#3b82f6"/><stop offset=.6 stop-color="#06b6d4"/><stop offset=1 stop-color="#a855f7"/></linearGradient>
+<filter id=neon x="-100%" y="-50%" width="300%" height="200%"><feGaussianBlur stdDeviation=3 result=b /><feMerge><feMergeNode in=b /><feMergeNode in=b /><feMergeNode in=SourceGraphic /></feMerge></filter>
 <filter id=glow x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=6 result=b /><feMerge><feMergeNode in=b /><feMergeNode in=SourceGraphic /></feMerge></filter></defs>
 <rect width=1080 height=1920 fill="url(#bgG)"/><rect width=1080 height=1920 fill="url(#gr)"/><rect width=1080 height=1920 fill="url(#vg)"/>
 <g id=main></g></svg>
-<script>"""
+<script>window.ZARF=null;"""
     html = head + helpers + JS.replace('/*CFG*/', json.dumps(cfg, ensure_ascii=False)).replace('/*MASCOT*/', masc) + 'window.seek(0);</script>'
     import importlib.util
     spec = importlib.util.spec_from_file_location('v5', f'{R}/yayin/matlemur_v5.py'); v5 = importlib.util.module_from_spec(spec); spec.loader.exec_module(v5)
