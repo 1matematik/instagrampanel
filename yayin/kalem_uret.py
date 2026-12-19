@@ -86,7 +86,7 @@ function build(){
   const mt=TX('MATHLEMUR',60,92,50,'#f6c946',UI,900,HEAD,'start'); if(C.tema_ad!=='krem')mt.setAttribute('filter','url(#glow)'); {const w=mt.getComputedTextLength(); el('path',{d:`M60,108 Q${60+w/2},118 ${60+w},104`,fill:'none',stroke:'#f6c946','stroke-width':6,'stroke-linecap':'round'},HEAD)}
   el('rect',{x:640,y:52,width:390,height:58,rx:29,fill:'none',stroke:TH,'stroke-width':3},HEAD);
   TX(C.etiket,835,92,30,TH,UI,900,HEAD);
-  WAVE=[]; {const x0=60+mt.getComputedTextLength()+28; const n=11; for(let i=0;i<n;i++){const r=el('rect',{x:x0+i*15,y:80,width:8,height:8,rx:4,fill:`url(#dalgaG)`,filter:'url(#neon)'},HEAD); WAVE.push(r)}}
+  WAVE=[]; {const x0=60+mt.getComputedTextLength()+28; const n=13; for(let i=0;i<n;i++){const r=el('rect',{x:x0+i*16,y:80,width:10,height:8,rx:5,fill:`url(#dalgaG)`,filter:'url(#neon)'},HEAD); WAVE.push(r)}}
   BADGE=el('g',{opacity:0},HEAD); el('rect',{x:240,y:138,width:600,height:64,rx:32,fill:'#0b2a4a',stroke:TH,'stroke-width':3},BADGE);
   BADGE.t=TX('',540,182,34,'#ffffff',UI,900,BADGE);
   // soru kartı (aşama A)
@@ -206,8 +206,8 @@ window.seek=function(t){
   // ses dalgası: konuşurken enerjiye göre büyür, susunca durur
   {let en=0; if(window.ZARF){const A=ZARF.anch; let r=t; for(let i=0;i+1<A.length;i++){const [r0,s0]=A[i],[r1,s1]=A[i+1]; if(t>=s0&&t<=s1){r=r0+(t-s0)/(s1-s0||1)*(r1-r0);break}} en=ZARF.e[Math.min(ZARF.e.length-1,Math.max(0,Math.round(r*ZARF.fps)))]||0}
    else {const e1=(k+1<N?B[k+1]:C.end)-.35; en=t<e1?(.55+.45*Math.abs(Math.sin(t*7.3))*Math.abs(Math.sin(t*3.1+1))):0}
-   WAVE.forEach((r,i)=>{const n=WAVE.length, c=1-Math.abs(i-(n-1)/2)/((n-1)/2)*.55; const w=.6+.4*Math.abs(Math.sin(t*(9+i*1.7)+i*1.3));
-     const h=8+Math.min(1.15,en)*58*c*w; r.setAttribute('height',h); r.setAttribute('y',84-h/2); r.setAttribute('opacity',.45+.55*Math.min(1,en+.1))})}
+   WAVE.forEach((r,i)=>{const n=WAVE.length, m=(n-1)/2, c=.12+.88*Math.exp(-Math.pow((i-m)/(n/4.2),2)); const w=.45+.55*Math.abs(Math.sin(t*(8+i*1.9)+i*1.7));
+     const E=Math.pow(Math.min(1.15,en),1.3); const h=6+E*118*c*w; r.setAttribute('height',h); r.setAttribute('y',80-h/2); r.setAttribute('opacity',.4+.6*Math.min(1,en+.1))})}
   // kalem ucu
   if(pen){PEN.setAttribute('opacity',1); PEN.setAttribute('transform',`translate(${pen.x},${pen.y+4*Math.sin(t*40)}) scale(${pen.s})`)} else PEN.setAttribute('opacity',0);
   // Mathlemur: küçük, sağ alttan; açılış, k=60 ve cevapta
