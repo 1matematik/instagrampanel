@@ -1,0 +1,16 @@
+Merhaba, ben Matlemur! İşte MEB tarzı bir grafik sorusu.
+Küçükler otuzlu, ortalar yirmi beşli, büyükler yirmilik kolilere eksiksiz konmuş.
+Sağlam koliler sütun grafiğinde. İmha edilen koli en az kaçtır?
+Birinci adım: açıları sadeleştir. Yetmiş iki, yüz seksen, yüz sekiz.
+Hepsi otuz altıya bölünür: iki, beş, üç.
+Yani küçük iki k, orta beş k, büyük üç k yumurta.
+İkinci adım: k'yı bul! İki k otuzun katıysa, k on beşin katı.
+Beş k yirmi beşin katıysa, k beşin katı.
+Üç k yirminin katıysa, k yirminin katı.
+En azı sorduğu için EKOK'u al: k eşittir altmış!
+Üçüncü adım: kolile! İki çarpı altmış, yüz yirmi küçük yumurta: dört koli.
+Beş çarpı altmış, üç yüz orta yumurta: on iki koli.
+Üç çarpı altmış, yüz seksen büyük yumurta: dokuz koli.
+Sağlam kalanlar üç, on ve sekiz. Farkları al: bir, iki ve bir.
+Toplam dört koli. Cevap B, dört!
+Unutma: sadeleştir, en küçük k'yı bul, kolile!
