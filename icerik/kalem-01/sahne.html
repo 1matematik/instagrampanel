@@ -1,9 +1,9 @@
 <!doctype html><meta charset=utf-8>
 <style>@font-face{font-family:Caveat;src:url('../../kutuphane/fontlar/Caveat.ttf')}@font-face{font-family:Nunito;src:url('../../kutuphane/fontlar/Nunito.ttf')}
-html,body{margin:0;width:1080px;height:1920px;background:#06162e;overflow:hidden}text{font-family:Nunito,'DejaVu Sans',sans-serif;font-weight:800}</style>
+html,body{margin:0;width:1080px;height:1920px;background:#fbf6ea;overflow:hidden}text{font-family:Nunito,'DejaVu Sans',sans-serif;font-weight:800}</style>
 <svg id=s width=1080 height=1920 viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id=bgG x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#06162e"/><stop offset=1 stop-color="#10386c"/></linearGradient>
-<pattern id=gr width=54 height=54 patternUnits=userSpaceOnUse><path d="M54,0 H0 V54" fill=none stroke="#2a5a9a" stroke-width=1 opacity=.25 /></pattern>
+<defs><linearGradient id=bgG x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#fbf6ea"/><stop offset=1 stop-color="#f1e6cf"/></linearGradient>
+<pattern id=gr width=54 height=54 patternUnits=userSpaceOnUse><path d="M54,0 H0 V54" fill=none stroke="#c9b88f" stroke-width=1 opacity=.25 /></pattern>
 <radialGradient id=vg cx=.5 cy=.45 r=.75><stop offset=.6 stop-color="#000" stop-opacity=0 /><stop offset=1 stop-color="#000" stop-opacity=.45 /></radialGradient>
 <filter id=glow x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=6 result=b /><feMerge><feMergeNode in=b /><feMergeNode in=SourceGraphic /></feMerge></filter></defs>
 <rect width=1080 height=1920 fill="url(#bgG)"/><rect width=1080 height=1920 fill="url(#gr)"/><rect width=1080 height=1920 fill="url(#vg)"/>
@@ -15,12 +15,12 @@ const clamp=x=>Math.max(0,Math.min(1,x)), ramp=(t,a,b)=>clamp((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), mix=(c1,c2,k)=>'rgb('+hex(c1).map((v,i)=>Math.round(v+(hex(c2)[i]-v)*k)).join(',')+')';
-const GOLD='#f6c945', CY='#6ee7ff', WH='#f5f7fb', INK='#071a33', CELL='#1d4f93';
+const GOLD='#b45309', CY='#6ee7ff', WH='#f5f7fb', INK='#071a33', CELL='#1d4f93';
 function T(txt,x,y,size,fill=WH,extra={},parent=main){const t=el('text',{x,y,'font-size':size,fill,'text-anchor':'middle',...extra},parent);t.textContent=txt;return t}
 function TS(parts,x,y,size,extra={}){const t=el('text',{x,y,'font-size':size,'text-anchor':'middle',...extra});parts.forEach(([s,c])=>{const sp=document.createElementNS(NS,'tspan');sp.setAttribute('fill',c);sp.textContent=s;t.appendChild(sp)});return t}
 function setT(t,op,sc,cx,cy){t.setAttribute('opacity',op);t.setAttribute('transform',`translate(${cx},${cy}) scale(${sc}) translate(${-cx},${-cy})`)}
 
-const C={"tema": "#22d3ee", "etiket": "VERİ ANALİZİ • LGS", "Q": ["Bir çiftlikte 1 günde üretilen yumurtalar küçük, orta ve büyük", "boy olarak ayrılıyor; dağılım daire grafiğinde.", "Küçükler {1|30'lu (S)}, ortalar {1|25'li (M)}, büyükler {1|20'li (L)}", "kolilere {1|eksiksiz} konuyor. Bazı koliler zarar görüp imha", "ediliyor; {2|kalan sağlam koliler} sütun grafiğinde.", "İmha edilen koli sayısı {2|en az} kaçtır?"], "serit": "S: 30'lu · M: 25'li · L: 20'li · imha EN AZ?", "adimlar": {"3": "1. Adım • SADELEŞTİR", "6": "2. Adım • k'yı BUL", "10": "3. Adım • KOLİLE", "13": "4. Adım • FARKI AL"}, "pasta": [["Orta", 180, "#38bdf8"], ["Büyük", 108, "#facc15"], ["Küçük", 72, "#f1f5f9"]], "etiketler": [[0, ["180°", "108°", "72°"]], [5, ["5k", "3k", "2k"]], [10, ["300", "180", "120"]]], "sutun": {"adlar": ["S", "M", "L"], "renk": ["#f1f5f9", "#38bdf8", "#facc15"], "saglam": [3, 10, 8], "toplam": [4, 12, 9], "b_toplam": 13}, "yaz": [[3, 1.6, "72° : 180° : 108°", 0, "#ffffff"], [4, 0.2, "÷ 36   →   2 : 5 : 3", 1, "#7dd3fc"], [5, 0.3, "Küçük 2k · Orta 5k · Büyük 3k", 2, "#fde68a"], [6, 1.2, "2k = 30'un katı  →  k: 15'in katı", 0, "#ffffff"], [7, 0.1, "5k = 25'in katı  →  k: 5'in katı", 1, "#ffffff"], [8, 0.1, "3k = 20'nin katı  →  k: 20'nin katı", 2, "#ffffff"], [10, 1.3, "Küçük: 2·60 = 120 → 120 ÷ 30 = 4 koli", 0, "#ffffff"], [11, 0.1, "Orta: 5·60 = 300 → 300 ÷ 25 = 12 koli", 1, "#7dd3fc"], [12, 0.1, "Büyük: 3·60 = 180 → 180 ÷ 20 = 9 koli", 2, "#fde68a"], [13, 0.6, "S:  4 − 3 = 1", 0, "#ffffff"], [13, 1.6, "M:  12 − 10 = 2", 1, "#7dd3fc"], [13, 2.6, "L:  9 − 8 = 1", 2, "#fde68a"], [14, 0.1, "1 + 2 + 1 = 4 koli imha", 3, "#86efac"]], "temizle": [6, 10, 13], "kutu": {"b": 9, "metin": "EKOK(15, 5, 20) = 60", "sonuc": "k = 60"}, "fark": {"b": 13, "metinler": ["−1", "−2", "−1"]}, "opts": ["3", "4", "5", "6"], "dogru": 1, "cevap_b": 14, "ozet": {"b": 15, "satirlar": ["Açıları sadeleştir", "En küçük k'yı bul (EKOK)", "Kolile ve farkı al"]}, "slogan": "Sadeleştir · k'yı bul · kolile!", "beats": [0.0, 3.36, 7.04, 10.72, 14.4, 17.12, 21.12, 25.44, 28.48, 31.2, 34.56, 38.88, 42.56, 45.92, 50.24, 52.64], "end": 56.48, "subs": ["Merhaba, ben Mathlemur! İşte MEB tarzı bir grafik sorusu.", "Küçükler otuzlu, ortalar yirmi beşli, büyükler yirmilik kolilere eksiksiz konmuş.", "Sağlam koliler sütun grafiğinde. İmha edilen koli en az kaçtır?", "Birinci adım: açıları sadeleştir. Yetmiş iki, yüz seksen, yüz sekiz.", "Hepsi otuz altıya bölünür: iki, beş, üç.", "Yani küçük iki k, orta beş k, büyük üç k yumurta.", "İkinci adım: k'yı bul! İki k otuzun katıysa, k on beşin katı.", "Beş k yirmi beşin katıysa, k beşin katı.", "Üç k yirminin katıysa, k yirminin katı.", "En azı sorduğu için EKOK'u al: k eşittir altmış!", "Üçüncü adım: kolile! İki çarpı altmış, yüz yirmi küçük yumurta: dört koli.", "Beş çarpı altmış, üç yüz orta yumurta: on iki koli.", "Üç çarpı altmış, yüz seksen büyük yumurta: dokuz koli.", "Sağlam kalanlar üç, on ve sekiz. Farkları al: bir, iki ve bir.", "Toplam dört koli. Cevap B, dört!", "Unutma: sadeleştir, en küçük k'yı bul, kolile!"]}; const B=C.beats, N=B.length, TH=C.tema;
+const C={"tema": "#ea580c", "etiket": "VERİ ANALİZİ • LGS", "Q": ["Bir çiftlikte 1 günde üretilen yumurtalar küçük, orta ve büyük", "boy olarak ayrılıyor; dağılım daire grafiğinde.", "Küçükler {1|30'lu (S)}, ortalar {1|25'li (M)}, büyükler {1|20'li (L)}", "kolilere {1|eksiksiz} konuyor. Bazı koliler zarar görüp imha", "ediliyor; {2|kalan sağlam koliler} sütun grafiğinde.", "İmha edilen koli sayısı {2|en az} kaçtır?"], "serit": "S: 30'lu · M: 25'li · L: 20'li · imha EN AZ?", "adimlar": {"3": "1. Adım • SADELEŞTİR", "6": "2. Adım • k'yı BUL", "10": "3. Adım • KOLİLE", "13": "4. Adım • FARKI AL"}, "pasta": [["Orta", 180, "#60a5fa"], ["Büyük", 108, "#facc15"], ["Küçük", 72, "#fde68a"]], "etiketler": [[0, ["180°", "108°", "72°"]], [5, ["5k", "3k", "2k"]], [10, ["300", "180", "120"]]], "sutun": {"adlar": ["S", "M", "L"], "renk": ["#fde68a", "#60a5fa", "#facc15"], "saglam": [3, 10, 8], "toplam": [4, 12, 9], "b_toplam": 13}, "yaz": [[3, 1.6, "72° : 180° : 108°", 0, "#1f2937"], [4, 0.2, "÷ 36   →   2 : 5 : 3", 1, "#1d4ed8"], [5, 0.3, "Küçük 2k · Orta 5k · Büyük 3k", 2, "#b45309"], [6, 1.2, "2k = 30'un katı  →  k: 15'in katı", 0, "#1f2937"], [7, 0.1, "5k = 25'in katı  →  k: 5'in katı", 1, "#1f2937"], [8, 0.1, "3k = 20'nin katı  →  k: 20'nin katı", 2, "#1f2937"], [10, 1.3, "Küçük: 2·60 = 120 → 120 ÷ 30 = 4 koli", 0, "#1f2937"], [11, 0.1, "Orta: 5·60 = 300 → 300 ÷ 25 = 12 koli", 1, "#1d4ed8"], [12, 0.1, "Büyük: 3·60 = 180 → 180 ÷ 20 = 9 koli", 2, "#b45309"], [13, 0.6, "S:  4 − 3 = 1", 0, "#1f2937"], [13, 1.6, "M:  12 − 10 = 2", 1, "#1d4ed8"], [13, 2.6, "L:  9 − 8 = 1", 2, "#b45309"], [14, 0.1, "1 + 2 + 1 = 4 koli imha", 3, "#15803d"]], "temizle": [6, 10, 13], "kutu": {"b": 9, "metin": "EKOK(15, 5, 20) = 60", "sonuc": "k = 60"}, "fark": {"b": 13, "metinler": ["−1", "−2", "−1"]}, "opts": ["3", "4", "5", "6"], "dogru": 1, "cevap_b": 14, "ozet": {"b": 15, "satirlar": ["Açıları sadeleştir", "En küçük k'yı bul (EKOK)", "Kolile ve farkı al"]}, "slogan": "Sadeleştir · k'yı bul · kolile!", "tema_ad": "krem", "beats": [0.0, 3.36, 7.04, 10.72, 14.4, 17.12, 21.12, 25.44, 28.48, 31.2, 34.56, 38.88, 42.56, 45.92, 50.24, 52.64], "end": 56.48, "subs": ["Merhaba, ben Mathlemur! İşte MEB tarzı bir grafik sorusu.", "Küçükler otuzlu, ortalar yirmi beşli, büyükler yirmilik kolilere eksiksiz konmuş.", "Sağlam koliler sütun grafiğinde. İmha edilen koli en az kaçtır?", "Birinci adım: açıları sadeleştir. Yetmiş iki, yüz seksen, yüz sekiz.", "Hepsi otuz altıya bölünür: iki, beş, üç.", "Yani küçük iki k, orta beş k, büyük üç k yumurta.", "İkinci adım: k'yı bul! İki k otuzun katıysa, k on beşin katı.", "Beş k yirmi beşin katıysa, k beşin katı.", "Üç k yirminin katıysa, k yirminin katı.", "En azı sorduğu için EKOK'u al: k eşittir altmış!", "Üçüncü adım: kolile! İki çarpı altmış, yüz yirmi küçük yumurta: dört koli.", "Beş çarpı altmış, üç yüz orta yumurta: on iki koli.", "Üç çarpı altmış, yüz seksen büyük yumurta: dokuz koli.", "Sağlam kalanlar üç, on ve sekiz. Farkları al: bir, iki ve bir.", "Toplam dört koli. Cevap B, dört!", "Unutma: sadeleştir, en küçük k'yı bul, kolile!"]}; const B=C.beats, N=B.length, TH=C.tema;
 const HAND='Caveat', UI='Nunito';
 const beatAt=t=>{let k=0;for(let i=0;i<N;i++)if(t>=B[i])k=i;return k};
 const bt=(b,d)=>B[Math.min(b,N-1)]+(d||0);
@@ -47,7 +47,7 @@ const eL=el('ellipse',{cx:-46,cy:-132,rx:30,ry:30,fill:'#fff'},head), eR=el('ell
 const iL=el('circle',{cx:-46,cy:-132,r:19,fill:'#4aa0d8'},head), iR=el('circle',{cx:46,cy:-132,r:19,fill:'#4aa0d8'},head);
 const pL=el('circle',{cx:-46,cy:-132,r:10,fill:'#0b1020'},head), pR=el('circle',{cx:46,cy:-132,r:10,fill:'#0b1020'},head);
 const hL=el('circle',{cx:-40,cy:-139,r:5,fill:'#fff'},head), hR=el('circle',{cx:52,cy:-139,r:5,fill:'#fff'},head);
-el('circle',{cx:-46,cy:-132,r:50,fill:'#ffffff',opacity:.12,stroke:'#14171c','stroke-width':9},head); el('circle',{cx:46,cy:-132,r:50,fill:'#ffffff',opacity:.12,stroke:'#14171c','stroke-width':9},head);
+el('circle',{cx:-46,cy:-132,r:50,fill:'#1f2937',opacity:.12,stroke:'#14171c','stroke-width':9},head); el('circle',{cx:46,cy:-132,r:50,fill:'#1f2937',opacity:.12,stroke:'#14171c','stroke-width':9},head);
 el('line',{x1:-4,y1:-134,x2:4,y2:-134,stroke:'#14171c','stroke-width':8},head);
 el('ellipse',{cx:0,cy:-82,rx:38,ry:28,fill:'#22252b'},head); el('ellipse',{cx:0,cy:-90,rx:15,ry:8,fill:'#5b6270'},head);
 const mouth=el('ellipse',{cx:0,cy:-60,rx:26,ry:4,fill:'#5a1f2b'},head);
@@ -68,11 +68,11 @@ const PCX=290, PCY=585, PR=225, BX=[665,810,955], BW=104, BASE=805, UNIT=34;
 function build(){
   [HEAD,QG,STRIP,CH,WORK,BOXG,OPT,SUB,SUM,BR].forEach(g=>{while(g.firstChild)g.removeChild(g.firstChild)});
   // başlık
-  const mt=TX('MATHLEMUR',60,92,50,'#f6c945',UI,900,HEAD,'start'); mt.setAttribute('filter','url(#glow)');
+  const mt=TX('MATHLEMUR',60,92,50,'#1e63d6',UI,900,HEAD,'start'); if(C.tema_ad!=='krem')mt.setAttribute('filter','url(#glow)'); {const w=mt.getComputedTextLength(); el('path',{d:`M60,108 Q${60+w/2},118 ${60+w},104`,fill:'none',stroke:'#1e63d6','stroke-width':6,'stroke-linecap':'round'},HEAD)}
   el('rect',{x:640,y:52,width:390,height:58,rx:29,fill:'none',stroke:TH,'stroke-width':3},HEAD);
   TX(C.etiket,835,92,30,TH,UI,900,HEAD);
-  BADGE=el('g',{opacity:0},HEAD); el('rect',{x:240,y:138,width:600,height:64,rx:32,fill:'#0b2a4a',stroke:TH,'stroke-width':3},BADGE);
-  BADGE.t=TX('',540,182,34,'#ffffff',UI,900,BADGE);
+  BADGE=el('g',{opacity:0},HEAD); el('rect',{x:240,y:138,width:600,height:64,rx:32,fill:'#ffffff',stroke:TH,'stroke-width':3},BADGE);
+  BADGE.t=TX('',540,182,34,'#1f2937',UI,900,BADGE);
   // soru kartı (aşama A)
   el('rect',{x:36,y:140,width:1008,height:460,rx:26,fill:'#fdfdf8'},QG);
   Q=[]; C.Q.forEach((ln,i)=>{const y=200+i*68; let x=70; const g=el('g',{},QG); const hg=el('g',{},g);
@@ -82,8 +82,8 @@ function build(){
       x+=w+ (p.endsWith(' ')?0:0)});
     const w=g.getBBox().width; if(w>950) g.setAttribute('transform',`translate(${70*(1-950/w)},0) scale(${950/w},1)`)});
   // şerit (aşama B)
-  el('rect',{x:60,y:222,width:960,height:56,rx:28,fill:'#0b2a4a',stroke:'#1e4a7a','stroke-width':2},STRIP);
-  TX(C.serit,540,260,30,'#e2e8f0',UI,800,STRIP);
+  el('rect',{x:60,y:222,width:960,height:56,rx:28,fill:'#ffffff',stroke:'#d6c7a1','stroke-width':2},STRIP);
+  TX(C.serit,540,260,30,'#374151',UI,800,STRIP);
   // pasta
   let a=0; const P=(r,th)=>[PCX+r*Math.sin(th),PCY-r*Math.cos(th)];
   labs=[]; C.pasta.forEach(([ad,aci,renk],i)=>{const a0=a*Math.PI/180,a1=(a+aci)*Math.PI/180; const [x0,y0]=P(PR,a0),[x1,y1]=P(PR,a1);
@@ -91,14 +91,14 @@ function build(){
     const m=(a+aci/2)*Math.PI/180; const [lx,ly]=P(PR*.58,m);
     TX(ad,lx,ly-28,26,'#071a33',UI,800,CH); labs.push(C.etiketler.map(([b,arr])=>{const t=TX(arr[i],lx,ly+20,44,'#071a33',UI,900,CH);t.setAttribute('opacity',0);return t})); a+=aci});
   // sütunlar
-  el('line',{x1:600,y1:BASE,x2:1010,y2:BASE,stroke:'#cbd5e1','stroke-width':4},CH); el('line',{x1:600,y1:BASE,x2:600,y2:BASE-12*UNIT-30,stroke:'#cbd5e1','stroke-width':4},CH);
+  el('line',{x1:600,y1:BASE,x2:1010,y2:BASE,stroke:'#6b7280','stroke-width':4},CH); el('line',{x1:600,y1:BASE,x2:600,y2:BASE-12*UNIT-30,stroke:'#6b7280','stroke-width':4},CH);
   const S=C.sutun; bars=[];tots=[];difs=[];
   S.adlar.forEach((ad,i)=>{const x=BX[i]-BW/2;
-    tots.push(el('rect',{x,y:BASE-S.toplam[i]*UNIT,width:BW,height:S.toplam[i]*UNIT,fill:'none',stroke:'#86efac','stroke-width':4,'stroke-dasharray':'10 8',opacity:0},CH));
+    tots.push(el('rect',{x,y:BASE-S.toplam[i]*UNIT,width:BW,height:S.toplam[i]*UNIT,fill:'none',stroke:'#15803d','stroke-width':4,'stroke-dasharray':'10 8',opacity:0},CH));
     el('rect',{x,y:BASE-S.saglam[i]*UNIT,width:BW,height:S.saglam[i]*UNIT,fill:S.renk[i],stroke:'#071a33','stroke-width':3},CH);
-    TX(String(S.saglam[i]),BX[i],BASE-S.saglam[i]*UNIT-12,32,'#ffffff',UI,900,CH);
-    tots[i].lab=TX(String(S.toplam[i]),BX[i],BASE-S.toplam[i]*UNIT-12,32,'#86efac',UI,900,CH); tots[i].lab.setAttribute('opacity',0);
-    TX(ad,BX[i],BASE+40,32,'#e2e8f0',UI,900,CH)});
+    TX(String(S.saglam[i]),BX[i],BASE-S.saglam[i]*UNIT-12,32,'#1f2937',UI,900,CH);
+    tots[i].lab=TX(String(S.toplam[i]),BX[i],BASE-S.toplam[i]*UNIT-12,32,'#15803d',UI,900,CH); tots[i].lab.setAttribute('opacity',0);
+    TX(ad,BX[i],BASE+40,32,'#374151',UI,900,CH)});
   // kalem satırları
   LINES=C.yaz.map(([b,d,txt,row,renk])=>{const g=el('g',{},WORK); const y=990+row*104;
     const t=TX(txt,540,y,70,renk,HAND,700,g); const w0=t.getComputedTextLength(); if(w0>980)t.setAttribute('font-size',70*980/w0);
@@ -106,36 +106,40 @@ function build(){
     const cp=el('clipPath',{id},g); const cr=el('rect',{x:540-w/2-10,y:y-70,width:0,height:100},cp); t.setAttribute('clip-path',`url(#${id})`);
     const a=bt(b,d), dur=Math.min(1.8,.35+txt.length*.035); return {g,cr,x0:540-w/2-10,w:w+20,y,a,dur,b}});
   // fark yazıları (sütunların üstüne)
-  difs=C.fark.metinler.map((txt,i)=>{const y=BASE-C.sutun.toplam[i]*UNIT-52; const t=TX(txt,BX[i],y,44,'#86efac',HAND,700,CH);
+  difs=C.fark.metinler.map((txt,i)=>{const y=BASE-C.sutun.toplam[i]*UNIT-52; const t=TX(txt,BX[i],y,44,'#15803d',HAND,700,CH);
     const w=t.getComputedTextLength(), id='d'+i; const cp=el('clipPath',{id},CH); const cr=el('rect',{x:BX[i]-w/2-6,y:y-46,width:0,height:60},cp); t.setAttribute('clip-path',`url(#${id})`);
     return {cr,x0:BX[i]-w/2-6,w:w+12,y,a:bt(C.fark.b,.8+i*.5),dur:.6}});
   // EKOK kutusu
   const K=C.kutu; kbox=el('g',{},BOXG); const ky=1330;
-  kbox.r=el('rect',{x:150,y:ky-62,width:780,height:96,rx:22,fill:'#102a4c',stroke:'#f6c945','stroke-width':5},kbox);
+  kbox.r=el('rect',{x:150,y:ky-62,width:780,height:96,rx:22,fill:'#fff7e0',stroke:'#b45309','stroke-width':5},kbox);
   const kp=2*(780+96); kbox.r.setAttribute('stroke-dasharray',kp+' '+kp); kbox.L=kp;
-  const kt=TX(K.metin,540,ky+6,58,'#f6c945',HAND,700,kbox); const kw=kt.getComputedTextLength();
+  const kt=TX(K.metin,540,ky+6,58,'#b45309',HAND,700,kbox); const kw=kt.getComputedTextLength();
   const kcp=el('clipPath',{id:'kc'},kbox); kbox.cr=el('rect',{x:540-kw/2-10,y:ky-60,width:0,height:90},kcp); kt.setAttribute('clip-path','url(#kc)'); kbox.w=kw+20; kbox.x0=540-kw/2-10;
-  ksonuc=el('g',{},BOXG); TX(K.sonuc,540,ky+120,64,'#ffffff',HAND,700,ksonuc);
-  ksonuc.e=el('ellipse',{cx:540,cy:ky+100,rx:150,ry:58,fill:'none',stroke:'#f6c945','stroke-width':6},ksonuc); const el0=2*Math.PI*Math.sqrt((150*150+58*58)/2); ksonuc.e.setAttribute('stroke-dasharray',el0+' '+el0); ksonuc.L=el0;
+  ksonuc=el('g',{},BOXG); TX(K.sonuc,540,ky+120,64,'#1f2937',HAND,700,ksonuc);
+  ksonuc.e=el('ellipse',{cx:540,cy:ky+100,rx:150,ry:58,fill:'none',stroke:'#b45309','stroke-width':6},ksonuc); const el0=2*Math.PI*Math.sqrt((150*150+58*58)/2); ksonuc.e.setAttribute('stroke-dasharray',el0+' '+el0); ksonuc.L=el0;
   // şıklar
-  OPS=C.opts.map((o,i)=>{const x=60+i*250, g=el('g',{},OPT); el('rect',{x,y:1690,width:220,height:96,rx:26,fill:'#0b2a4a',stroke:'#2c5282','stroke-width':3},g);
-    TX('ABCD'[i]+') '+o,x+110,1752,44,'#ffffff',UI,900,g); return {g,cx:x+110}});
-  bcircle=el('ellipse',{cx:OPS[C.dogru].cx,cy:1738,rx:142,ry:72,fill:'none',stroke:'#86efac','stroke-width':8},OPT); const bl=2*Math.PI*Math.sqrt((142*142+72*72)/2); bcircle.setAttribute('stroke-dasharray',bl+' '+bl); bcircle.L=bl;
+  OPS=C.opts.map((o,i)=>{const x=60+i*250, g=el('g',{},OPT); el('rect',{x,y:1690,width:220,height:96,rx:26,fill:'#ffffff',stroke:'#d6c7a1','stroke-width':3},g);
+    TX('ABCD'[i]+') '+o,x+110,1752,44,'#1f2937',UI,900,g); return {g,cx:x+110}});
+  bcircle=el('ellipse',{cx:OPS[C.dogru].cx,cy:1738,rx:142,ry:72,fill:'none',stroke:'#15803d','stroke-width':8},OPT); const bl=2*Math.PI*Math.sqrt((142*142+72*72)/2); bcircle.setAttribute('stroke-dasharray',bl+' '+bl); bcircle.L=bl;
   // altyazı
-  el('rect',{x:40,y:1560,width:1000,height:100,rx:30,fill:'#000000',opacity:.45},SUB); subT=[TX('',540,1600,38,'#ffffff',UI,800,SUB),TX('',540,1645,38,'#ffffff',UI,800,SUB)];
+  el('rect',{x:40,y:1560,width:1000,height:100,rx:30,fill:'#0b2140',opacity:.92},SUB); subT=[TX('',540,1600,38,'#fffffe',UI,800,SUB),TX('',540,1645,38,'#fffffe',UI,800,SUB)];
   // özet kartı
-  el('rect',{x:70,y:900,width:940,height:600,rx:34,fill:'#0f2f22',stroke:'#86efac','stroke-width':5},SUM);
-  TX('ÖZET',540,975,40,'#86efac',UI,900,SUM);
+  el('rect',{x:70,y:900,width:940,height:600,rx:34,fill:'#eaf7ee',stroke:'#15803d','stroke-width':5},SUM);
+  TX('ÖZET',540,975,40,'#15803d',UI,900,SUM);
   sumRows=C.ozet.satirlar.map((s,i)=>{const g=el('g',{opacity:0},SUM); const y=1090+i*120;
-    el('path',{d:`M150,${y-14} l20,22 l38,-46`,fill:'none',stroke:'#86efac','stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round'},g);
-    TX(s,240,y,54,'#ffffff',HAND,700,g,'start'); return g});
-  TX(C.slogan,540,1450,40,'#f6c945',UI,900,SUM);
+    el('path',{d:`M150,${y-14} l20,22 l38,-46`,fill:'none',stroke:'#15803d','stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+    TX(s,240,y,54,'#1f2937',HAND,700,g,'start'); return g});
+  TX(C.slogan,540,1450,40,'#b45309',UI,900,SUM);
   // marka rozeti
-  const bw=560,bx=540-bw/2; el('rect',{x:bx,y:1830,width:bw,height:68,rx:34,fill:'#ffffff',opacity:.08},BR); el('rect',{x:bx,y:1830,width:bw,height:68,rx:34,fill:'none',stroke:'#ffffff','stroke-opacity':.35,'stroke-width':2},BR);
-  const t=TX('',540,1877,36,'#ffffff',UI,900,BR); [['www.','#ffffff'],['sariakademi','#f6c945'],['.com','#ffffff']].forEach(([s,c])=>{const sp=el('tspan',{fill:c},t);sp.textContent=s});
+  const bw=560,bx=540-bw/2; el('rect',{x:bx,y:1830,width:bw,height:68,rx:34,fill:'#0b2140'},BR); el('rect',{x:bx+6,y:1834,width:bw-12,height:28,rx:14,fill:'#fffffd',opacity:.10},BR);
+  [[bx+30,1848],[bx+bw-30,1882]].forEach(([x,y])=>el('path',{d:`M${x},${y-9} L${x+3},${y-3} L${x+9},${y} L${x+3},${y+3} L${x},${y+9} L${x-3},${y+3} L${x-9},${y} L${x-3},${y-3}Z`,fill:'#f6c944'},BR));
+  const t=TX('',540,1877,36,'#fffffd',UI,900,BR); [['www.','#fffffd'],['sariakademi','#f6c944'],['.com','#fffffd']].forEach(([s,c])=>{const sp=el('tspan',{fill:c},t);sp.textContent=s});
   // kalem ucu
   while(PEN.firstChild)PEN.removeChild(PEN.firstChild);
-  el('circle',{cx:0,cy:0,r:16,fill:'#ffffff',opacity:.35,filter:'url(#glow)'},PEN); el('path',{d:'M0,0 L26,-58 L44,-50 L8,8 Z',fill:'#e2e8f0',stroke:'#94a3b8','stroke-width':2},PEN); el('circle',{cx:0,cy:0,r:5,fill:'#ffffff'},PEN);
+  {const d=el('defs',{},PEN); const lg=el('linearGradient',{id:'penGold',x1:0,y1:0,x2:1,y2:1},d); [['0','#fde58a'],['.5','#f6c845'],['1','#b7791f']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},lg));
+   const g=el('g',{transform:'rotate(-58)'},PEN);
+   el('rect',{x:46,y:-14,width:200,height:28,rx:14,fill:'#0b1f3a',stroke:'url(#penGold)','stroke-width':3},g); el('rect',{x:170,y:-18,width:8,height:36,rx:3,fill:'url(#penGold)'},g);
+   el('path',{d:'M0,0 L48,-14 L48,14 Z',fill:'url(#penGold)'},g); el('line',{x1:6,y1:0,x2:38,y2:0,stroke:'#7c5a10','stroke-width':2},g); el('circle',{cx:30,cy:0,r:3,fill:'#7c5a10'},g)}
   built=document.fonts.check('60px Caveat')&&document.fonts.check('40px Nunito')?'ok':'fb';
 }
 document.fonts.load('700 60px Caveat'); document.fonts.load('900 40px Nunito');

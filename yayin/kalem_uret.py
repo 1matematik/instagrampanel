@@ -61,6 +61,14 @@ S1 = dict(
     slogan='Sadeleştir · k\'yı bul · kolile!',
 )
 
+# Renk teması paketi (kullanıcı seçimi 19 Ara: "Krem Defter" + "Altın Uç" kalem). Kaynak renk → tema rengi (tek geçiş).
+TEMALAR = {
+    'gece': {},
+    'krem': {'#06162e': '#fbf6ea', '#10386c': '#f1e6cf', '#2a5a9a': '#c9b88f', '#0b2a4a': '#ffffff', '#1e4a7a': '#d6c7a1', '#2c5282': '#d6c7a1',
+             '#102a4c': '#fff7e0', '#22d3ee': '#ea580c', '#7dd3fc': '#1d4ed8', '#fde68a': '#b45309', '#ffffff': '#1f2937', '#e2e8f0': '#374151',
+             '#cbd5e1': '#6b7280', '#86efac': '#15803d', '#0f2f22': '#eaf7ee', '#f6c945': '#b45309', '#38bdf8': '#60a5fa', '#f1f5f9': '#fde68a',
+             '#f6c946': '#1e63d6'},
+}
 JS = r"""
 const C=/*CFG*/; const B=C.beats, N=B.length, TH=C.tema;
 const HAND='Caveat', UI='Nunito';
@@ -75,7 +83,7 @@ const PCX=290, PCY=585, PR=225, BX=[665,810,955], BW=104, BASE=805, UNIT=34;
 function build(){
   [HEAD,QG,STRIP,CH,WORK,BOXG,OPT,SUB,SUM,BR].forEach(g=>{while(g.firstChild)g.removeChild(g.firstChild)});
   // başlık
-  const mt=TX('MATHLEMUR',60,92,50,'#f6c945',UI,900,HEAD,'start'); mt.setAttribute('filter','url(#glow)');
+  const mt=TX('MATHLEMUR',60,92,50,'#f6c946',UI,900,HEAD,'start'); if(C.tema_ad!=='krem')mt.setAttribute('filter','url(#glow)'); {const w=mt.getComputedTextLength(); el('path',{d:`M60,108 Q${60+w/2},118 ${60+w},104`,fill:'none',stroke:'#f6c946','stroke-width':6,'stroke-linecap':'round'},HEAD)}
   el('rect',{x:640,y:52,width:390,height:58,rx:29,fill:'none',stroke:TH,'stroke-width':3},HEAD);
   TX(C.etiket,835,92,30,TH,UI,900,HEAD);
   BADGE=el('g',{opacity:0},HEAD); el('rect',{x:240,y:138,width:600,height:64,rx:32,fill:'#0b2a4a',stroke:TH,'stroke-width':3},BADGE);
@@ -129,7 +137,7 @@ function build(){
     TX('ABCD'[i]+') '+o,x+110,1752,44,'#ffffff',UI,900,g); return {g,cx:x+110}});
   bcircle=el('ellipse',{cx:OPS[C.dogru].cx,cy:1738,rx:142,ry:72,fill:'none',stroke:'#86efac','stroke-width':8},OPT); const bl=2*Math.PI*Math.sqrt((142*142+72*72)/2); bcircle.setAttribute('stroke-dasharray',bl+' '+bl); bcircle.L=bl;
   // altyazı
-  el('rect',{x:40,y:1560,width:1000,height:100,rx:30,fill:'#000000',opacity:.45},SUB); subT=[TX('',540,1600,38,'#ffffff',UI,800,SUB),TX('',540,1645,38,'#ffffff',UI,800,SUB)];
+  el('rect',{x:40,y:1560,width:1000,height:100,rx:30,fill:'#0b2140',opacity:.92},SUB); subT=[TX('',540,1600,38,'#fffffe',UI,800,SUB),TX('',540,1645,38,'#fffffe',UI,800,SUB)];
   // özet kartı
   el('rect',{x:70,y:900,width:940,height:600,rx:34,fill:'#0f2f22',stroke:'#86efac','stroke-width':5},SUM);
   TX('ÖZET',540,975,40,'#86efac',UI,900,SUM);
@@ -138,11 +146,15 @@ function build(){
     TX(s,240,y,54,'#ffffff',HAND,700,g,'start'); return g});
   TX(C.slogan,540,1450,40,'#f6c945',UI,900,SUM);
   // marka rozeti
-  const bw=560,bx=540-bw/2; el('rect',{x:bx,y:1830,width:bw,height:68,rx:34,fill:'#ffffff',opacity:.08},BR); el('rect',{x:bx,y:1830,width:bw,height:68,rx:34,fill:'none',stroke:'#ffffff','stroke-opacity':.35,'stroke-width':2},BR);
-  const t=TX('',540,1877,36,'#ffffff',UI,900,BR); [['www.','#ffffff'],['sariakademi','#f6c945'],['.com','#ffffff']].forEach(([s,c])=>{const sp=el('tspan',{fill:c},t);sp.textContent=s});
+  const bw=560,bx=540-bw/2; el('rect',{x:bx,y:1830,width:bw,height:68,rx:34,fill:'#0b2140'},BR); el('rect',{x:bx+6,y:1834,width:bw-12,height:28,rx:14,fill:'#fffffd',opacity:.10},BR);
+  [[bx+30,1848],[bx+bw-30,1882]].forEach(([x,y])=>el('path',{d:`M${x},${y-9} L${x+3},${y-3} L${x+9},${y} L${x+3},${y+3} L${x},${y+9} L${x-3},${y+3} L${x-9},${y} L${x-3},${y-3}Z`,fill:'#f6c944'},BR));
+  const t=TX('',540,1877,36,'#fffffd',UI,900,BR); [['www.','#fffffd'],['sariakademi','#f6c944'],['.com','#fffffd']].forEach(([s,c])=>{const sp=el('tspan',{fill:c},t);sp.textContent=s});
   // kalem ucu
   while(PEN.firstChild)PEN.removeChild(PEN.firstChild);
-  el('circle',{cx:0,cy:0,r:16,fill:'#ffffff',opacity:.35,filter:'url(#glow)'},PEN); el('path',{d:'M0,0 L26,-58 L44,-50 L8,8 Z',fill:'#e2e8f0',stroke:'#94a3b8','stroke-width':2},PEN); el('circle',{cx:0,cy:0,r:5,fill:'#ffffff'},PEN);
+  {const d=el('defs',{},PEN); const lg=el('linearGradient',{id:'penGold',x1:0,y1:0,x2:1,y2:1},d); [['0','#fde58a'],['.5','#f6c845'],['1','#b7791f']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},lg));
+   const g=el('g',{transform:'rotate(-58)'},PEN);
+   el('rect',{x:46,y:-14,width:200,height:28,rx:14,fill:'#0b1f3a',stroke:'url(#penGold)','stroke-width':3},g); el('rect',{x:170,y:-18,width:8,height:36,rx:3,fill:'url(#penGold)'},g);
+   el('path',{d:'M0,0 L48,-14 L48,14 Z',fill:'url(#penGold)'},g); el('line',{x1:6,y1:0,x2:38,y2:0,stroke:'#7c5a10','stroke-width':2},g); el('circle',{cx:30,cy:0,r:3,fill:'#7c5a10'},g)}
   built=document.fonts.check('60px Caveat')&&document.fonts.check('40px Nunito')?'ok':'fb';
 }
 document.fonts.load('700 60px Caveat'); document.fonts.load('900 40px Nunito');
@@ -219,11 +231,17 @@ html,body{margin:0;width:1080px;height:1920px;background:#06162e;overflow:hidden
     html = head + helpers + JS.replace('/*CFG*/', json.dumps(cfg, ensure_ascii=False)).replace('/*MASCOT*/', masc) + 'window.seek(0);</script>'
     import importlib.util
     spec = importlib.util.spec_from_file_location('v5', f'{R}/yayin/matlemur_v5.py'); v5 = importlib.util.module_from_spec(spec); spec.loader.exec_module(v5)
-    return v5.yama(html)
+    html = v5.yama(html)
+    m = TEMALAR.get(cfg.get('tema_ad', 'krem'), {})
+    if m:
+        import re
+        html = re.sub('|'.join(map(re.escape, m)), lambda x: m[x.group(0).lower()], html, flags=re.I)
+    return html
 
 def uret(d):
     b, end = MU.beats(d['L']); b = [round(x * .8, 2) for x in b]; end = round(end * .8, 2)
     cfg = {k: v for k, v in d.items() if k not in ('L', 'slug', 'baslik')}
+    cfg.setdefault('tema_ad', 'krem')
     cfg.update(beats=b, end=end, subs=[l.replace('Matlemur', 'Mathlemur') for l in d['L']])
     dd = f"{R}/icerik/{d['slug']}"; os.makedirs(dd + '/ses', exist_ok=True)
     open(dd + '/sahne.html', 'w', encoding='utf-8').write(sahne_html(cfg))
