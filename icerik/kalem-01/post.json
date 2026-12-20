@@ -3,16 +3,16 @@
   "tur": "özgün",
   "sure": 60,
   "fps": 30,
-  "caption": "KALEMLİ ÇÖZÜM ✍️ 1/9 • Veri Analizi • LGS\n\nYumurta kolileri: 72:180:108 = 2:5:3 → k = EKOK(15, 5, 20) = 60 → 4, 12, 9 koli → imha 1 + 2 + 1 = 4\nCevap: B\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
+  "caption": "KALEMLİ ÇÖZÜM ✍️ 1/9 • LGS Veri Analizi • Çıkmış soru tarzı\n\nYumurta kolileri: 72:180:108 = 2:5:3 → k = EKOK(15, 5, 20) = 60 → 4, 12, 9 koli → imha 1 + 2 + 1 = 4\nCevap: B\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
   "hashtagler": [
+    "lgs",
+    "lgsmatematik",
     "keşfet",
-    "yapayzeka",
-    "teknoloji",
-    "izleöğren",
-    "mathlemur"
+    "eğitim",
+    "matematik"
   ],
   "kaynak": "Kullanıcının gönderdiği LGS veri analizi sorusu; Kalemli Çözüm tarzı, kendi çizimimiz",
-  "durum": "taslak",
+  "durum": "onaylandi",
   "ana_izgara": false,
   "kayit": [
     "kalemli çözüm taslağı",
@@ -26,6 +26,8 @@
     "kalemli çözüm taslağı",
     "kalemli çözüm taslağı",
     "kalemli çözüm v2 taslağı",
-    "kalemli çözüm v2 taslağı"
-  ]
+    "kalemli çözüm v2 taslağı",
+    "20 Ara: kullanıcı onayı (Olmuş) – günde 3, popüler etiketler"
+  ],
+  "yayin_zamani": "2026-12-22T12:40:00+03:00"
 }

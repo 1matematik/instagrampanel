@@ -32,6 +32,8 @@ jobs:
           mkdir -p cikti
           for SLUG in $SLUGS; do
             echo "=== $SLUG ==="
+            (
+            set -e
             D="icerik/$SLUG"
             [ -f "$D/ses/metin.txt" ] || { echo "metin.txt yok: $SLUG"; exit 1; }
             case "$SES" in
@@ -45,8 +47,10 @@ jobs:
             node panel.mjs render "$SLUG"
             ses/miksaj.sh "$D" kuru "$D/ses/voice.wav"
             cp "$D/final.mp4" "cikti/$SLUG.mp4" && cp "$D/ses/sesler.json" "cikti/$SLUG-sesler.json"
+            ) || { echo "HATA: $SLUG seslendirilemedi (kota?), atlandı"; git checkout -- "icerik/$SLUG" || true; }
             sleep 5
           done
+          ls cikti/*.mp4 >/dev/null 2>&1 || { echo "hiç video üretilemedi"; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: videolar

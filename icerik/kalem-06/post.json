@@ -3,19 +3,21 @@
   "tur": "özgün",
   "sure": 60,
   "fps": 30,
-  "caption": "KALEMLİ ÇÖZÜM ✍️ 6/9 • Veri Analizi • LGS\n\nBilet: A 30° → A1 B2 C4 D5 = 12 parça\n20·3x + 10·9x = 150x = 15 000 → x = 100 → satılmayan 1200\n%20 = 1200 → %100 = 6000\nCevap: B\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
+  "caption": "KALEMLİ ÇÖZÜM ✍️ 6/9 • LGS Veri Analizi • Çıkmış soru tarzı\n\nBilet: A 30° → A1 B2 C4 D5 = 12 parça\n20·3x + 10·9x = 150x = 15 000 → x = 100 → satılmayan 1200\n%20 = 1200 → %100 = 6000\nCevap: B\n\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆",
   "hashtagler": [
+    "lgs",
+    "lgsmatematik",
     "keşfet",
-    "yapayzeka",
-    "teknoloji",
-    "izleöğren",
-    "mathlemur"
+    "eğitim",
+    "matematik"
   ],
   "kaynak": "Kullanıcının gönderdiği LGS veri analizi sorusu; Kalemli Çözüm tarzı, kendi çizimimiz",
-  "durum": "taslak",
+  "durum": "onaylandi",
   "ana_izgara": false,
   "kayit": [
     "kalemli çözüm v2 taslağı",
-    "kalemli çözüm v2 taslağı"
-  ]
+    "kalemli çözüm v2 taslağı",
+    "20 Ara: kullanıcı onayı (Olmuş) – günde 3, popüler etiketler"
+  ],
+  "yayin_zamani": "2026-12-23T20:40:00+03:00"
 }
