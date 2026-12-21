@@ -56,7 +56,13 @@ jobs:
           name: videolar
           path: cikti/
       - name: Filigran ekle (hareketli saydam logo)
-        run: python3 yayin/filigran.py cikti/*.mp4
+        run: |
+          for f in cikti/*.mp4; do
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+            if [ "${d:-0}" -gt 120 ] || [ "${d:-0}" -lt 15 ]; then echo "BOZUK süre $d sn: $f (silindi)"; rm -f "$f"; continue; fi
+            timeout 300 python3 yayin/filigran.py "$f" || { echo "filigran olmadı: $f (silindi)"; rm -f "$f"; }
+          done
+          ls cikti/*.mp4
       - name: Yayın klasörüne kaydet (main)
         run: |
           git checkout -- icerik
