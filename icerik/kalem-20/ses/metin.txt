@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! Gelir tablosu sorusu.
+Buzdolabı, çamaşır ve bulaşık makinesinin fiyat ve satış adetleri tabloda.
+Toplam gelir iki y artı üç x'in karesi. Bir bulaşık makinesi kaç lira?
+Birinci adım: toplam geliri aç. Dokuz x kare artı on iki x y artı dört y kare.
+İkinci adım: bilinenler. Buzdolabı: y çarpı iki x, iki x y.
+Çamaşır makinesi: x artı dört y çarpı y. x y artı dört y kare.
+Üçüncü adım: çıkar. Kalan dokuz x kare artı dokuz x y.
+Bu, bulaşık makinesinin geliri: fiyat çarpı x artı y.
+Dokuz x parantezine al: dokuz x çarpı x artı y. Fiyat dokuz x. Cevap D!
+Unutma: toplamdan bilinenleri çıkar, ortak çarpana ayır!

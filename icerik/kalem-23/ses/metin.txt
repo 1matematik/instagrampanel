@@ -1,0 +1,9 @@
+Merhaba, ben Mathlemur! Kareyi parçalarına ayıralım.
+ABCD karesi dört eş sarı dikdörtgen, alanı dört y kare olan yeşil kare ve alanı dört x kare olan mavi kareden oluşuyor.
+Bir sarı dikdörtgenin alanı ne?
+Birinci adım: yeşil karenin kenarı. Dört y karenin karekökü, iki y.
+Mavi karenin kenarı, dört x karenin karekökü, iki x.
+İkinci adım: sarının kısa kenarı yeşile komşu: iki y.
+Mavinin kenarına iki sarı uzun kenar sığıyor. Uzun kenar x.
+Üçüncü adım: alan, iki y çarpı x, iki x y. Cevap C!
+Unutma: kenarları komşu parçalardan oku!

@@ -1,0 +1,11 @@
+Merhaba, ben Mathlemur! Mavi dikdörtgen kareye dönüşüyor.
+Kısa kenar dört, uzun kenar iki santimetre uzatılınca alanı dokuz x kare artı yirmi dört x artı on altı olan kare oluşuyor.
+Mavi dikdörtgenin çevresi nedir?
+Birinci adım: kare alanı bir tam kare. Dokuz x kare, üç x'in karesi. On altı, dördün karesi.
+Ortadaki terim: iki çarpı üç x çarpı dört, yirmi dört x. Tutuyor!
+Karenin kenarı üç x artı dört.
+İkinci adım: geri git. Kısa kenar dört eksik: üç x.
+Uzun kenar iki eksik: üç x artı iki.
+Üçüncü adım: çevre, iki çarpı üç x artı üç x artı iki.
+On iki x artı dört. Cevap A!
+Unutma: alanın karekökü kenarı verir, sonra geri git!

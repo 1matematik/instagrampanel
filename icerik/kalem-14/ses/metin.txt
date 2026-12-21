@@ -1,0 +1,11 @@
+Merhaba, ben Mathlemur! Yan yana dizilen dikdörtgenler.
+Çevresi iki x artı iki olan dikdörtgenler, sırayla uzun ve kısa kenarı üstünde diziliyor.
+x artı bir kez kısa kenarı üstünde durursa, AB uzunluğu ne olur?
+Birinci adım: çevre, iki çarpı uzun artı kısa. Yani uzun artı kısa, x artı bir.
+İkinci adım: dizilime bak. Uzun, kısa, uzun, kısa... Hep çift çift.
+İlk dikdörtgen uzun, son dikdörtgen kısa. Her uzuna bir kısa eşleşiyor.
+Kısa kenarı üstünde x artı bir tane varsa, uzun kenarı üstünde de x artı bir tane var.
+Üçüncü adım: her çift, AB'ye uzun artı kısa ekler: x artı bir.
+x artı bir çift, x artı bir uzunluk. AB, x artı birin karesi.
+Açınca: x kare artı iki x artı bir. Cevap D!
+Unutma: çevrenin yarısı, bir çiftin uzunluğu!

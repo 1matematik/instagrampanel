@@ -1,0 +1,8 @@
+Merhaba, ben Mathlemur! Isınma sorusu: karenin çevresi.
+Kenarı x artı iki santimetre olan karenin çevresi nedir?
+Birinci adım: karenin dört kenarı eşit.
+Dört kenarı topla: x artı iki, dört kez.
+İkinci adım: dağıt. Dört çarpı x, dört x. Dört çarpı iki, sekiz.
+Tuzak: dört x artı iki değil! Dört, ikiyi de çarpar.
+Cevap D: dört x artı sekiz!
+Unutma: çarpan, parantezin içindeki her terime dağılır!

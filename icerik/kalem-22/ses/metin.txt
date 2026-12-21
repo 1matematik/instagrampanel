@@ -1,0 +1,11 @@
+Merhaba, ben Mathlemur! Küpten kesilen parça sorusu.
+Ayrıtı iki x artı beş olan küpten yüksekliği beş santim olan bir parça kesiliyor.
+Parçalar sarı yüzleri çakışacak şekilde konuyor. Görünen sarı alan ne?
+Birinci adım: kalan büyük blok. Yüksekliği iki x artı beş eksi beş, iki x.
+Sarı yüzü iki x artı beş genişliğinde, iki x yüksekliğinde.
+İkinci adım: yatırılan ince parçanın sarı yüzü beş santim yüksekliğinde.
+Büyük bloğun sarı yüzünün alttaki beş santimini kapatıyor.
+Üçüncü adım: görünen yükseklik iki x eksi beş. Genişlik iki x artı beş.
+Alan: iki x artı beş çarpı iki x eksi beş. İki kare farkı!
+Dört x kare eksi yirmi beş. Cevap D!
+Unutma: kapanan kısmı çıkar, iki kare farkını yakala!

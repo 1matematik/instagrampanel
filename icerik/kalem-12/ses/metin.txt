@@ -1,0 +1,11 @@
+Merhaba, ben Mathlemur! Kartonlardan prizma sorusu.
+A, B ve C kartonlarından dörder tane var. İki kare prizma yapılıyor.
+Diğer prizmanın yüzey alanı kaç santimetrekare?
+Birinci adım: verilen prizmaya bak. Üstte ve altta B, yanlarda C var.
+Tabanı iki x'e iki x kare, yüksekliği x. İki B, dört C kullanılmış.
+İkinci adım: geriye ne kaldı? Dört A ve iki B.
+Bu da kare prizma: tabanlar B, yan yüzler A. Ölçüler iki x, iki x, dört x.
+Üçüncü adım: alanları topla. Bir A sekiz x kare, dört A otuz iki x kare.
+Bir B dört x kare, iki B sekiz x kare.
+Toplam kırk x kare. Cevap D!
+Unutma: kullanılanı çıkar, kalanla prizmayı kur!

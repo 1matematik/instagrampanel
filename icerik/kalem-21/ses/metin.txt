@@ -1,0 +1,12 @@
+Merhaba, ben Mathlemur! Levhalar sorusu.
+Mavi levhanın uzun kenarı, sarı karenin kenarına eşit.
+Şekil bir'in çevresi on üç x eksi beş, Şekil iki'nin çevresi on dört x artı iki. Şekil üç'ün çevresi ne?
+Birinci adım: mavinin kısa kenarına a, sarının kenarına s diyelim.
+Şekil bir: üç mavi, üç sarı. Çevre altı a artı sekiz s.
+Şekil iki: bir mavi fazla. Çevre sekiz a artı sekiz s.
+İkinci adım: farkı al. İki a, x artı yedi.
+Şekil bir'den: sekiz s, on üç x eksi beş eksi üç çarpı x artı yedi. Yani dört s, beş x eksi on üç.
+Üçüncü adım: Şekil üç'te iki mavi yatık. Uzunluk iki s, yükseklik a.
+Çevre: dört s artı iki a. Beş x eksi on üç artı x artı yedi.
+Altı x eksi altı, yani altı çarpı x eksi bir. Cevap D!
+Unutma: iki çevrenin farkı tek bir levhayı yakalar!

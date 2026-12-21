@@ -1,0 +1,11 @@
+Merhaba, ben Mathlemur! Küp ve şeritler sorusu.
+Küpün her yüzüne eş şeritler yapıştırılıyor, kalan üçgenler boyanıyor.
+Boyanan alanı veren cebirsel ifade hangisi?
+Birinci adım: tek bir yüze bak. Kenar y birim, alanı y kare.
+Büyük üçgen, karenin yarısı: y kare bölü iki.
+Küçük üçgenin dik kenarları y eksi x. Alanı y eksi x'in karesi bölü iki.
+İkinci adım: topla. y kare bölü iki artı y eksi x kare bölü iki.
+Açınca: y kare eksi x y artı x kare bölü iki. Bu bir yüz.
+Üçüncü adım: küpün altı yüzü var. Altıyla çarp.
+Altı y kare eksi altı x y artı üç x kare. Cevap A!
+Unutma: bir yüzü bul, altıyla çarp!

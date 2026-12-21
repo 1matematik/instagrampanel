@@ -6,7 +6,9 @@ import os, sys, json, math
 sys.path.insert(0, os.path.dirname(__file__))
 import mufredat_uret as MU
 import kok_uret as K
-from kalem_sorular import SORULAR
+from kalem_sorular import SORULAR as S1
+from kalem_cebir import SORULAR as S2
+SORULAR = {i + 1: f for i, f in enumerate(S1)}; SORULAR.update(S2)
 R = K.R
 
 def sahne_html(cfg):
@@ -35,7 +37,7 @@ html,body{margin:0;width:1080px;height:1920px;background:#fbf6ea;overflow:hidden
     return v5.yama(html)
 
 def uret(no):
-    d = SORULAR[no - 1]()
+    d = SORULAR[no]()
     b, end = MU.beats(d['L']); b = [round(x * .8, 2) for x in b]; end = round(end * .8, 2)
     cfg = {k: v for k, v in d.items() if k not in ('L', 'slug', 'baslik', 'cap')}
     cfg.update(no=no, beats=b, end=end, subs=[l.replace('Matlemur', 'Mathlemur') for l in d['L']])
@@ -46,15 +48,24 @@ def uret(no):
     json.dump({'sure': end, 'bpm': 120, 'sfx': sfx, 'sahne_basi': b, 'sahne_sonu': end,
                'muzik_dosya': 'kutuphane/muzik/' + K.MUZ[(no + 2) % len(K.MUZ)], 'muzik_baslangic': 6},
               open(dd + '/ses.json', 'w', encoding='utf-8'), ensure_ascii=False)
-    cap = (f"KALEMLİ ÇÖZÜM ✍️ {no}/9 • Veri Analizi • LGS\n\n{d['cap']}\n\n"
-           "Kaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆")
+    if no >= 10:
+        cap = (f"KALEMLİ ÇÖZÜM ✍️ {no - 9}/14 • LGS Cebirsel İfadeler • Çıkmış soru tarzı\n\n{d['cap']}\n\n"
+               "LGS matematik cebirsel ifadeler soru çözümü: özdeşlikler, alan ve çevre modelleri, çarpanlara ayırma.\n\n"
+               "Arkadaşını etiketle, o çözebilecek mi? 👇\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆")
+        tags = ['lgs2027', 'lgsmatematik', '8sınıfmatematik', 'cebirselifadeler', 'lgshazırlık']
+        kay = 'Kullanıcının gönderdiği LGS cebirsel ifadeler sorusu; Kalemli Çözüm tarzı, kendi çizimimiz'
+    else:
+        cap = (f"KALEMLİ ÇÖZÜM ✍️ {no}/9 • Veri Analizi • LGS\n\n{d['cap']}\n\n"
+               "Kaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆")
+        tags = ['keşfet', 'yapayzeka', 'teknoloji', 'izleöğren', 'mathlemur']
+        kay = 'Kullanıcının gönderdiği LGS veri analizi sorusu; Kalemli Çözüm tarzı, kendi çizimimiz'
     pj = dd + '/post.json'; old = json.load(open(pj)) if os.path.exists(pj) else {}
     json.dump({'baslik': d['baslik'], 'tur': 'özgün', 'sure': 60, 'fps': 30, 'caption': cap,
-               'hashtagler': ['keşfet', 'yapayzeka', 'teknoloji', 'izleöğren', 'mathlemur'],
-               'kaynak': 'Kullanıcının gönderdiği LGS veri analizi sorusu; Kalemli Çözüm tarzı, kendi çizimimiz',
+               'hashtagler': old.get('hashtagler', tags),
+               'kaynak': kay,
                'durum': old.get('durum', 'taslak'), 'ana_izgara': False, 'kayit': old.get('kayit', []) + ['kalemli çözüm v2 taslağı']},
               open(pj, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     return slug, len(b), end
 
 if __name__ == '__main__':
-    for n in [int(a) for a in sys.argv[1:]] or range(1, len(SORULAR) + 1): print(uret(n))
+    for n in [int(a) for a in sys.argv[1:]] or sorted(SORULAR): print(uret(n))

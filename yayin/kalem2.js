@@ -14,7 +14,7 @@ function build(){
   el('path',{d:`M60,108 Q${60+mw/2},118 ${60+mw},104`,fill:'none',stroke:'#1e63d6','stroke-width':6,'stroke-linecap':'round'},HEAD);
   WAVE=[]; for(let i=0;i<13;i++) WAVE.push(el('rect',{x:60+mw+28+i*16,y:80,width:10,height:8,rx:5,fill:'url(#dalgaG)',filter:'url(#neon)'},HEAD));
   el('rect',{x:640,y:52,width:390,height:58,rx:29,fill:'none',stroke:P.acc,'stroke-width':3},HEAD);
-  TX(C.etiket,835,92,30,P.acc,UI,900,HEAD);
+  {const t=TX(C.etiket,835,92,30,P.acc,UI,900,HEAD); const w=t.getComputedTextLength(); if(w>360)t.setAttribute('font-size',30*360/w)}
   BADGE=el('g',{opacity:0},HEAD); el('rect',{x:240,y:138,width:600,height:64,rx:32,fill:'#ffffff',stroke:P.acc,'stroke-width':3},BADGE);
   BADGE.t=TX('',540,182,34,P.ink,UI,900,BADGE);
   // soru kartı
@@ -43,7 +43,7 @@ function build(){
       if(p.mw){const w0=e.getComputedTextLength(); if(w0>p.mw)e.setAttribute('font-size',p.s*p.mw/w0)}
       if(p.pen){w=e.getComputedTextLength(); const an=p.a||'middle'; x0=an==='middle'?p.x-w/2:an==='end'?p.x-w:p.x; x0-=8; w+=16;
         const id='c'+Math.random().toString(36).slice(2); const cp=el('clipPath',{id},g); e.cr=el('rect',{x:x0,y:p.y-p.s*1.1,width:0,height:p.s*1.5},cp); e.setAttribute('clip-path',`url(#${id})`)}}
-    const a=p.b0==null?-1:bt(p.b0,p.d); const dur=p.pen?Math.min(1.8,.35+(p.txt||'').length*.035):(p.draw||p.t==='ell')?(p.dur||.7):.35;
+    const a=p.b0==null?-1:bt(p.b0,p.t==='path'?(p.d0||0):p.d); const dur=p.pen?Math.min(1.8,.35+(p.txt||'').length*.035):(p.draw||p.t==='ell')?(p.dur||.7):.35;
     let e1=p.b1!=null?bt(p.b1,p.d1||0):1e9;
     if(p.g==='w'&&p.b1==null){const nx=C.temizle.find(b=>bt(b)>a+.01); if(nx!=null)e1=bt(nx)}
     return {p,g,e,L,x0,w,a,dur,e1}});

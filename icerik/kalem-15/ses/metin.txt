@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! Kare arsa sorusu.
+Arsada x kenarlı spor sahası ve y kenarlı çay bahçesi var. Kalanlar çocuk parkı.
+Çocuk parklarının toplam alanı nedir?
+Birinci adım: üstteki çocuk parkı. Genişliği y, yüksekliği spor sahası kadar: x.
+Alanı x çarpı y, x y.
+İkinci adım: alttaki çocuk parkı. Genişliği x, yüksekliği y. Alanı yine x y.
+Üçüncü adım: topla. x y artı x y, iki x y.
+Bonus: büyük karenin alanı x artı y'nin karesi. Ortadaki iki x y işte bu parklar!
+Cevap B, iki x y!
+Unutma: kenarları komşu karelerden oku!

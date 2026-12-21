@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! Kısa ama tuzaklı bir çarpanlara ayırma sorusu.
+Üç x kare eksi altı x y artı üç y kare ifadesinin çarpanlarından biri hangisi?
+Birinci adım: ortak çarpan. Her terim üçe bölünüyor, üçü dışarı al.
+İçeride x kare eksi iki x y artı y kare kaldı.
+İkinci adım: bu bir tam kare! x eksi y'nin karesi.
+Yani ifade, üç çarpı x eksi y'nin karesi.
+Üçüncü adım: tuzak burada. x eksi y'nin karesi, y eksi x'in karesine eşittir.
+Çünkü ters işaretli sayıların kareleri aynıdır.
+Şıklarda y eksi x var. Cevap B!
+Unutma: ortak çarpanı al, tam kareyi gör, işareti kontrol et!

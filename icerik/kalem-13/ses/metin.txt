@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! Oyun parkı büyüyor.
+Kenarları x ve iki x olan park, iki şer metre uzatılıyor.
+Yeni park, eskisinden kaç metrekare büyük?
+Birinci adım: eski alan. x çarpı iki x, iki x kare.
+İkinci adım: yeni kenarlar x artı iki ve iki x artı iki.
+Yeni alan: x artı iki çarpı iki x artı iki.
+Dağıt: iki x kare artı iki x artı dört x artı dört.
+Yani iki x kare artı altı x artı dört.
+Üçüncü adım: farkı al. İki x kareler gider, altı x artı dört kalır. Cevap A!
+Unutma: yeni alan eksi eski alan!

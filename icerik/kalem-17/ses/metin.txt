@@ -1,0 +1,12 @@
+Merhaba, ben Mathlemur! Kareler ve şeritler.
+Dokuz eş kareden oluşan kare ile dört eş dikdörtgenden oluşan şeklin yükseklikleri eşit.
+İki mavi karenin alanı, sarı dikdörtgenin alanına eşit. Şekil iki'nin çevresi ne?
+Birinci adım: Şekil bir'in çevresi otuz altı x artı otuz altı. Dörde böl: kenar dokuz x artı dokuz.
+Küçük karenin kenarı, üçte biri: üç x artı üç.
+İkinci adım: mavi alan, iki çarpı üç x artı üçün karesi. Yani on sekiz çarpı x artı birin karesi.
+Sarı alan, yükseklik çarpı genişlik. Yükseklik dokuz çarpı x artı bir.
+Böl: genişlik iki x artı iki!
+Üçüncü adım: Şekil iki'nin genişliği dört şerit: sekiz x artı sekiz.
+Çevre: iki çarpı dokuz x artı dokuz artı sekiz x artı sekiz.
+Otuz dört x artı otuz dört. Cevap A!
+Unutma: çevreden kenara, alandan genişliğe!

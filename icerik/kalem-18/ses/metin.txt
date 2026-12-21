@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! Tarlaya yol yapılıyor.
+Kenarları iki x artı on üç ve x artı on olan tarlanın üç kenarı boyunca yol yapılacak.
+Yol için ayrılan alan ne kadar?
+Birinci adım: tarlanın alanı. İki x artı on üç çarpı x artı on.
+İki x kare artı otuz üç x artı yüz otuz.
+İkinci adım: içteki sarı bölge. Yanlardan altışar metre gider: iki x artı bir.
+Alttan sekiz metre gider: x artı iki. Alanı iki x kare artı beş x artı iki.
+Üçüncü adım: farkı al. Yirmi sekiz x artı yüz yirmi sekiz.
+Dört parantezine al: dört çarpı yedi x artı otuz iki. Cevap A!
+Unutma: büyükten küçüğü çıkar!
