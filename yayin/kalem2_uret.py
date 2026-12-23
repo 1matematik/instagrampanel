@@ -60,11 +60,11 @@ def uret(no):
         tags = ['keşfet', 'yapayzeka', 'teknoloji', 'izleöğren', 'mathlemur']
         kay = 'Kullanıcının gönderdiği LGS veri analizi sorusu; Kalemli Çözüm tarzı, kendi çizimimiz'
     pj = dd + '/post.json'; old = json.load(open(pj)) if os.path.exists(pj) else {}
-    json.dump({'baslik': d['baslik'], 'tur': 'özgün', 'sure': 60, 'fps': 30, 'caption': cap,
-               'hashtagler': old.get('hashtagler', tags),
-               'kaynak': kay,
-               'durum': old.get('durum', 'taslak'), 'ana_izgara': False, 'kayit': old.get('kayit', []) + ['kalemli çözüm v2 taslağı']},
-              open(pj, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    yeni = {'baslik': d['baslik'], 'tur': 'özgün', 'sure': 60, 'fps': 30, 'caption': cap,
+            'hashtagler': tags, 'kaynak': kay, 'durum': 'taslak', 'ana_izgara': False, 'kayit': ['kalemli çözüm v2 taslağı']}
+    if old:  # mevcut gönderi bilgilerini (onay, saat, açıklama, etiket) asla ezme
+        yeni.update(old); yeni['baslik'] = d['baslik']
+    json.dump(yeni, open(pj, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     return slug, len(b), end
 
 if __name__ == '__main__':
