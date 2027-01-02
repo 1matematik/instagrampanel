@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! Üç torba, eşit olasılık.
+Dört kırmızı ve bir miktar beyaz top A, B, C torbalarına dağıtılıyor.
+Her torbadan kırmızı çekme olasılığı eşit. Beyaz top sayısı hangisi olamaz?
+Birinci adım: her torbada kırmızı olmalı. Yoksa o torbada olasılık sıfır olur, eşitlik bozulur.
+Dört kırmızıyı üç torbaya paylaştır: bir, bir, iki.
+İkinci adım: olasılık eşitse, beyazların kırmızılara oranı her torbada aynı.
+Bir kırmızıya k beyaz düşerse: k, k ve iki k beyaz. Toplam dört k.
+Üçüncü adım: beyaz sayısı dördün katı olmalı.
+Seksen, seksen sekiz, doksan iki dördün katı. Seksen iki değil. Cevap B!
+Unutma: eşit oran, katlarla düşün!

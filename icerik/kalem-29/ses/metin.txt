@@ -1,0 +1,9 @@
+Merhaba, ben Mathlemur! Renkli halı sorusu.
+Dokuz renkli karesi olan halı, aynı renk bölünmeyecek şekilde iki parçaya ayrılıyor.
+Bir parçanın alanı diğerinin iki katı olma olasılığı kaç?
+Birinci adım: kesim, kareler arasındaki çizgilerden yapılır. Sekiz çizgi var.
+Yani sekiz eşit olası kesim.
+İkinci adım: iki kat için parçalar üç ve altı kare olmalı.
+Üçüncü karenin sonundan ya da altıncı karenin sonundan kes. İki kesim.
+Olasılık sekizde iki, yani dörtte bir. Cevap B!
+Unutma: tüm durumları say, istenenleri say, böl!

@@ -9,6 +9,8 @@ import kok_uret as K
 from kalem_sorular import SORULAR as S1
 from kalem_cebir import SORULAR as S2
 SORULAR = {i + 1: f for i, f in enumerate(S1)}; SORULAR.update(S2)
+from kalem_olasilik import SORULAR as S3, YIL
+SORULAR.update(S3)
 R = K.R
 
 def sahne_html(cfg):
@@ -48,7 +50,13 @@ def uret(no):
     json.dump({'sure': end, 'bpm': 120, 'sfx': sfx, 'sahne_basi': b, 'sahne_sonu': end,
                'muzik_dosya': 'kutuphane/muzik/' + K.MUZ[(no + 2) % len(K.MUZ)], 'muzik_baslangic': 6},
               open(dd + '/ses.json', 'w', encoding='utf-8'), ensure_ascii=False)
-    if no >= 10:
+    if no >= 24:
+        cap = (f"KALEMLİ ÇÖZÜM ✍️ {no - 23}/13 • LGS {YIL[no]} çıkmış soru • Olasılık\n\n{d['cap']}\n\n"
+               "LGS matematik olasılık çıkmış sorular çözümü: basit olayların olasılığı, eşit olasılık, en az / en fazla soruları.\n\n"
+               "Arkadaşını etiketle, o çözebilecek mi? 👇\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆")
+        tags = ['lgs2027', 'lgsmatematik', '8sınıfmatematik', 'olasılık', 'lgsçıkmışsorular']
+        kay = f'LGS {YIL[no]} çıkmış olasılık sorusu (MEB); kullanıcı gönderdi; Kalemli Çözüm tarzı, kendi çizimimiz'
+    elif no >= 10:
         cap = (f"KALEMLİ ÇÖZÜM ✍️ {no - 9}/14 • LGS Cebirsel İfadeler • Çıkmış soru tarzı\n\n{d['cap']}\n\n"
                "LGS matematik cebirsel ifadeler soru çözümü: özdeşlikler, alan ve çevre modelleri, çarpanlara ayırma.\n\n"
                "Arkadaşını etiketle, o çözebilecek mi? 👇\nKaydet, LGS'de lazım olur 📌\n\nHer gün matematik için takip et 👆")

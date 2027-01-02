@@ -1,0 +1,9 @@
+Merhaba, ben Mathlemur! Doğum günleri ve olasılık.
+Yirmi öğrencinin doğum tarihleri farklı. İlk öğrenci on sekiz Nisan, son öğrenci yirmi dört Mayıs doğumlu.
+Nisan olasılığı Mayıs'tan fazla. Yirmi beş Nisan'dan önce doğan en az kaç öğrenci var?
+Birinci adım: Nisan olasılığı daha fazlaysa, Nisan'da en az on bir öğrenci var.
+İkinci adım: Nisan'da on sekizden otuza kadar on üç gün var.
+Yirmi beş ile otuz arası altı gün. Bu günlere en fazla altı öğrenci sığar.
+Üçüncü adım: on bir Nisanlıdan en fazla altısı yirmi beş ve sonrasında.
+Geriye en az beş öğrenci kalır, hepsi yirmi beş Nisan'dan önce. Cevap C!
+Unutma: en az için öbür tarafı en fazla doldur!

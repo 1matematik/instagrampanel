@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! Dört kutu, üç torba.
+Dört kutuda eşit sayıda top var. Kutular ikişer ikişer torbalarda birleşiyor.
+Birinci ve ikinci kutuda mavi yüzde yüz, birinci ve üçüncüde yüzde yetmiş beş, birinci ve dördüncüde yüzde elli. Toplam mavi kaç olabilir?
+Birinci adım: her kutuda n top olsun. Birinci ve ikinci yüzde yüz mavi: ikisi de tamamen mavi.
+İkinci adım: birinci ve üçüncü birleşince iki n top var, yüzde yetmiş beşi mavi, yani bir buçuk n.
+Birinci kutu n mavi. Demek ki üçüncü kutuda n bölü iki mavi var.
+Birinci ve dördüncü yüzde elli, n mavi. Hepsi birinci kutudan, dördüncüde mavi yok.
+Üçüncü adım: toplam mavi, n artı n artı n bölü iki. Beş n bölü iki.
+n çift olmalı, toplam beşin katı. On beş uyuyor, n altı. Cevap A!
+Unutma: yüzde yüz, kutunun tamamı demek!

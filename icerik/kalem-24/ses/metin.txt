@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! 2018 LGS'den bir olasılık sorusu.
+Yirmi bir bin metrekarelik arsa; iki yüz elli, beş yüz ve bin metrekarelik bölümlere ayrılıyor.
+İlk çekilen kartın her tür bölüme ait olma olasılığı eşitse, arsanın kaç ortağı var?
+Birinci adım: olasılıklar eşitse, her türden bölüm sayısı da eşit olmalı.
+Her türden n tane bölüm olsun.
+İkinci adım: alanları topla. İki yüz elli n, artı beş yüz n, artı bin n.
+Bin yedi yüz elli n, yirmi bir bine eşit. n on iki.
+Üçüncü adım: toplam bölüm sayısı üç çarpı on iki, otuz altı.
+Bölüm sayısı ortak sayısına eşit. Otuz altı ortak. Cevap B!
+Unutma: eşit olasılık, eşit sayı demek!

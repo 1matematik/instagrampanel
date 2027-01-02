@@ -1,0 +1,11 @@
+Merhaba, ben Mathlemur! 2019 LGS'den köklü olasılık.
+Tablo birdeki her sayı, tablo ikideki her sayıyla bir kez çarpılıyor. On altı kart oluşuyor.
+Doğal sayı çekme olasılığı sekizde bir olsun diye A yerine ne yazılmalı?
+Birinci adım: on altı kartın sekizde biri, iki kart. Tam iki doğal sayı lazım.
+İkinci adım: A dışındakileri dene. Kök on iki çarpı kök yirmi yedi, kök üç yüz yirmi dört, on sekiz. Doğal!
+Kök on iki çarpı kök üç, kök otuz altı, altı. Doğal!
+Kök yirmi ve kök dokuzdan çıkan çarpımlar doğal değil. İki tane bulduk bile.
+Üçüncü adım: A, hiçbir sayıyla doğal sayı vermemeli.
+Kök iki, kök ikiyle iki verir. Kök üç, kök üçle üç verir. Kök yedi, kök yirmi sekizle on dört verir.
+Kök beş hiçbiriyle tam kare yapmaz. Cevap C!
+Unutma: kök içi tam kare ise doğal sayı!

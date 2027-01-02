@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! Abaküs sorusu.
+Abaküste dört yüz yirmi üç modellenmiş. Bir boncuk başka bir çubuğa taşınıyor.
+Yeni sayının beş yüzden büyük olma olasılığı kaç?
+Birinci adım: tüm durumlar. Boncuk üç çubuktan birinden, kalan iki çubuktan birine gider. Altı durum.
+Yüzlerden alırsak: üç yüz otuz üç ya da üç yüz yirmi dört.
+Onlardan alırsak: beş yüz on üç ya da dört yüz on dört.
+Birlerden alırsak: beş yüz yirmi iki ya da dört yüz otuz iki.
+İkinci adım: beş yüzden büyükler beş yüz on üç ve beş yüz yirmi iki. İki durum.
+Altıda iki, üçte bir. Cevap B!
+Unutma: tüm durumları listele, sonra seç!

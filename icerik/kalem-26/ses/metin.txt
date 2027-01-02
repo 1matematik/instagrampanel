@@ -1,0 +1,9 @@
+Merhaba, ben Mathlemur! 2019 LGS'den torba sorusu.
+Birinci torbada beş top var, kırmızı ya da sarı. Kırmızı çekme olasılığı daha fazla.
+İkinci torbada yedi top var, mavi ya da sarı. Sarı çekme olasılığı daha az.
+Toplar kutuya dökülüyor. Sarı çekme olasılığı en fazla kaç olur?
+Birinci adım: birinci torba. Kırmızı daha fazlaysa sarı en fazla iki.
+İkinci adım: ikinci torba. Sarı daha azsa en fazla üç.
+Üçüncü adım: kutuda on iki top, en fazla beş sarı.
+Olasılık beş bölü on iki. Cevap C!
+Unutma: en fazla isteniyorsa her torbada sınıra git!

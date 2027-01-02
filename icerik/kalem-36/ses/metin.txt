@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! 2026 LGS'den gözleme sorusu.
+Altmış santimetrelik kare yufkanın yarısına patates, yarısına peynir konuyor, üstü kapatılıyor.
+Gözleme on iki santimlik kare dilimlere ayrılıyor. Bir dilimin sadece peynirli olma olasılığı kaç?
+Birinci adım: altmış bölü on iki, beş. Beşe beş, yirmi beş dilim.
+İkinci adım: peynir alttaki yarıda, otuz santim yüksekliğinde.
+Dilim satırları on iki santim. Alttaki iki satır, yirmi dört santim, tamamen peynirli.
+Üçüncü satır otuz altıya kadar çıkıyor, otuz santim çizgisini kesiyor. Hem patates hem peynir var.
+Üçüncü adım: sadece peynirli dilimler, iki satır çarpı beş, on dilim.
+On bölü yirmi beş, beşte iki. Cevap B!
+Unutma: sadece kelimesine dikkat, karışık dilimleri sayma!

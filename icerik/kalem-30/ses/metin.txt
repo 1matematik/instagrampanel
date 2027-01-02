@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! Üslü sayılar ve olasılık bir arada.
+İki üzeri beşe sekiz üzeri dört milimetrelik karton, iki üzeri beş kenarlı karelere ayrılıyor.
+Kareler sırayla sarı, kırmızı, mavi, yeşil, turuncu boyanıyor. Kırmızı çekme olasılığı kaç?
+Birinci adım: sekiz üzeri dört, iki üzeri on iki.
+Kare sayısı: iki üzeri on iki bölü iki üzeri beş, iki üzeri yedi. Yüz yirmi sekiz kare.
+İkinci adım: renkler beşli tekrar ediyor. Yüz yirmi sekizde yirmi beş tam tur var, üç kare artıyor.
+Her turda bir kırmızı, yirmi beş. Artan üç kare sarı, kırmızı, mavi. Bir kırmızı daha.
+Üçüncü adım: yirmi altı kırmızı, yüz yirmi sekiz kare.
+Yirmi altı bölü yüz yirmi sekiz, on üç bölü altmış dört. Cevap C!
+Unutma: tam turları say, artanı unutma!

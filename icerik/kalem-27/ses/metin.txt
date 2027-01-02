@@ -1,0 +1,11 @@
+Merhaba, ben Mathlemur! Nokta ve çizgilerle yazılan sayılar.
+Her rakam beş karakterle yazılıyor. İki basamaklı bütün doğal sayılar kartlara yazılıyor.
+Çekilen kartta tam beş nokta olma olasılığı kaç?
+Birinci adım: rakamların nokta sayısı. Bir ve dokuzda bir nokta, iki ve sekizde iki nokta.
+Üç ve yedide üç, dört ve altıda dört, beşte beş nokta var. Sıfırda hiç nokta yok.
+İkinci adım: iki basamaklı sayılar on ile doksan dokuz arası, toplam doksan kart.
+Üçüncü adım: noktalar toplamı beş olsun. Bir artı dört: onlar için iki, birler için iki seçenek. Dört sayı.
+İki artı üç, üç artı iki, dört artı bir de dörder sayı. On altı sayı oldu.
+Beş artı sıfır: yalnızca elli. Toplam on yedi.
+Olasılık on yedi bölü doksan. Cevap C!
+Unutma: önce say, sonra böl!

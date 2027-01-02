@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! Gizli kartlar sorusu.
+Birden dokuza sayılar tabloya yazılmış, bazıları mavi kartla kapatılmış.
+İpuçlarına göre ikinci satırdaki gizli sayıların toplamı kaç?
+Birinci adım: birinci satır. Görünen dört, üçten büyük. Üçten küçük olma olasılığı daha fazla olmalı.
+O halde iki gizli sayı da üçten küçük: bir ve iki.
+İkinci adım: üçüncü satır. Yedi tek, altı çift. Tek olma olasılığı daha az olmalı.
+Gizli sayı çift. Kalan sayılar üç, sekiz ve dokuz. Çift olan sekiz.
+Üçüncü adım: ikinci satıra üç ve dokuz kalır.
+Toplam on iki. Cevap B!
+Unutma: önce kesin olanları yerleştir!

@@ -1,0 +1,10 @@
+Merhaba, ben Mathlemur! 2025 LGS'den ağaç sorusu.
+Bahçede altmış ağaç var: elma, erik ve ayva. Dağılım sütun grafiğinde.
+Yirmi dört ağaç daha dikilince sayılar eşitleniyor. Yeni dikilenlerden birinin erik olma olasılığı kaç?
+Birinci adım: grafikte elma dört, erik üç, ayva beş kare. On iki kare, altmış ağaç.
+Bir kare beş ağaç: elma yirmi, erik on beş, ayva yirmi beş.
+İkinci adım: yirmi dört dikilince seksen dört ağaç. Üç türe eşit bölünce yirmi sekizer.
+Dikilenler: elma sekiz, erik on üç, ayva üç.
+Üçüncü adım: yeni dikilen yirmi dört ağaçtan on üçü erik.
+Olasılık on üç bölü yirmi dört. Cevap A!
+Unutma: örneklem uzayı sadece yeni dikilenler!
